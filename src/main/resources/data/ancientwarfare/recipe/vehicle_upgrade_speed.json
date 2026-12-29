@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:the_wheel",
+  "ingredients": [
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:vehicle_upgrade_speed"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W B",
+    "RLE"
+  ],
+  "key": {
+    "B": "#c:dyes/black",
+    "W": "#c:dyes/white",
+    "R": "#c:dyes/red",
+    "E": "#c:dyes/blue",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "id": "ancientwarfare:totem_mid"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dependencies": [
+    "ancientwarfare:machinery",
+    "ancientwarfare:navigation",
+    "ancientwarfare:tactics"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 16
+    },
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:paper",
+      "count": 8
+    }
+  ],
+  "time": 200
+}

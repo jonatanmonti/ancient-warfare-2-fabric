@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:stone",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:armor_stone"
+  }
+}

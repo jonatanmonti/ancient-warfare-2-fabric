@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:coal",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:fine_iron",
+    "count": 8
+  }
+}

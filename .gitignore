@@ -1,0 +1,7 @@
+.git/
+.gradle/
+.idea/
+build/
+run/
+src/main/generated
+versions/**/src/main/generated

@@ -1,0 +1,12 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    "#c:ingots/iron",
+    "#minecraft:wool"
+  ],
+  "result": {
+    "id": "ancientwarfare:cluster_charge",
+    "count": 8
+  }
+}

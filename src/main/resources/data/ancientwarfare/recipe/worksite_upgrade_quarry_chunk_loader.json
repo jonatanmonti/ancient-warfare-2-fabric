@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:machinery",
+  "pattern": [
+    " I ",
+    "ICI",
+    " I "
+  ],
+  "key": {
+    "C": "ancientwarfare:chunk_loader_deluxe",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:worksite_upgrade_quarry_chunk_loader"
+  }
+}

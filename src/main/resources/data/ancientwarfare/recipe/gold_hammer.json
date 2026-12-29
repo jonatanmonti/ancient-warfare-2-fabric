@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:engineering",
+  "pattern": [
+    "MSM",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "S": "#c:rods/wooden",
+    "M": "#c:ingots/gold"
+  },
+  "result": {
+    "id": "ancientwarfare:gold_hammer"
+  }
+}

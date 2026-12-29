@@ -1,0 +1,19 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    "ancientwarfare:rocket_charge",
+    {
+      "ingredient": "#c:rods/wooden",
+      "count": 6
+    },
+    "#c:feathers",
+    "#c:ingots/iron",
+    "ancientwarfare:cluster_charge",
+    "ancientwarfare:explosive_charge"
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_hwacha_rocket_airburst",
+    "count": 6
+  }
+}

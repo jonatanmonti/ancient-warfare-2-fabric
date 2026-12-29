@@ -1,0 +1,130 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:horse_spawn_egg",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:donkey_spawn_egg",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 12
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:saddle",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 15
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_horse_armor",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 30
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:golden_horse_armor",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 32
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:diamond_horse_armor",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "ancientwarfare:block/acacia_coffin",
+  "model": {
+   "type": "ancientwarfare:coffin",
+   "kind": "acacia"
+  }
+ }
+}

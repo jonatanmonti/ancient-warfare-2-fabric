@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " P ",
+    "S S"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "ancientwarfare:wooden_gear"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:advanced_siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:rough_iron",
+      "count": 5
+    },
+    {
+      "ingredient": "ancientwarfare:torsion_unit",
+      "count": 3
+    },
+    "ancientwarfare:equipment_bay",
+    "ancientwarfare:mobility_unit"
+  ],
+  "result": {
+    "id": "ancientwarfare:catapult_mobile_4"
+  }
+}

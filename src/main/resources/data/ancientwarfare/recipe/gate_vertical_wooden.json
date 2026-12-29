@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "SPS",
+    "SPS",
+    "SRS"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "R": "#c:dusts/redstone",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "ancientwarfare:gate_vertical_wooden"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mass_production",
+  "pattern": [
+    "IGI",
+    "III",
+    "IGI"
+  ],
+  "key": {
+    "G": "ancientwarfare:steel_gear",
+    "I": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "ancientwarfare:heavy_flywheel_controller"
+  }
+}

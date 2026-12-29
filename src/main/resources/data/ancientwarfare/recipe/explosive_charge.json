@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:explosives",
+  "ingredients": [
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 2
+    },
+    "minecraft:coal",
+    "#c:strings"
+  ],
+  "result": {
+    "id": "ancientwarfare:explosive_charge",
+    "count": 8
+  }
+}

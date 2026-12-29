@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ancientwarfare:block/loot_basket"
+  },
+  "facing=south": {
+   "model": "ancientwarfare:block/loot_basket",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ancientwarfare:block/loot_basket",
+   "y": 270
+  },
+  "facing=east": {
+   "model": "ancientwarfare:block/loot_basket",
+   "y": 90
+  }
+ }
+}

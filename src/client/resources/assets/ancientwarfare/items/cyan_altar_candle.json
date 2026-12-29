@@ -1,0 +1,16 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "ancientwarfare:block/altar_candle",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 1481884
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 1481884
+   }
+  ]
+ }
+}

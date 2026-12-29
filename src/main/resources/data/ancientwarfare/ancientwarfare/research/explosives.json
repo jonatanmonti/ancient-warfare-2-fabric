@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    "ancientwarfare:combustion",
+    "ancientwarfare:chemistry"
+  ],
+  "resources": [
+    {
+      "ingredient": "minecraft:coal",
+      "count": 12
+    },
+    {
+      "ingredient": "minecraft:charcoal",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:sands",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:netherracks",
+      "count": 10
+    }
+  ],
+  "time": 200
+}

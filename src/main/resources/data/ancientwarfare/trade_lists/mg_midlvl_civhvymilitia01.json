@@ -1,0 +1,373 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 3
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:shield",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 4
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_sword",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 5
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 4
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 6
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:iron_command_baton",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 4
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:iron_hammer",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 2
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_boots",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 9
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:iron_lance",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 9
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:iron_halberd",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 11
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_helmet",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 15
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_leggings",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 17
+          },
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_chestplate",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 100
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 7
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 100
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 100
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "gold"
+            },
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 7
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 100
+    }
+  ]
+}

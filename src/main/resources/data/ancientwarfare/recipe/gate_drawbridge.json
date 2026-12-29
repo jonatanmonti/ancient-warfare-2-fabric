@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PRP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "ancientwarfare:gate_drawbridge"
+  }
+}

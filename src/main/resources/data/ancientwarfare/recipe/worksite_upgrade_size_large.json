@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mathematics",
+  "pattern": [
+    "FFF",
+    "SSS",
+    "FFF"
+  ],
+  "key": {
+    "S": "#c:strings",
+    "F": "#minecraft:wooden_fences"
+  },
+  "result": {
+    "id": "ancientwarfare:worksite_upgrade_size_large"
+  }
+}

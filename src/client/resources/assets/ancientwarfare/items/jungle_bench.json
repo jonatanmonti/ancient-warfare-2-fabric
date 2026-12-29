@@ -1,0 +1,23 @@
+{
+ "model": {
+  "type": "minecraft:composite",
+  "models": [
+   {
+    "type": "minecraft:model",
+    "model": "ancientwarfare:block/jungle_bench_top"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "ancientwarfare:block/jungle_bench_leg_left"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "ancientwarfare:block/jungle_bench_leg_right"
+   },
+   {
+    "type": "minecraft:model",
+    "model": "ancientwarfare:block/jungle_bench_support_two_side"
+   }
+  ]
+ }
+}

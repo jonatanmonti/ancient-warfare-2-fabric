@@ -1,0 +1,13 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:armor_iron"
+  }
+}

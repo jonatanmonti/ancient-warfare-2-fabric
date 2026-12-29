@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:rough_wood",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    {
+      "ingredient": "ancientwarfare:torsion_unit",
+      "count": 2
+    },
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:ballista_stand_0"
+  }
+}

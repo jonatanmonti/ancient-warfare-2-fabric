@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:trade",
+  "pattern": [
+    "R",
+    "P",
+    "S"
+  ],
+  "key": {
+    "R": "ancientwarfare:routing_order",
+    "P": "minecraft:paper",
+    "S": "#minecraft:signs"
+  },
+  "result": {
+    "id": "ancientwarfare:warehouse_stock_linker"
+  }
+}

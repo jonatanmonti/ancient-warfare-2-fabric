@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "ancientwarfare-gametest",
+  "version": "1.0.0",
+  "name": "AncientWarfare Game Tests",
+  "license": "GPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.steaf23.ancientwarfare.gametest.SmokeTest",
+      "io.github.steaf23.ancientwarfare.gametest.DedicatedServerTest"
+    ]
+  },
+  "depends": { "ancientwarfare": "*" }
+}

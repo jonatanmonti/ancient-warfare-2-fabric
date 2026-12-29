@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B W",
+    "RLY",
+    " L "
+  ],
+  "key": {
+    "B": "#c:dyes/black",
+    "W": "#c:dyes/white",
+    "R": "#c:dyes/red",
+    "Y": "#c:dyes/yellow",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "id": "ancientwarfare:totem_base"
+  }
+}

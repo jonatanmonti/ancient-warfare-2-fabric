@@ -1,0 +1,22 @@
+{
+  "dependencies": [
+    "ancientwarfare:conscription",
+    "ancientwarfare:command"
+  ],
+  "resources": [
+    {
+      "ingredient": "minecraft:paper",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:charcoal",
+      "count": 4
+    },
+    "minecraft:book",
+    {
+      "ingredient": "#c:strings",
+      "count": 4
+    }
+  ],
+  "time": 200
+}

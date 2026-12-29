@@ -1,0 +1,12 @@
+{
+  "model_type": "ancientwarfare:humanoid",
+  "textures": [
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_1.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_2.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_3.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_4.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_5.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_6.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_researcher_7.png"
+  ]
+}

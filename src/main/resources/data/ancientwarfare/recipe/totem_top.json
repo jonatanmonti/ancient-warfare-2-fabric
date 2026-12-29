@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WBY",
+    "RLE",
+    "FLF"
+  ],
+  "key": {
+    "B": "#c:dyes/black",
+    "W": "#c:dyes/white",
+    "R": "#c:dyes/red",
+    "Y": "#c:dyes/yellow",
+    "E": "#c:dyes/blue",
+    "L": "#minecraft:logs",
+    "F": "#c:feathers"
+  },
+  "result": {
+    "id": "ancientwarfare:totem_top"
+  }
+}

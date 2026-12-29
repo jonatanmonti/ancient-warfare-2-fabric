@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "ancientwarfare:block/fire_pit_log"
+  },
+  "lit=false": {
+   "model": "ancientwarfare:block/fire_pit_log_unlit"
+  }
+ }
+}

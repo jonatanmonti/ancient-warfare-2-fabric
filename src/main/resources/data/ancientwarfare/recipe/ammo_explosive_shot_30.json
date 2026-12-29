@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:explosive_charge",
+      "count": 4
+    },
+    {
+      "ingredient": "ancientwarfare:clay_casing",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_explosive_shot_30",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:agriculture",
+  "pattern": [
+    "___",
+    "GWG",
+    "_C_"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "W": "minecraft:iron_hoe",
+    "G": "ancientwarfare:wooden_gear",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:crop_farm"
+  }
+}

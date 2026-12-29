@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "TT ",
+    "SST",
+    "TT "
+  ],
+  "key": {
+    "S": "#c:strings",
+    "T": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "ancientwarfare:harp"
+  }
+}

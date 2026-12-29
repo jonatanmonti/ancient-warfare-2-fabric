@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:combustion",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:coal",
+      "count": 2
+    },
+    "#minecraft:wool"
+  ],
+  "result": {
+    "id": "ancientwarfare:flame_charge",
+    "count": 8
+  }
+}

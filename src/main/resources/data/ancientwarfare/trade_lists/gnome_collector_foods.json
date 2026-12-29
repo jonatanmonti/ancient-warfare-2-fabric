@@ -1,0 +1,102 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:beef",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:mushroom_stew",
+            "amount": 1
+          },
+          {
+            "id": "minecraft:mushroom_stew",
+            "amount": 1
+          },
+          {
+            "id": "minecraft:mushroom_stew",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:beef",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:brown_mushroom",
+            "amount": 16
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:beef",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:red_mushroom",
+            "amount": 16
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cookie",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:egg",
+            "amount": 16
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cookie",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:string",
+            "amount": 32
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 10
+    }
+  ]
+}

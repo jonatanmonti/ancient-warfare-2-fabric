@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:the_wheel",
+  "pattern": [
+    "PPP",
+    "GPG",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "ancientwarfare:wooden_gear"
+  },
+  "result": {
+    "id": "ancientwarfare:windmill_generator"
+  }
+}

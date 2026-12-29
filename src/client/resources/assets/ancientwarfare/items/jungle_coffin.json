@@ -1,0 +1,10 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "ancientwarfare:block/jungle_coffin",
+  "model": {
+   "type": "ancientwarfare:coffin",
+   "kind": "jungle"
+  }
+ }
+}

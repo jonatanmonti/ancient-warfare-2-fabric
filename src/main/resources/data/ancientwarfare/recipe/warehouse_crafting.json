@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:trade",
+  "pattern": [
+    "_P_",
+    "_W_",
+    "_I_"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "W": "#c:player_workstations/crafting_tables",
+    "I": "#c:ingots/iron",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:warehouse_crafting"
+  }
+}

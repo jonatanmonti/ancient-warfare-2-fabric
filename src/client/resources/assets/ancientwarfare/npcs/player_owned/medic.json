@@ -1,0 +1,6 @@
+{
+  "model_type": "ancientwarfare:humanoid",
+  "textures": [
+    "ancientwarfare:textures/entity/npc/skin_pack/po_medic.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "dependencies": [
+    "ancientwarfare:the_wheel",
+    "ancientwarfare:mathematics",
+    "ancientwarfare:trade"
+  ],
+  "resources": [
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:white_wool",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 12
+    }
+  ],
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:rough_iron",
+    "count": 8
+  }
+}

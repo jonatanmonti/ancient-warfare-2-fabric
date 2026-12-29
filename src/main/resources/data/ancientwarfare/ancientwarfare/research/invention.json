@@ -1,0 +1,22 @@
+{
+  "dependencies": [],
+  "resources": [
+    {
+      "ingredient": "#c:rods/wooden",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 3
+    },
+    {
+      "ingredient": "minecraft:charcoal",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:torch",
+      "count": 4
+    }
+  ],
+  "time": 200
+}

@@ -1,0 +1,44 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "ancientwarfare:block/jungle_table_top"
+   }
+  },
+  {
+   "when": {
+    "northeast": "true"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/jungle_table_leg"
+   }
+  },
+  {
+   "when": {
+    "northwest": "true"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/jungle_table_leg",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "southeast": "true"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/jungle_table_leg",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "southwest": "true"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/jungle_table_leg",
+    "y": 180
+   }
+  }
+ ]
+}

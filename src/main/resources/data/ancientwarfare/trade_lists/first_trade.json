@@ -1,0 +1,22 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:iron_sword",
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:diamond",
+            "amount": 4
+          }
+        ]
+      },
+      "refill_time": 100,
+      "max_trades": 2000
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "SSS",
+    "PPP",
+    "PRP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "R": "#c:dusts/redstone",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "ancientwarfare:gate_double_wood"
+  }
+}

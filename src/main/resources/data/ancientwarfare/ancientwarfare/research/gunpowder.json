@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    "ancientwarfare:explosives",
+    "ancientwarfare:refining"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:sands",
+      "count": 12
+    },
+    {
+      "ingredient": "minecraft:charcoal",
+      "count": 12
+    },
+    {
+      "ingredient": "minecraft:paper",
+      "count": 8
+    }
+  ],
+  "time": 200
+}

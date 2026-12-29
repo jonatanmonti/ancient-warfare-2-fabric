@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:the_wheel",
+  "pattern": [
+    "IGI",
+    "GIG",
+    "III"
+  ],
+  "key": {
+    "G": "ancientwarfare:iron_gear",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:hand_cranked_generator"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "AP",
+    "BF",
+    "WC"
+  ],
+  "key": {
+    "P": "minecraft:cooked_porkchop",
+    "A": "minecraft:apple",
+    "B": "minecraft:bread",
+    "C": "minecraft:cooked_chicken",
+    "F": "minecraft:cooked_beef",
+    "W": {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    }
+  },
+  "result": {
+    "id": "ancientwarfare:food_bundle"
+  }
+}

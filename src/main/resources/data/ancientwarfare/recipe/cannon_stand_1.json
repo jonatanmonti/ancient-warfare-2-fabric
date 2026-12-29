@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:advanced_siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:fine_iron",
+      "count": 5
+    },
+    {
+      "ingredient": "ancientwarfare:powder_case",
+      "count": 2
+    },
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:cannon_stand_1"
+  }
+}

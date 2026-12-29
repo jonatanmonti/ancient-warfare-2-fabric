@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    "ancientwarfare:chemistry"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 12
+    },
+    {
+      "ingredient": "minecraft:paper",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/gold",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:coal",
+      "count": 12
+    }
+  ],
+  "time": 200
+}

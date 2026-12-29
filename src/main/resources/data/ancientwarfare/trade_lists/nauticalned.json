@@ -1,0 +1,135 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:oak_boat",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 12
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:potion",
+            "components": {
+              "minecraft:potion_contents": {
+                "potion": "minecraft:water_breathing"
+              }
+            },
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 6
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:boat_transport_0",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 5
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 12
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:boat_transport_1",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 15
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:boat_transport_2",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 2
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 20
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:boat_transport_3",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "model_type": "ancientwarfare:humanoid",
+  "textures": [
+    "ancientwarfare:textures/entity/npc/skin_pack/po_priest_1.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_priest_2.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_priest_3.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_priest_4.png"
+  ]
+}

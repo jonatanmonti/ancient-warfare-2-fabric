@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "PLP",
+    " P "
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "L": "#c:leathers"
+  },
+  "result": {
+    "id": "ancientwarfare:drum"
+  }
+}

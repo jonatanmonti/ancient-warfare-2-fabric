@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:advanced_siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:rough_iron",
+      "count": 4
+    },
+    "ancientwarfare:powder_case",
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:hwacha_4"
+  }
+}

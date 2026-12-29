@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:trade",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:treated_wood",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:chests/wooden",
+      "count": 8
+    },
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:chest_cart_1"
+  }
+}

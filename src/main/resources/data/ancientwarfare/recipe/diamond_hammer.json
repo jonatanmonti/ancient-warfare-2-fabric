@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:engineering",
+  "pattern": [
+    "MSM",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "S": "#c:rods/wooden",
+    "M": "#c:gems/diamond"
+  },
+  "result": {
+    "id": "ancientwarfare:diamond_hammer"
+  }
+}

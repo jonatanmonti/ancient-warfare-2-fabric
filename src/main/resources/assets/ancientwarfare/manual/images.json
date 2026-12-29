@@ -1,0 +1,198 @@
+{
+	"ballista1": [
+		512,
+		280
+	],
+	"battering_ram1": [
+		512,
+		280
+	],
+	"boat_ballista1": [
+		512,
+		280
+	],
+	"boat_catapult1": [
+		512,
+		280
+	],
+	"boat_transport1": [
+		512,
+		280
+	],
+	"cannons1": [
+		512,
+		280
+	],
+	"cart1": [
+		512,
+		280
+	],
+	"catapult1": [
+		512,
+		280
+	],
+	"coin_stacks1": [
+		512,
+		280
+	],
+	"creative_builder1": [
+		512,
+		280
+	],
+	"drawbridge1": [
+		512,
+		266
+	],
+	"drawbridge2": [
+		512,
+		266
+	],
+	"drawbridge3": [
+		512,
+		265
+	],
+	"dungeon_props1": [
+		512,
+		280
+	],
+	"flywheel_storage1": [
+		512,
+		288
+	],
+	"furniture1": [
+		512,
+		280
+	],
+	"gates1": [
+		512,
+		288
+	],
+	"hwacha1": [
+		512,
+		280
+	],
+	"loot_containers1": [
+		512,
+		280
+	],
+	"lootchest1": [
+		512,
+		315
+	],
+	"lootchest2": [
+		512,
+		286
+	],
+	"lootchest3": [
+		512,
+		286
+	],
+	"npc_warning1": [
+		512,
+		276
+	],
+	"scanning1": [
+		512,
+		266
+	],
+	"scanning10": [
+		512,
+		266
+	],
+	"scanning11": [
+		512,
+		280
+	],
+	"scanning2": [
+		512,
+		266
+	],
+	"scanning3": [
+		512,
+		266
+	],
+	"scanning4": [
+		512,
+		266
+	],
+	"scanning5": [
+		512,
+		266
+	],
+	"scanning6": [
+		512,
+		266
+	],
+	"scanning7": [
+		512,
+		280
+	],
+	"scanning8": [
+		512,
+		266
+	],
+	"scanning9": [
+		512,
+		266
+	],
+	"sides_gui1": [
+		512,
+		282
+	],
+	"spawning1": [
+		512,
+		316
+	],
+	"spawning2": [
+		512,
+		286
+	],
+	"spawning3": [
+		512,
+		286
+	],
+	"spawning4": [
+		512,
+		286
+	],
+	"stock_linker1": [
+		512,
+		280
+	],
+	"stock_linker_gui1": [
+		512,
+		161
+	],
+	"structure_aesthetics1": [
+		512,
+		287
+	],
+	"survival_builder1": [
+		512,
+		280
+	],
+	"survival_builder2": [
+		512,
+		280
+	],
+	"trebuchet1": [
+		512,
+		280
+	],
+	"tree_farm_bounds1": [
+		512,
+		481
+	],
+	"waterwheel1": [
+		512,
+		288
+	],
+	"windmill1": [
+		512,
+		288
+	],
+	"windmill2": [
+		512,
+		288
+	]
+}

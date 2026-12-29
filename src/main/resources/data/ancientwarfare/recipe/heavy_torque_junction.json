@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mass_production",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "ancientwarfare:steel_shaft",
+    "G": "ancientwarfare:steel_gear"
+  },
+  "result": {
+    "id": "ancientwarfare:heavy_torque_junction"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:bowl",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:string",
+            "amount": 5
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:feather",
+            "amount": 5
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 6
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:leather",
+            "amount": 5
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:flint",
+            "amount": 5
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    }
+  ]
+}

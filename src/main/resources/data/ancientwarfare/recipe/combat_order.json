@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "D",
+    "P",
+    "W"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "D": "#c:dyes/red",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:combat_order"
+  }
+}

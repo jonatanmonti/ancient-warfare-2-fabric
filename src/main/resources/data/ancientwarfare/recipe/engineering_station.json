@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IWI",
+    "ITI",
+    "ICI"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "T": "minecraft:crafting_table",
+    "W": "#minecraft:planks",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:engineering_station"
+  }
+}

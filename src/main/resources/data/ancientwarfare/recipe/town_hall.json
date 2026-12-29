@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "S S",
+    "_C_",
+    "S_S"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "S": "minecraft:stone_bricks",
+    "_": "#minecraft:logs"
+  },
+  "result": {
+    "id": "ancientwarfare:town_hall"
+  }
+}

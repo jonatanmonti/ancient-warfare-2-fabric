@@ -1,0 +1,182 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:coins",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "gold"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "ancientwarfare:chests/ammo_ballista",
+          "weight": 999,
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "ancientwarfare:vehicle",
+                "minecraft:nbt": "{weapon:\"ballista\"}"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "ancientwarfare:chests/ammo_catapult_trebuchet",
+          "weight": 999,
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "ancientwarfare:vehicle",
+                "minecraft:nbt": "{weapon:\"catapult\"}"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "ancientwarfare:chests/ammo_catapult_trebuchet",
+          "weight": 999,
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "ancientwarfare:vehicle",
+                "minecraft:nbt": "{weapon:\"trebuchet\"}"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "ancientwarfare:chests/ammo_cannon",
+          "weight": 999,
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "ancientwarfare:vehicle",
+                "minecraft:nbt": "{weapon:\"cannon\"}"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "ancientwarfare:chests/ammo_hwacha",
+          "weight": 999,
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "ancientwarfare:vehicle",
+                "minecraft:nbt": "{weapon:\"hwacha\"}"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:explosive_charge",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 6
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:iron_casing",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:cluster_charge",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:rocket_charge",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:flame_charge",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:napalm_charge",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

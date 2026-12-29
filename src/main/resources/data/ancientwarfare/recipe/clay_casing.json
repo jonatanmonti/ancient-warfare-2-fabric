@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:clay",
+      "count": 4
+    },
+    "#minecraft:wool"
+  ],
+  "result": {
+    "id": "ancientwarfare:clay_casing",
+    "count": 8
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ancientwarfare:wooden_hammer",
+    "minecraft:book"
+  ],
+  "result": {
+    "id": "ancientwarfare:manual"
+  }
+}

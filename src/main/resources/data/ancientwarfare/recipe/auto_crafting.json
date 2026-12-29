@@ -1,0 +1,19 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mass_production",
+  "pattern": [
+    "_C_",
+    "GWG",
+    "_I_"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "W": "#c:player_workstations/crafting_tables",
+    "G": "ancientwarfare:wooden_gear",
+    "I": "#c:ingots/iron",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:auto_crafting"
+  }
+}

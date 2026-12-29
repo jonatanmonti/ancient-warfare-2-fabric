@@ -1,0 +1,151 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:stone",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:diorite",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:andesite",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:dirt",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:gravel",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 6
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:clay",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:granite",
+            "amount": 64
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    }
+  ]
+}

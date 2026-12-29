@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:cluster_charge",
+      "count": 4
+    },
+    {
+      "ingredient": "ancientwarfare:explosive_charge",
+      "count": 4
+    },
+    {
+      "ingredient": "ancientwarfare:iron_casing",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_grape_shot_15",
+    "count": 4
+  }
+}

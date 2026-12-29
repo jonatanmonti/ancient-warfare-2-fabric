@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:theory_of_gravity",
+  "pattern": [
+    "GPG",
+    "PPP",
+    "GGG"
+  ],
+  "key": {
+    "P": "#c:ingots/iron",
+    "G": "#c:glass_panes"
+  },
+  "result": {
+    "id": "ancientwarfare:medium_flywheel_storage"
+  }
+}

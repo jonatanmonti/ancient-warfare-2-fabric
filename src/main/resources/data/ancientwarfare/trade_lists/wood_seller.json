@@ -1,0 +1,109 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:oak_log",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 10
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:spruce_log",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 10
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:jungle_log",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:acacia_log",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 2
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:dark_oak_log",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 15
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 50
+    }
+  ]
+}

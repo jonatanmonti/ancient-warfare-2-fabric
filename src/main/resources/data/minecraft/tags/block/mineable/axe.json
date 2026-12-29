@@ -1,0 +1,33 @@
+{
+  "values": [
+    "ancientwarfare:research_station",
+    "ancientwarfare:engineering_station",
+    "ancientwarfare:animal_farm",
+    "ancientwarfare:crop_farm",
+    "ancientwarfare:tree_farm",
+    "ancientwarfare:fruit_farm",
+    "ancientwarfare:fish_farm",
+    "ancientwarfare:quarry",
+    "ancientwarfare:auto_crafting",
+    "ancientwarfare:windmill_blade",
+    "ancientwarfare:warehouse_control",
+    "ancientwarfare:warehouse_crafting",
+    "ancientwarfare:warehouse_interface",
+    "ancientwarfare:warehouse_stock_viewer",
+    "ancientwarfare:warehouse_stock_linker",
+    "ancientwarfare:small_warehouse_storage",
+    "ancientwarfare:medium_warehouse_storage",
+    "ancientwarfare:large_warehouse_storage",
+    "ancientwarfare:mailbox",
+    "ancientwarfare:chunk_loader_simple",
+    "ancientwarfare:chunk_loader_deluxe",
+    "ancientwarfare:light_torque_shaft",
+    "ancientwarfare:light_torque_junction",
+    "ancientwarfare:light_torque_distributor",
+    "ancientwarfare:light_flywheel_controller",
+    "ancientwarfare:light_flywheel_storage",
+    "ancientwarfare:hand_cranked_generator",
+    "ancientwarfare:waterwheel_generator",
+    "ancientwarfare:windmill_generator"
+  ]
+}

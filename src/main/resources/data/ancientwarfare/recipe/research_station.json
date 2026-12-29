@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IWI",
+    "GTG",
+    "ICI"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "T": "minecraft:crafting_table",
+    "W": "#minecraft:planks",
+    "G": "#c:ingots/gold",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:research_station"
+  }
+}

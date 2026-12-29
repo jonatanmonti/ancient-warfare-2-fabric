@@ -1,0 +1,67 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:beetroot",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:carrot",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:potato",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    }
+  ]
+}

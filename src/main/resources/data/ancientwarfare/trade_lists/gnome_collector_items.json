@@ -1,0 +1,94 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:bread",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:compass",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cookie",
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:clock",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cookie",
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:shears",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:bread",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:flint_and_steel",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cookie",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:torch",
+            "amount": 12
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 1
+    }
+  ]
+}

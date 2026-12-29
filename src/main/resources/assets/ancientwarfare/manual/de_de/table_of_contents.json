@@ -1,0 +1,38 @@
+[
+	{
+		"links": [
+			{
+				"text": "Forschungssystem",
+				"chapter": "research"
+			},
+			{
+				"text": "Drehmoment",
+				"chapter": "torque"
+			},
+			{
+				"text": "Maschinen",
+				"chapter": "machines"
+			},
+			{
+				"text": "Lager",
+				"chapter": "warehouse"
+			},
+			{
+				"text": "NPCs",
+				"chapter": "npcs"
+			},
+			{
+				"text": "Völker Info",
+				"chapter": "factions"
+			},
+			{
+				"text": "Structures",
+				"chapter": "structures"
+			},
+			{
+				"text": "Vehicles",
+				"chapter": "vehicles"
+			}
+		]
+	}
+]

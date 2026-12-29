@@ -1,0 +1,460 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "advanced_siege_warfare",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:advanced_siege_warfare"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "agriculture",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:agriculture"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "animal_husbandry",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:animal_husbandry"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "ballistics",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:ballistics"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "chemistry",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:chemistry"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "combustion",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:combustion"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "command",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:command"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "conscription",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:conscription"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "construction",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:construction"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "engineering",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:engineering"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "explosives",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:explosives"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "farming",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:farming"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "fishing",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:fishing"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "gunpowder",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:gunpowder"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "invention",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:invention"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "leadership",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:leadership"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "machinery",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:machinery"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "mass_production",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:mass_production"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "mathematics",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:mathematics"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "mining",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:mining"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "naval_warfare",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:naval_warfare"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "navigation",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:navigation"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "refining",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:refining"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "rocketry",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:rocketry"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "seafaring",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:seafaring"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "siege_warfare",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:siege_warfare"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "tactics",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:tactics"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "theory_of_gravity",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:theory_of_gravity"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "the_wheel",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:the_wheel"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:research_note",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "trade",
+                "italic": false
+              },
+              "ancientwarfare:research": "ancientwarfare:trade"
+            }
+          },
+          "weight": 5
+        }
+      ]
+    }
+  ]
+}

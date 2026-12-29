@@ -1,0 +1,58 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:apple",
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cod",
+            "amount": 20
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 20
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:bread",
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cod",
+            "amount": 20
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 20
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:iron_ingot",
+            "amount": 1
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cod",
+            "amount": 20
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 20
+    }
+  ]
+}

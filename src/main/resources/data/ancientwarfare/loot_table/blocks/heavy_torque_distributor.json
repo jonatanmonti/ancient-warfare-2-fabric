@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:heavy_torque_distributor"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

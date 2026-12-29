@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:the_wheel",
+  "pattern": [
+    " S ",
+    "GGG",
+    " S "
+  ],
+  "key": {
+    "S": "ancientwarfare:iron_shaft",
+    "G": "ancientwarfare:iron_gear"
+  },
+  "result": {
+    "id": "ancientwarfare:medium_torque_distributor"
+  }
+}

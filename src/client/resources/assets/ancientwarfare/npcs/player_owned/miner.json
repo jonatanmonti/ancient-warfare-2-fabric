@@ -1,0 +1,10 @@
+{
+  "model_type": "ancientwarfare:humanoid",
+  "textures": [
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_miner_1.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_miner_2.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_miner_3.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_miner_4.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_worker_miner_5.png"
+  ]
+}

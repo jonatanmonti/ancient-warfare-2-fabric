@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:fishing",
+  "pattern": [
+    "___",
+    "GWG",
+    "_C_"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "W": "minecraft:fishing_rod",
+    "G": "ancientwarfare:wooden_gear",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:fish_farm"
+  }
+}

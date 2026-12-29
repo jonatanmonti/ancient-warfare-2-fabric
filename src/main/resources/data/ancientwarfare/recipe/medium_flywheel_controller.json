@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:theory_of_gravity",
+  "pattern": [
+    "IGI",
+    "III",
+    "IGI"
+  ],
+  "key": {
+    "G": "ancientwarfare:iron_gear",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:medium_flywheel_controller"
+  }
+}

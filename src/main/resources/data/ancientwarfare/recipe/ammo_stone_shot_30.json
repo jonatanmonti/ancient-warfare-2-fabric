@@ -1,0 +1,14 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:clay_casing",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_stone_shot_30",
+    "count": 10
+  }
+}

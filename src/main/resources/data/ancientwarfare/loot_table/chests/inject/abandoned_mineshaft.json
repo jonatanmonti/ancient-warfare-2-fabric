@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:manual",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:wooden_hammer",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:engineering_station",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:iron_spear",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:iron_halberd",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:iron_lance",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:food_bundle",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          },
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ancientwarfare:steel_ingot",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          },
+          "weight": 15
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 50
+        }
+      ]
+    }
+  ]
+}

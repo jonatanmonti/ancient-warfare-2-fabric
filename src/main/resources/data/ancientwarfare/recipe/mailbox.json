@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:navigation",
+  "pattern": [
+    "ICI",
+    "I I",
+    "ICI"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:mailbox"
+  }
+}

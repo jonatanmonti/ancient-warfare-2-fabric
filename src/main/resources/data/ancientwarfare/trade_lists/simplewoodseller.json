@@ -1,0 +1,130 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:oak_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 9
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:spruce_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "copper"
+            },
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:birch_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:jungle_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:acacia_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 1
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "ancientwarfare:coins",
+            "components": {
+              "ancientwarfare:coin_metal": "silver"
+            },
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:dark_oak_planks",
+            "amount": 8
+          }
+        ]
+      },
+      "refill_time": 6000,
+      "max_trades": 24
+    }
+  ]
+}

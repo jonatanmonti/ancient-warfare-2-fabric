@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:engineering",
+  "pattern": [
+    "___",
+    "GWG",
+    "_C_"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "W": "minecraft:iron_pickaxe",
+    "G": "ancientwarfare:wooden_gear",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:quarry"
+  }
+}

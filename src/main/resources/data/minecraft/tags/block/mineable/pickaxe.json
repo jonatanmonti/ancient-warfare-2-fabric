@@ -1,0 +1,15 @@
+{
+  "values": [
+    "ancientwarfare:medium_torque_shaft",
+    "ancientwarfare:heavy_torque_shaft",
+    "ancientwarfare:medium_torque_junction",
+    "ancientwarfare:heavy_torque_junction",
+    "ancientwarfare:medium_torque_distributor",
+    "ancientwarfare:heavy_torque_distributor",
+    "ancientwarfare:medium_flywheel_controller",
+    "ancientwarfare:heavy_flywheel_controller",
+    "ancientwarfare:medium_flywheel_storage",
+    "ancientwarfare:heavy_flywheel_storage",
+    "ancientwarfare:stirling_generator"
+  ]
+}

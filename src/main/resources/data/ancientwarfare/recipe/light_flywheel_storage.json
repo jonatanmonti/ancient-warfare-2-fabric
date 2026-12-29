@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:theory_of_gravity",
+  "pattern": [
+    "GPG",
+    "PPP",
+    "GPG"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "#c:glass_panes"
+  },
+  "result": {
+    "id": "ancientwarfare:light_flywheel_storage"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:red_sand",
+            "amount": 16
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:stone_pickaxe",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cobblestone",
+            "amount": 32
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:bread",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cobblestone",
+            "amount": 10
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:stone_pickaxe",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 15
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:orange_terracotta",
+            "amount": 16
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:baked_potato",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:diorite",
+            "amount": 16
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:bread",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:coal",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:white_bed",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 720000,
+      "max_trades": 4
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:coal",
+            "amount": 16
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_pickaxe",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:iron_ore",
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:iron_pickaxe",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 10
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:iron_ore",
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cooked_chicken",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 10
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:theory_of_gravity",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:cobblestones",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:counter_weight_unit"
+  }
+}

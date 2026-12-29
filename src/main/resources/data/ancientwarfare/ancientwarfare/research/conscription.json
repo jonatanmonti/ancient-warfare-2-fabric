@@ -1,0 +1,18 @@
+{
+  "dependencies": [
+    "ancientwarfare:leadership"
+  ],
+  "resources": [
+    {
+      "ingredient": "minecraft:paper",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/gold",
+      "count": 4
+    },
+    "minecraft:iron_sword",
+    "minecraft:golden_apple"
+  ],
+  "time": 200
+}

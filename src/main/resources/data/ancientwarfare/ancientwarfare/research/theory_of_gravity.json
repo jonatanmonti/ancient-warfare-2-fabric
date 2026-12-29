@@ -1,0 +1,20 @@
+{
+  "dependencies": [
+    "ancientwarfare:the_wheel",
+    "ancientwarfare:construction",
+    "ancientwarfare:mathematics"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    "minecraft:book",
+    "minecraft:apple"
+  ],
+  "time": 200
+}

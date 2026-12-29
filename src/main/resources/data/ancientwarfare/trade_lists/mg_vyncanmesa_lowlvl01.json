@@ -1,0 +1,188 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:red_sand",
+            "amount": 16
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:charcoal",
+            "amount": 4
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:stick",
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:baked_potato",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 5
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:green_dye",
+            "amount": 8
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:fishing_rod",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:orange_terracotta",
+            "amount": 12
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:dirt",
+            "amount": 4
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 2
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:wheat",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:potato",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 720000,
+      "max_trades": 1
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:charcoal",
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:white_bed",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 720000,
+      "max_trades": 2
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cod",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:oak_log",
+            "amount": 3
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cod",
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cobblestone",
+            "amount": 3
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:cod",
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:wheat_seeds",
+            "amount": 4
+          }
+        ]
+      },
+      "refill_time": 720000,
+      "max_trades": 1
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:potato",
+            "amount": 4
+          },
+          {
+            "id": "minecraft:wheat",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:bucket",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 1
+    }
+  ]
+}

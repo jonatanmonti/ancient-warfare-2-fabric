@@ -1,0 +1,16 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "ancientwarfare:block/altar_long_cloth",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 10329495
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 10329495
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    "#c:ingots/iron",
+    "minecraft:piston",
+    "#c:strings",
+    {
+      "ingredient": "#c:dusts/redstone",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:turret_components"
+  }
+}

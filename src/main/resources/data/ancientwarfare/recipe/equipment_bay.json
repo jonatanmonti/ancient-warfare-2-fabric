@@ -1,0 +1,21 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:engineering",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 6
+    },
+    {
+      "ingredient": "#minecraft:wool",
+      "count": 2
+    },
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:equipment_bay"
+  }
+}

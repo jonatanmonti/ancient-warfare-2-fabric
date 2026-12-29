@@ -1,0 +1,104 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "part": "0"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "part": "1"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "part": "0"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "part": "1"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "part": "0"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "part": "1"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "part": "0"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "part": "1"
+   },
+   "apply": {
+    "model": "ancientwarfare:block/stake_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "part": "0",
+    "lit": "true"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/fire_floor0"
+    }
+   ]
+  },
+  {
+   "when": {
+    "part": "0",
+    "lit": "true"
+   },
+   "apply": [
+    {
+     "model": "minecraft:block/fire_floor1"
+    }
+   ]
+  }
+ ]
+}

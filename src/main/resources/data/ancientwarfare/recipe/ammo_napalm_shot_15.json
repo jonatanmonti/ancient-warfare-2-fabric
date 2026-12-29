@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:napalm_charge",
+      "count": 2
+    },
+    {
+      "ingredient": "ancientwarfare:clay_casing",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_napalm_shot_15",
+    "count": 2
+  }
+}

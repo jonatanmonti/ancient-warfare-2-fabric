@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 3
+    },
+    "minecraft:piston"
+  ],
+  "result": {
+    "id": "ancientwarfare:vehicle_upgrade_turret_pitch"
+  }
+}

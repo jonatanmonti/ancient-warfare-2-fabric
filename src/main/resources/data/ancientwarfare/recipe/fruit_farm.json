@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:agriculture",
+  "pattern": [
+    "___",
+    "GAG",
+    "_C_"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "A": "minecraft:apple",
+    "G": "ancientwarfare:wooden_gear",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:fruit_farm"
+  }
+}

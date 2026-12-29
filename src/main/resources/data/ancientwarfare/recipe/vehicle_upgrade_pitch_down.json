@@ -1,0 +1,14 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 2
+    },
+    "#c:ingots/iron"
+  ],
+  "result": {
+    "id": "ancientwarfare:vehicle_upgrade_pitch_down"
+  }
+}

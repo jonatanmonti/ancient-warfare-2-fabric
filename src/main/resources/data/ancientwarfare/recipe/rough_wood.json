@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:engineering",
+  "ingredients": [
+    "#c:leathers",
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 7
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:rough_wood",
+    "count": 8
+  }
+}

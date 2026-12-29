@@ -1,0 +1,19 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:ironshod_wood",
+      "count": 5
+    },
+    {
+      "ingredient": "ancientwarfare:torsion_unit",
+      "count": 3
+    },
+    "ancientwarfare:equipment_bay",
+    "ancientwarfare:turret_components"
+  ],
+  "result": {
+    "id": "ancientwarfare:catapult_stand_turret_2"
+  }
+}

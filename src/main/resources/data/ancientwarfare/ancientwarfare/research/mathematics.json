@@ -1,0 +1,21 @@
+{
+  "dependencies": [
+    "ancientwarfare:engineering"
+  ],
+  "resources": [
+    {
+      "ingredient": "minecraft:book",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:dusts/redstone",
+      "count": 5
+    },
+    "minecraft:note_block",
+    {
+      "ingredient": "minecraft:charcoal",
+      "count": 4
+    }
+  ],
+  "time": 200
+}

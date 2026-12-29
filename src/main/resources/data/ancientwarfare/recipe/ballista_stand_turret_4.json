@@ -1,0 +1,23 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:advanced_siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:rough_iron",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    {
+      "ingredient": "ancientwarfare:torsion_unit",
+      "count": 2
+    },
+    "ancientwarfare:equipment_bay",
+    "ancientwarfare:turret_components"
+  ],
+  "result": {
+    "id": "ancientwarfare:ballista_stand_turret_4"
+  }
+}

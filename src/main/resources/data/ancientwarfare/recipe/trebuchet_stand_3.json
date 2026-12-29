@@ -1,0 +1,23 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:iron_core_wood",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:leathers",
+      "count": 4
+    },
+    "ancientwarfare:counter_weight_unit",
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:trebuchet_stand_3"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    "ancientwarfare:siege_warfare",
+    "ancientwarfare:machinery"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 8
+    },
+    {
+      "ingredient": "minecraft:paper",
+      "count": 12
+    },
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 12
+    }
+  ],
+  "time": 200
+}

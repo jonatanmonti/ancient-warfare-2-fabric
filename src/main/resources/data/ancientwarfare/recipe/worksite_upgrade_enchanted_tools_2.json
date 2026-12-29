@@ -1,0 +1,23 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mass_production",
+  "pattern": [
+    "B B",
+    "III"
+  ],
+  "key": {
+    "B": {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:enchanted_book",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fortune": 2
+        }
+      }
+    },
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:worksite_upgrade_enchanted_tools_2"
+  }
+}

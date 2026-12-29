@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    "ancientwarfare:theory_of_gravity"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 10
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    },
+    {
+      "ingredient": "ancientwarfare:iron_gear",
+      "count": 3
+    },
+    {
+      "ingredient": "ancientwarfare:iron_bearings",
+      "count": 2
+    }
+  ],
+  "time": 200
+}

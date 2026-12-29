@@ -1,0 +1,19 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:engineering",
+  "ingredients": [
+    {
+      "ingredient": "#c:leathers",
+      "count": 2
+    },
+    "#c:ingots/iron",
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:treated_wood",
+    "count": 8
+  }
+}

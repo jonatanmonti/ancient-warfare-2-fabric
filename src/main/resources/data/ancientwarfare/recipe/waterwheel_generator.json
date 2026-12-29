@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:theory_of_gravity",
+  "pattern": [
+    "IGI",
+    "GWG",
+    "IWI"
+  ],
+  "key": {
+    "G": "ancientwarfare:iron_gear",
+    "W": "ancientwarfare:wooden_gear",
+    "I": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:waterwheel_generator"
+  }
+}

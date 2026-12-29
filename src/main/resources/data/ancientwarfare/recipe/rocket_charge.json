@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:rocketry",
+  "ingredients": [
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 2
+    },
+    "minecraft:paper",
+    "#c:strings"
+  ],
+  "result": {
+    "id": "ancientwarfare:rocket_charge",
+    "count": 8
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#c:obsidians/normal",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:armor_obsidian"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    "ancientwarfare:refining",
+    "ancientwarfare:machinery"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 12
+    },
+    {
+      "ingredient": "ancientwarfare:steel_gear",
+      "count": 6
+    },
+    {
+      "ingredient": "ancientwarfare:steel_bearings",
+      "count": 3
+    },
+    {
+      "ingredient": "ancientwarfare:steel_shaft",
+      "count": 3
+    }
+  ],
+  "time": 200
+}

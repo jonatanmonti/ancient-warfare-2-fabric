@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "GF",
+    "GB"
+  ],
+  "key": {
+    "B": "ancientwarfare:lute",
+    "F": "ancientwarfare:food_bundle",
+    "G": "#c:ingots/gold"
+  },
+  "result": {
+    "id": "ancientwarfare:npc_spawner",
+    "components": {
+      "minecraft:entity_data": {
+        "id": "ancientwarfare:player_owned_npc",
+        "role": "bard"
+      }
+    }
+  }
+}

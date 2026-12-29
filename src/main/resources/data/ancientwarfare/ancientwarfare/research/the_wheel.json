@@ -1,0 +1,18 @@
+{
+  "dependencies": [
+    "ancientwarfare:engineering"
+  ],
+  "resources": [
+    "minecraft:hopper",
+    "minecraft:dropper",
+    {
+      "ingredient": "minecraft:stone",
+      "count": 4
+    },
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 4
+    }
+  ],
+  "time": 200
+}

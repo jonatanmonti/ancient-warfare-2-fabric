@@ -1,0 +1,23 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:mathematics",
+  "pattern": [
+    " B ",
+    "III"
+  ],
+  "key": {
+    "B": {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:enchanted_book",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fortune": 1
+        }
+      }
+    },
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:worksite_upgrade_enchanted_tools_1"
+  }
+}

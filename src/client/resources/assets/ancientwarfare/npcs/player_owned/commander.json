@@ -1,0 +1,8 @@
+{
+  "model_type": "ancientwarfare:humanoid",
+  "textures": [
+    "ancientwarfare:textures/entity/npc/skin_pack/po_commander_1.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_commander_2.png",
+    "ancientwarfare:textures/entity/npc/skin_pack/po_commander_3.png"
+  ]
+}

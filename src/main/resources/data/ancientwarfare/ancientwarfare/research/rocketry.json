@@ -1,0 +1,28 @@
+{
+  "dependencies": [
+    "ancientwarfare:theory_of_gravity"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 12
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:rods/wooden",
+      "count": 18
+    },
+    {
+      "ingredient": "minecraft:paper",
+      "count": 12
+    },
+    {
+      "ingredient": "minecraft:torch",
+      "count": 6
+    }
+  ],
+  "time": 200
+}

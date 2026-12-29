@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    "ancientwarfare:treated_wood",
+    "ancientwarfare:mobility_unit",
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    "ancientwarfare:counter_weight_unit",
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:battering_ram_1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SSS"
+  ],
+  "key": {
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "ancientwarfare:fire_pit_log"
+  }
+}

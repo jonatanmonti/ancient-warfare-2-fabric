@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:engineering",
+  "pattern": [
+    "  F",
+    " S ",
+    "M  "
+  ],
+  "key": {
+    "S": "#c:rods/wooden",
+    "F": "#c:feathers",
+    "M": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:wooden_quill"
+  }
+}

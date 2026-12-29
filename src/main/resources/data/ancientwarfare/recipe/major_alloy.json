@@ -1,0 +1,26 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:machinery",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/gold",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:dusts/redstone",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:coal",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:major_alloy",
+    "count": 8
+  }
+}

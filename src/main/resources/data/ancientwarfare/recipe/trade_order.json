@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:trade",
+  "pattern": [
+    "D",
+    "P",
+    "W"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "D": "#c:dyes/green",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:trade_order"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:cluster_charge",
+      "count": 2
+    },
+    {
+      "ingredient": "ancientwarfare:explosive_charge",
+      "count": 2
+    },
+    {
+      "ingredient": "ancientwarfare:clay_casing",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_pebble_shot_15",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:machinery",
+  "pattern": [
+    "BBB",
+    "BEB",
+    "BBB"
+  ],
+  "key": {
+    "B": "#c:obsidians/normal",
+    "E": "#c:ender_pearls"
+  },
+  "result": {
+    "id": "ancientwarfare:chunk_loader_deluxe"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:rough_wood",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:leathers",
+      "count": 4
+    },
+    "ancientwarfare:counter_weight_unit",
+    "ancientwarfare:equipment_bay",
+    "ancientwarfare:mobility_unit"
+  ],
+  "result": {
+    "id": "ancientwarfare:trebuchet_mobile_0"
+  }
+}

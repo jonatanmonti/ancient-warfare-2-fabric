@@ -1,0 +1,15 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:refining",
+  "pattern": [
+    "C",
+    "I"
+  ],
+  "key": {
+    "C": "minecraft:coal",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:steel_ingot"
+  }
+}

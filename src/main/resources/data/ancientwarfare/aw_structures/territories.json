@@ -1,0 +1,352 @@
+{
+  "generic": {
+    "cluster_value_per_chunk": 0.1,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "empire": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "empirecoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "empirecrusader": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "nog": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "nogcoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "norska": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "norskacoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "reiksgard": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "reiksgardcoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "shakayana": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "shakayanacoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "zamurai": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "zamuraicoastal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "sarkonid": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "xoltec": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "zimba": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "buffloka": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "bufflokaforest": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "barbarian": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "amazons": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "sealsker": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "brigand": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "undead": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "ishtari": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "icelord": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "rakshasa": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "gnome": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "hobbit": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "orcforest": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "orcruined": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "goblin": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "ent": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "elf": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "dwarf": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "minossian": {
+    "cluster_value_per_chunk": 3.5,
+    "generation_chance": 1.0,
+    "weight": 3.2
+  },
+  "kong": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "piratecoastal": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "malice": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "guardians": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "coven": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "vampire": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "demon": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "dungeon": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "magical": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "ruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "swampruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "beachruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "desertruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "jungleruins": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "mesaruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "coldruins": {
+    "cluster_value_per_chunk": 1.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "vyncanjungle": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "vyncanmesa": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 1.2
+  },
+  "lizardmentribal": {
+    "cluster_value_per_chunk": 2.5,
+    "generation_chance": 1.0,
+    "weight": 2.2
+  },
+  "oceancastaway": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.2
+  },
+  "oceanrocky": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.2
+  },
+  "oceanplains": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.2
+  },
+  "oceanforestspires": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.2
+  },
+  "oceanopen": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 1.7
+  },
+  "oceancold": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanforestandplains": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanbirchforest": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanjungle": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceansavanna": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanrockspires": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanjungleflat": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceansearocks": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanmountain": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  },
+  "oceanswampy": {
+    "cluster_value_per_chunk": 0.5,
+    "generation_chance": 1.0,
+    "weight": 0.1
+  }
+}

@@ -1,0 +1,42 @@
+[
+	{
+		"links": [
+			{
+				"text": "Research",
+				"chapter": "research"
+			},
+			{
+				"text": "Torque",
+				"chapter": "torque"
+			},
+			{
+				"text": "Machines",
+				"chapter": "machines"
+			},
+			{
+				"text": "Warehouse",
+				"chapter": "warehouse"
+			},
+			{
+				"text": "NPCs",
+				"chapter": "npcs"
+			},
+			{
+				"text": "Tribes and Nations",
+				"chapter": "factions"
+			},
+			{
+				"text": "Structures",
+				"chapter": "structures"
+			},
+			{
+				"text": "Decoration Blocks",
+				"chapter": "decoration"
+			},
+			{
+				"text": "Vehicles",
+				"chapter": "vehicles"
+			}
+		]
+	}
+]

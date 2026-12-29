@@ -1,0 +1,15 @@
+{
+  "dependencies": [
+    "ancientwarfare:engineering"
+  ],
+  "resources": [
+    "minecraft:iron_pickaxe",
+    "minecraft:furnace_minecart",
+    {
+      "ingredient": "minecraft:powered_rail",
+      "count": 6
+    },
+    "minecraft:bucket"
+  ],
+  "time": 200
+}

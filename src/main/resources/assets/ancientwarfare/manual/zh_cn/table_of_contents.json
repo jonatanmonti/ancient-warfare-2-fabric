@@ -1,0 +1,38 @@
+[
+	{
+		"links": [
+			{
+				"text": "研究",
+				"chapter": "research"
+			},
+			{
+				"text": "扭矩",
+				"chapter": "torque"
+			},
+			{
+				"text": "机器",
+				"chapter": "machines"
+			},
+			{
+				"text": "仓库",
+				"chapter": "warehouse"
+			},
+			{
+				"text": "NPCs",
+				"chapter": "npcs"
+			},
+			{
+				"text": "派系",
+				"chapter": "factions"
+			},
+			{
+				"text": "结构",
+				"chapter": "structures"
+			},
+			{
+				"text": "攻城器械",
+				"chapter": "vehicles"
+			}
+		]
+	}
+]

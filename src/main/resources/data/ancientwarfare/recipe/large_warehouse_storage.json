@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:trade",
+  "pattern": [
+    "PIP",
+    "ICI",
+    "PIP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "#c:chests/wooden",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:large_warehouse_storage"
+  }
+}

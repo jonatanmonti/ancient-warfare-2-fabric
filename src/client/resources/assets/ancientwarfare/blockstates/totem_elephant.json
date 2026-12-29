@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,part=0": {
+   "model": "ancientwarfare:block/totem_part_elephant_body"
+  },
+  "facing=north,part=1": {
+   "model": "ancientwarfare:block/decor_filler"
+  },
+  "facing=north,part=2": {
+   "model": "ancientwarfare:block/totem_part_elephant_right"
+  },
+  "facing=north,part=3": {
+   "model": "ancientwarfare:block/decor_filler"
+  },
+  "facing=north,part=4": {
+   "model": "ancientwarfare:block/totem_part_elephant_left"
+  },
+  "facing=north,part=5": {
+   "model": "ancientwarfare:block/decor_filler"
+  },
+  "facing=south,part=0": {
+   "model": "ancientwarfare:block/totem_part_elephant_body",
+   "y": 180
+  },
+  "facing=south,part=1": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 180
+  },
+  "facing=south,part=2": {
+   "model": "ancientwarfare:block/totem_part_elephant_right",
+   "y": 180
+  },
+  "facing=south,part=3": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 180
+  },
+  "facing=south,part=4": {
+   "model": "ancientwarfare:block/totem_part_elephant_left",
+   "y": 180
+  },
+  "facing=south,part=5": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 180
+  },
+  "facing=west,part=0": {
+   "model": "ancientwarfare:block/totem_part_elephant_body",
+   "y": 270
+  },
+  "facing=west,part=1": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 270
+  },
+  "facing=west,part=2": {
+   "model": "ancientwarfare:block/totem_part_elephant_right",
+   "y": 270
+  },
+  "facing=west,part=3": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 270
+  },
+  "facing=west,part=4": {
+   "model": "ancientwarfare:block/totem_part_elephant_left",
+   "y": 270
+  },
+  "facing=west,part=5": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 270
+  },
+  "facing=east,part=0": {
+   "model": "ancientwarfare:block/totem_part_elephant_body",
+   "y": 90
+  },
+  "facing=east,part=1": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 90
+  },
+  "facing=east,part=2": {
+   "model": "ancientwarfare:block/totem_part_elephant_right",
+   "y": 90
+  },
+  "facing=east,part=3": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 90
+  },
+  "facing=east,part=4": {
+   "model": "ancientwarfare:block/totem_part_elephant_left",
+   "y": 90
+  },
+  "facing=east,part=5": {
+   "model": "ancientwarfare:block/decor_filler",
+   "y": 90
+  }
+ }
+}

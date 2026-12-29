@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:trade",
+  "pattern": [
+    "LWL",
+    "WCW",
+    "LWL"
+  ],
+  "key": {
+    "C": "#c:chests/wooden",
+    "W": "minecraft:white_wool",
+    "L": "#c:leathers"
+  },
+  "result": {
+    "id": "ancientwarfare:travel_backpack"
+  }
+}

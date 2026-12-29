@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:engineering",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 4
+    },
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:iron_core_wood",
+    "count": 8
+  }
+}

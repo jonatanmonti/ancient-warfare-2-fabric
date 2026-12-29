@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:conscription",
+  "pattern": [
+    "GF",
+    "GT"
+  ],
+  "key": {
+    "T": "minecraft:wooden_sword",
+    "F": "ancientwarfare:food_bundle",
+    "G": "#c:ingots/gold"
+  },
+  "result": {
+    "id": "ancientwarfare:npc_spawner",
+    "components": {
+      "minecraft:entity_data": {
+        "id": "ancientwarfare:player_owned_npc",
+        "role": "combat"
+      }
+    }
+  }
+}

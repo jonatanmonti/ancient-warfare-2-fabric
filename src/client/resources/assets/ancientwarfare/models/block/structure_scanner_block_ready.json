@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "particle": "ancientwarfare:block/scanner_front",
+  "down": "ancientwarfare:block/scanner_top",
+  "up": "ancientwarfare:block/scanner_top",
+  "north": "ancientwarfare:block/scanner_front",
+  "west": "ancientwarfare:block/scanner_front",
+  "south": "ancientwarfare:block/scanner_front",
+  "east": "ancientwarfare:block/scanner_front"
+ }
+}

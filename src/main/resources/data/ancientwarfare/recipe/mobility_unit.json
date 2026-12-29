@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:the_wheel",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 2
+    },
+    "minecraft:piston",
+    {
+      "ingredient": "#c:dusts/redstone",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:mobility_unit"
+  }
+}

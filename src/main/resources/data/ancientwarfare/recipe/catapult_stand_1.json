@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:treated_wood",
+      "count": 5
+    },
+    {
+      "ingredient": "ancientwarfare:torsion_unit",
+      "count": 3
+    },
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:catapult_stand_1"
+  }
+}

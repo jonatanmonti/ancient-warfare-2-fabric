@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "_P_",
+    "_W_",
+    "_S_"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "S": "minecraft:stone",
+    "W": "#c:player_workstations/crafting_tables",
+    "_": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:drafting_station"
+  }
+}

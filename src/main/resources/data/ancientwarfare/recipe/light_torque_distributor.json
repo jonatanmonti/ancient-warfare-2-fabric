@@ -1,0 +1,16 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:the_wheel",
+  "pattern": [
+    " S ",
+    "GGG",
+    " S "
+  ],
+  "key": {
+    "S": "ancientwarfare:wooden_shaft",
+    "G": "ancientwarfare:wooden_gear"
+  },
+  "result": {
+    "id": "ancientwarfare:light_torque_distributor"
+  }
+}

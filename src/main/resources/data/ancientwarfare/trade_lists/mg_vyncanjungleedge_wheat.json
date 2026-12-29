@@ -1,0 +1,166 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:jungle_log",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:wheat_seeds",
+            "amount": 16
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:oak_log",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:wheat_seeds",
+            "amount": 16
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:jungle_log",
+            "amount": 12
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:furnace",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 3
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:charcoal",
+            "amount": 4
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:stone_hoe",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 16
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:wheat",
+            "amount": 5
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:potato",
+            "amount": 9
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 9
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:charcoal",
+            "amount": 24
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:bucket",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 6
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:bread",
+            "amount": 32
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:cobblestone",
+            "amount": 10
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 15
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:bread",
+            "amount": 7
+          }
+        ],
+        "output": [
+          {
+            "id": "ancientwarfare:loot_basket",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 8
+    },
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:hay_block",
+            "amount": 3
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:gold_nugget",
+            "amount": 1
+          }
+        ]
+      },
+      "refill_time": 168000,
+      "max_trades": 12
+    }
+  ]
+}

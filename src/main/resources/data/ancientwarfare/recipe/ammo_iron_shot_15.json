@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:iron_casing",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:gunpowders",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_iron_shot_15",
+    "count": 8
+  }
+}

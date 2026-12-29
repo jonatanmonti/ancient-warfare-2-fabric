@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:command",
+  "pattern": [
+    "  M",
+    " I ",
+    "S  "
+  ],
+  "key": {
+    "S": "#c:rods/wooden",
+    "I": "#c:ingots/iron",
+    "M": "#minecraft:planks"
+  },
+  "result": {
+    "id": "ancientwarfare:wooden_command_baton"
+  }
+}

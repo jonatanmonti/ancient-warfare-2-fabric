@@ -1,0 +1,22 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:ballistics",
+  "ingredients": [
+    {
+      "ingredient": "#c:rods/wooden",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:ingots/iron",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:feathers",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:ammo_ballista_bolt",
+    "count": 8
+  }
+}

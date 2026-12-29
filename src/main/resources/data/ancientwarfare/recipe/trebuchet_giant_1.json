@@ -1,0 +1,23 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:siege_warfare",
+  "ingredients": [
+    {
+      "ingredient": "ancientwarfare:treated_wood",
+      "count": 20
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 24
+    },
+    {
+      "ingredient": "#c:leathers",
+      "count": 12
+    },
+    "ancientwarfare:counter_weight_unit",
+    "ancientwarfare:equipment_bay"
+  ],
+  "result": {
+    "id": "ancientwarfare:trebuchet_giant_1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:leadership",
+  "pattern": [
+    "  S",
+    "PI ",
+    "PP "
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "#c:rods/wooden",
+    "I": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "ancientwarfare:lute"
+  }
+}

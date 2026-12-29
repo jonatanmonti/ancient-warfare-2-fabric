@@ -1,0 +1,10 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "ancientwarfare:block/stone_sarcophagus",
+  "model": {
+   "type": "ancientwarfare:coffin",
+   "kind": "stone"
+  }
+ }
+}

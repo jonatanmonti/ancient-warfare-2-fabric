@@ -1,0 +1,123 @@
+package io.github.steaf23.ancientwarfare.automation.warehouse;
+
+import io.github.steaf23.ancientwarfare.core.menu.ExtendedContainerMenu;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * A menu with slots that only show what kind of item someone chose, and how many. The item itself stays with the player.
+ */
+public abstract class FilterMenu extends ExtendedContainerMenu {
+
+	public static final int MAX_AMOUNT = 9999;
+	private static final int BIG_STEP = 16;
+
+	private final @Nullable FilterHolder holder;
+	private final boolean hasAmounts;
+
+	/**
+	 * @param holder null on the client.
+	 * @param hasAmounts whether the filters are about a number of items, and not only about the kind.
+	 */
+	protected FilterMenu(MenuType<?> type, int containerId, Inventory playerInv, @Nullable FilterHolder holder, boolean hasAmounts) {
+		super(type, containerId, playerInv);
+		this.holder = holder;
+		this.hasAmounts = hasAmounts;
+	}
+
+	/** Has to come after all other slots, so shift clicking other slots can leave these alone. */
+	protected void addFilterSlots(int count, int x, int y, int xStep, int yStep) {
+		FilterContainer container = new FilterContainer(holder == null ? new Filters(count) : holder.getFilters());
+		for (int i = 0; i < count; i++) {
+			addSlot(new FilterSlot(container, i, x + i * xStep, y + i * yStep));
+		}
+	}
+
+	@Override
+	public void clicked(int slotIndex, int button, ContainerInput input, Player player) {
+		if (slotIndex < 0 || slotIndex >= slots.size() || !(slots.get(slotIndex) instanceof FilterSlot slot)) {
+			super.clicked(slotIndex, button, input, player);
+			return;
+		}
+		ItemStack current = slot.getItem();
+		ItemStack changed = switch (input) {
+			case PICKUP -> {
+				if (!getCarried().isEmpty()) {
+					yield getCarried().copyWithCount(hasAmounts && button == 0 ? getCarried().getCount() : 1);
+				}
+				yield hasAmounts ? withAmount(current, current.getCount() + (button == 0 ? 1 : -1)) : ItemStack.EMPTY;
+			}
+			case QUICK_MOVE -> hasAmounts ? withAmount(current, current.getCount() + (button == 0 ? BIG_STEP : -BIG_STEP)) : ItemStack.EMPTY;
+			case THROW -> ItemStack.EMPTY;
+			default -> current;
+		};
+		if (!ItemStack.matches(current, changed)) {
+			slot.set(changed);
+			if (holder != null) {
+				holder.onFiltersChanged();
+			}
+		}
+	}
+
+	private static ItemStack withAmount(ItemStack stack, int amount) {
+		return stack.copyWithCount(Math.clamp(amount, 0, MAX_AMOUNT));
+	}
+
+	@Override
+	public boolean canDragTo(Slot slot) {
+		return !(slot instanceof FilterSlot) && super.canDragTo(slot);
+	}
+
+	@Override
+	public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+		return !(slot instanceof FilterSlot) && super.canTakeItemForPickAll(stack, slot);
+	}
+
+	public static class FilterSlot extends Slot {
+
+		FilterSlot(FilterContainer container, int slot, int x, int y) {
+			super(container, slot, x, y);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack stack) {
+			return false;
+		}
+
+		@Override
+		public boolean mayPickup(Player player) {
+			return false;
+		}
+
+		@Override
+		public boolean isFake() {
+			return true;
+		}
+	}
+
+	private static class FilterContainer extends SimpleContainer {
+
+		private final Filters filters;
+
+		FilterContainer(Filters filters) {
+			super(filters.size());
+			this.filters = filters;
+		}
+
+		@Override
+		public ItemStack getItem(int slot) {
+			return filters.getStack(slot).copyWithCount(filters.getAmount(slot));
+		}
+
+		@Override
+		public void setItem(int slot, ItemStack stack) {
+			filters.set(slot, stack, stack.getCount());
+		}
+	}
+}

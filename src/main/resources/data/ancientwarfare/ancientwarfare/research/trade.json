@@ -1,0 +1,22 @@
+{
+  "dependencies": [
+    "ancientwarfare:fishing",
+    "ancientwarfare:command"
+  ],
+  "resources": [
+    {
+      "ingredient": "#c:ingots/gold",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:gems/diamond",
+      "count": 3
+    },
+    "#c:gems/emerald",
+    {
+      "ingredient": "minecraft:book",
+      "count": 4
+    }
+  ],
+  "time": 200
+}

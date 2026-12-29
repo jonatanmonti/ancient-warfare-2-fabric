@@ -1,0 +1,18 @@
+{
+  "type": "ancientwarfare:research_shapeless",
+  "research": "ancientwarfare:the_wheel",
+  "ingredients": [
+    "#c:ingots/iron",
+    {
+      "ingredient": "#c:rods/wooden",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:strings",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "ancientwarfare:torsion_unit"
+  }
+}

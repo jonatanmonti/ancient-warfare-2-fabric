@@ -1,0 +1,17 @@
+{
+  "type": "ancientwarfare:research_shaped",
+  "research": "ancientwarfare:construction",
+  "pattern": [
+    "SSS",
+    "PPP",
+    "PRP"
+  ],
+  "key": {
+    "P": "#c:ingots/iron",
+    "R": "#c:dusts/redstone",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "ancientwarfare:gate_double_iron"
+  }
+}

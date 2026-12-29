@@ -1,0 +1,22 @@
+{
+  "trades": [
+    {
+      "trade": {
+        "input": [
+          {
+            "id": "minecraft:gold_ingot",
+            "amount": 2
+          }
+        ],
+        "output": [
+          {
+            "id": "minecraft:wheat",
+            "amount": 4
+          }
+        ]
+      },
+      "refill_time": 100,
+      "max_trades": 2000
+    }
+  ]
+}
