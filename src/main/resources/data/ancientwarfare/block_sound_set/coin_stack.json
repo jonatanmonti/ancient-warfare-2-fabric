@@ -1,0 +1,7 @@
+{
+  "break_sound": "ancientwarfare:coin_stack_break",
+  "step_sound": "ancientwarfare:coin_stack_interact",
+  "place_sound": "ancientwarfare:coin_stack_interact",
+  "hit_sound": "ancientwarfare:coin_stack_interact",
+  "fall_sound": "ancientwarfare:coin_stack_break"
+}

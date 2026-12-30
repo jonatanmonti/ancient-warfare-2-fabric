@@ -5,7 +5,7 @@ import io.github.steaf23.ancientwarfare.vehicle.Ammo;
 import io.github.steaf23.ancientwarfare.vehicle.Ballistics;
 import io.github.steaf23.ancientwarfare.vehicle.VehicleType;
 import io.github.steaf23.ancientwarfare.vehicle.WarVehicle;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -27,7 +27,7 @@ public final class VehicleOverlay {
 	private VehicleOverlay() {
 	}
 
-	public static void draw(LevelRenderContext context) {
+	public static void draw(LevelSubmitContext context) {
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
 		if (player == null || !(player.getVehicle() instanceof WarVehicle vehicle)) {
@@ -72,7 +72,7 @@ public final class VehicleOverlay {
 		return path;
 	}
 
-	private static void drawPath(LevelRenderContext context, List<Vec3> path, Vec3 moved) {
+	private static void drawPath(LevelSubmitContext context, List<Vec3> path, Vec3 moved) {
 		RenderHelper.customGeometry(context, RenderTypes.debugQuads(), (consumer, poses, cameraPos) -> {
 			for (int i = 1; i < path.size(); i++) {
 				Vec3 from = path.get(i - 1).add(moved).subtract(cameraPos);
@@ -82,7 +82,7 @@ public final class VehicleOverlay {
 		});
 	}
 
-	private static void drawBox(LevelRenderContext context, AABB box, float red, float green, float blue) {
+	private static void drawBox(LevelSubmitContext context, AABB box, float red, float green, float blue) {
 		RenderHelper.customGeometry(context, RenderTypes.debugQuads(), (consumer, poses, cameraPos) -> {
 			Vec3 direction = cameraPos.subtract(box.getCenter()).normalize();
 			RenderHelper.renderBoxOutline(poses.last().pose(), consumer, box.move(cameraPos.reverse()), red, green, blue, 0.6f, direction);

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 //? if <= 26.1 {
 /*import net.minecraft.client.renderer.MultiBufferSource;
  *///?}
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -81,7 +81,7 @@ public class RenderHelper {
 	}
 
 	//? if <26.3 {
-	/*public static void customGeometry(LevelRenderContext renderContext, RenderType renderType, RenderCustomGeometry renderer) {
+	/*public static void customGeometry(LevelSubmitContext renderContext, RenderType renderType, RenderCustomGeometry renderer) {
 		PoseStack poses = renderContext.poseStack();
 		Vec3 camPos = renderContext.levelState().cameraRenderState.pos;
 
@@ -95,7 +95,7 @@ public class RenderHelper {
 	}
 	*///?} else {
 
-	public static void customGeometry(LevelRenderContext renderContext, RenderType renderType, RenderCustomGeometry renderer) {
+	public static void customGeometry(LevelSubmitContext renderContext, RenderType renderType, RenderCustomGeometry renderer) {
 		PoseStack poses = renderContext.poseStack();
 
 		renderContext.submitNodeCollector().submitCustomGeometry(poses, renderType, (pose, buffer) -> {

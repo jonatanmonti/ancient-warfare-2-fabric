@@ -46,7 +46,7 @@ public class ResearchStationMenu extends ExtendedContainerMenu {
 		this.container = container;
 		this.station = station;
 
-		addSlot(new Slot(container, ResearchStationBlockEntity.BOOK_SLOT, 8, 22) {
+		addSlot(new Slot(container, ResearchStationBlockEntity.BOOK_SLOT, 8, 22, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ResearchBook.getResearcher(stack) != null;
@@ -59,7 +59,7 @@ public class ResearchStationMenu extends ExtendedContainerMenu {
 		});
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 3; x++) {
-				addSlot(new Slot(container, ResearchStationBlockEntity.FIRST_RESOURCE_SLOT + y * 3 + x, 26 + 18 * x, 98 + 18 * y));
+				addSlot(new Slot(container, ResearchStationBlockEntity.FIRST_RESOURCE_SLOT + y * 3 + x, 26 + 18 * x, 98 + 18 * y, Slot.Section.CONTAINER));
 			}
 		}
 		addStandardInventorySlots(playerInv, 8, 158);

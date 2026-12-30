@@ -5,7 +5,6 @@ import io.github.steaf23.ancientwarfare.vehicle.VehicleItems;
 import io.github.steaf23.ancientwarfare.vehicle.VehicleType;
 import io.github.steaf23.ancientwarfare.vehicle.WarVehicle;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -24,7 +23,7 @@ public class VehicleHud implements HudElement {
 	private static final int LINE_HEIGHT = 10;
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker tracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.player == null || !(minecraft.player.getVehicle() instanceof WarVehicle vehicle)) {
 			return;

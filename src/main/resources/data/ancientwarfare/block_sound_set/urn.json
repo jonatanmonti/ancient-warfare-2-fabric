@@ -1,0 +1,7 @@
+{
+  "break_sound": "ancientwarfare:urn_break",
+  "step_sound": "minecraft:block.decorated_pot.step",
+  "place_sound": "minecraft:block.decorated_pot.place",
+  "hit_sound": "minecraft:block.decorated_pot.hit",
+  "fall_sound": "minecraft:block.decorated_pot.fall"
+}

@@ -17,7 +17,7 @@ public class SpritePartWidget extends AbstractWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		part.blit(graphics, this.getX(), this.getY());
 	}
 

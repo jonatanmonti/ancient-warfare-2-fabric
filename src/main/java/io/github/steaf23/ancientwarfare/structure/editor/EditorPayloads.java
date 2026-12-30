@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.editor;
 
+import net.minecraft.nbt.NbtAccounter;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.structure.block.sound.SoundBlockEntity;
 import io.github.steaf23.ancientwarfare.structure.block.sound.SoundSettings;
@@ -50,7 +51,7 @@ public final class EditorPayloads {
 		public static final Type<SetSounds> ID = new Type<>(AncientWarfare.id("set_sounds"));
 		public static final StreamCodec<ByteBuf, SetSounds> CODEC = StreamCodec.composite(
 				BlockPos.STREAM_CODEC, SetSounds::pos,
-				ByteBufCodecs.fromCodec(SoundSettings.CODEC), SetSounds::settings,
+				ByteBufCodecs.fromCodec(SoundSettings.CODEC, NbtAccounter::defaultQuota), SetSounds::settings,
 				SetSounds::new);
 
 		@Override
@@ -63,7 +64,7 @@ public final class EditorPayloads {
 		public static final Type<SetStatue> ID = new Type<>(AncientWarfare.id("set_statue"));
 		public static final StreamCodec<ByteBuf, SetStatue> CODEC = StreamCodec.composite(
 				BlockPos.STREAM_CODEC, SetStatue::pos,
-				ByteBufCodecs.fromCodec(StatueInfo.CODEC), SetStatue::info,
+				ByteBufCodecs.fromCodec(StatueInfo.CODEC, NbtAccounter::defaultQuota), SetStatue::info,
 				SetStatue::new);
 
 		@Override

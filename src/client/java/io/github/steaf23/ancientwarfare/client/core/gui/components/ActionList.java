@@ -83,7 +83,7 @@ public class ActionList extends ObjectSelectionList<ActionList.Line> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			Font font = Minecraft.getInstance().font;
 			graphics.text(font, hovered ? text.copy().withStyle(style -> style.withUnderlined(true)) : text, getContentX(), getContentY(), color, shadow);
 		}

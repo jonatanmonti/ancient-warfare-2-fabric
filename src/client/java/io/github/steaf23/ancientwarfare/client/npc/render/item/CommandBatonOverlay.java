@@ -28,13 +28,13 @@ import java.util.UUID;
 //? if <= 1.21.11 {
 /*import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 *///?} else {
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 //?}
 
 public class CommandBatonOverlay {
 
-	//~ if <=1.21.11 'LevelRenderContext' -> 'WorldRenderContext'
-	public static void renderOutlineBoxes(LevelRenderContext context) {
+	//~ if <=1.21.11 'LevelSubmitContext' -> 'WorldRenderContext'
+	public static void renderOutlineBoxes(LevelSubmitContext context) {
 		if (Minecraft.getInstance() == null || Minecraft.getInstance().player == null || Minecraft.getInstance().level == null) {
 			return;
 		}

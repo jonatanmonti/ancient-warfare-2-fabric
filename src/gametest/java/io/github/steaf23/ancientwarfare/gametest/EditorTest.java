@@ -281,6 +281,11 @@ class EditorTest {
 		});
 		context.waitTicks(20);
 		context.takeScreenshot("editor_preview");
+		// The other way that the game has to draw what is transparent.
+		context.runOnClient(client -> client.options.improvedTransparency().set(true));
+		context.waitTicks(10);
+		context.takeScreenshot("editor_preview_improved");
+		context.runOnClient(client -> client.options.improvedTransparency().set(false));
 		int shown = context.computeOnClient(_ -> StructurePreviewRenderer.size());
 		check(shown > 50, "The preview has " + shown + " blocks");
 		game.getServer().runOnServer(server -> player(server).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));

@@ -124,7 +124,7 @@ public class OptionList extends SubScreen {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractInventoryBackground(graphics, mainLayout);
 		ScreenHelper.extractScrollAreaBackground(graphics, scrollable);
 	}

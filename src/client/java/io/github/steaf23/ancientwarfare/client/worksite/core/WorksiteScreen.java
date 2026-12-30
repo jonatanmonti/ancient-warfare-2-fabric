@@ -47,7 +47,7 @@ public class WorksiteScreen extends ExtendedScreen<WorksiteMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 7, LABEL_COLOR, false);
 		for (WorksiteMenu.Label label : menu.getLabels()) {
 			graphics.text(font, Component.translatable("gui.ancientwarfare.worksite.section." + label.section()), label.x(), label.y(), LABEL_COLOR, false);
@@ -56,14 +56,16 @@ public class WorksiteScreen extends ExtendedScreen<WorksiteMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		ScreenHelper.extractEnergyBar(graphics, leftPos + 110, topPos + 7, 60, 8, menu.getEnergy() / AbstractWorksiteBlockEntity.MAX_ENERGY);
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		if (isHovering(110, 7, 60, 8, mouseX, mouseY)) {
 			graphics.setTooltipForNextFrame(font, Component.translatable("gui.ancientwarfare.energy", menu.getEnergy(), (int) AbstractWorksiteBlockEntity.MAX_ENERGY), mouseX, mouseY);
 		}

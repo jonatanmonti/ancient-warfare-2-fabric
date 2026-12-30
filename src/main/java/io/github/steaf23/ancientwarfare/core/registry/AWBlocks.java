@@ -70,7 +70,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
@@ -118,15 +118,15 @@ public class AWBlocks {
 			.noCollision()
 			.pushReaction(PushReaction.IMMOVEABLE)
 			.lightLevel(_ -> 13)
-			.sound(SoundType.WOOD), false);
+			.sound(BlockSoundSets.WOOD), false);
 	public static final Block DRAFTING_STATION = register("drafting_station", DraftingStationBlock::new, BlockBehaviour.Properties.of()
 			.strength(2.0f)
 			.noOcclusion()
-			.sound(SoundType.WOOD), true);
+			.sound(BlockSoundSets.WOOD), true);
 	public static final Block STRUCTURE_BUILDER = register("structure_builder_block", StructureBuilderBlock::new, BlockBehaviour.Properties.of()
 			.strength(2.0f)
 			.pushReaction(PushReaction.IMMOVEABLE)
-			.sound(SoundType.WOOD), false);
+			.sound(BlockSoundSets.WOOD), false);
 
 	public static final Block FACTION_BANNER = register("faction_banner", FactionBannerBlock::new, BlockBehaviour.Properties.of(), false);
 	public static final Block FACTION_WALL_BANNER = register("faction_wall_banner", FactionWallBannerBlock::new, BlockBehaviour.Properties.of(), false);
@@ -135,16 +135,16 @@ public class AWBlocks {
 	public static final Block SURVEY_STAKE = register("survey_stake", SurveyStakeBlock::new, BlockBehaviour.Properties.of()
 			.noOcclusion()
 			.noCollision()
-			.sound(SoundType.WOOD), false);
+			.sound(BlockSoundSets.WOOD), false);
 
 	public static final Block RESEARCH_STATION = register("research_station", ResearchStationBlock::new, BlockBehaviour.Properties.of()
 			.strength(2.0f)
 			.noOcclusion()
-			.sound(SoundType.WOOD), true);
+			.sound(BlockSoundSets.WOOD), true);
 	public static final Block ENGINEERING_STATION = register("engineering_station", properties -> new WorksiteBlock(properties, EngineeringStationBlockEntity::new), BlockBehaviour.Properties.of()
 			.strength(2.0f)
 			.noOcclusion()
-			.sound(SoundType.WOOD), true);
+			.sound(BlockSoundSets.WOOD), true);
 
 	public static final Block AUTO_CRAFTING = register("auto_crafting", properties -> new ActiveWorksiteBlock(properties, AutoCraftingBlockEntity::new), wood().noOcclusion(), true);
 
@@ -170,9 +170,9 @@ public class AWBlocks {
 	public static final Block CHUNK_LOADER_SIMPLE = register("chunk_loader_simple", ChunkLoaderBlock::new, wood(), true);
 	public static final Block CHUNK_LOADER_DELUXE = register("chunk_loader_deluxe", DeluxeChunkLoaderBlock::new, wood(), true);
 
-	public static final Block SOUND_BLOCK = register("sound_block", SoundBlock::new, BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.STONE).noOcclusion(), true);
+	public static final Block SOUND_BLOCK = register("sound_block", SoundBlock::new, BlockBehaviour.Properties.of().strength(2.0f).sound(BlockSoundSets.STONE).noOcclusion(), true);
 
-	public static final Block STATUE = register("statue", StatueBlock::new, BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.STONE).noOcclusion().noCollision(), true);
+	public static final Block STATUE = register("statue", StatueBlock::new, BlockBehaviour.Properties.of().strength(2.0f).sound(BlockSoundSets.STONE).noOcclusion().noCollision(), true);
 	public static final Block SCANNER = register("structure_scanner_block", ScannerBlock::new, wood(), true);
 
 	private static Map<WarehouseStorageBlock.Size, Block> registerStorages() {
@@ -200,7 +200,7 @@ public class AWBlocks {
 	}
 
 	private static BlockBehaviour.Properties machine() {
-		return BlockBehaviour.Properties.of().strength(2.0f).noOcclusion().dynamicShape().sound(SoundType.STONE);
+		return BlockBehaviour.Properties.of().strength(2.0f).noOcclusion().dynamicShape().sound(BlockSoundSets.STONE);
 	}
 
 	private static Block registerWorksite(String name, SimpleEntityBlock.BlockEntityFactory factory) {
@@ -208,7 +208,7 @@ public class AWBlocks {
 	}
 
 	private static BlockBehaviour.Properties wood() {
-		return BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD);
+		return BlockBehaviour.Properties.of().strength(2.0f).sound(BlockSoundSets.WOOD);
 	}
 
 	public static Block register(String name, BlockBehaviour.Properties settings, boolean withItem) {

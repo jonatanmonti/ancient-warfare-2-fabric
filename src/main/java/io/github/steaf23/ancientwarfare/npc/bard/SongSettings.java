@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.bard;
 
+import net.minecraft.nbt.NbtAccounter;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
@@ -26,11 +27,11 @@ public record SongSettings(List<Tune> tunes, boolean random, boolean onlyForPlay
 			Codec.INT.fieldOf("pause").forGetter(SongSettings::pause)
 	).apply(i, SongSettings::new));
 
-	public static final StreamCodec<ByteBuf, SongSettings> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+	public static final StreamCodec<ByteBuf, SongSettings> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
 	public SongSettings {
 		tunes = tunes.stream().distinct().sorted().toList();
-		pause = Mth.clamp(pause, 0, MAX_PAUSE);
+		pause = Math.clamp(pause, 0, MAX_PAUSE);
 	}
 
 	public SongSettings toggle(Tune tune) {

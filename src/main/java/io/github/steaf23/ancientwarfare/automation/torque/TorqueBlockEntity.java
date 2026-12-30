@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -193,7 +194,7 @@ public abstract class TorqueBlockEntity extends BlockEntity implements TorqueTil
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveCustomOnly(registries);
 	}
 

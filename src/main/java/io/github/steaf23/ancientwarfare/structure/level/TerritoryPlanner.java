@@ -16,7 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -59,7 +59,7 @@ class TerritoryPlanner {
 	private final StructureMap map;
 	private final ServerLevel level;
 	private final Structure.GenerationContext context;
-	private final BiomeResolver biomes;
+	private final NoiseBiomeResolver biomes;
 	private final Identifier dimension;
 	private final int seaLevel;
 	private final Optional<Holder.Reference<StructureSet>> villages;
@@ -389,6 +389,6 @@ class TerritoryPlanner {
 		int column = x & ~1;
 		int row = z & ~1;
 		return floorHeights.computeIfAbsent(BlockPos.asLong(column, 0, row),
-				ignored -> context.chunkGenerator().getBaseHeight(column, row, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()));
+				ignored -> context.chunkGenerator().getFirstFreeHeight(column, row, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()));
 	}
 }

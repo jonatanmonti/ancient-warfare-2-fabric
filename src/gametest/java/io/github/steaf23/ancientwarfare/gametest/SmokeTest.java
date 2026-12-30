@@ -77,6 +77,7 @@ public class SmokeTest implements FabricClientGameTest {
 					context.getInput().resizeWindow(1920, 1080);
 					context.runOnClient(client -> client.gui.hud.toggle());
 				}
+				CreativeTest.run(context, game);
 				new ClickTest(context, game, origin.offset(-60, -1, 0)).run();
 				new EverythingTest(context, game, origin.offset(-60, -1, 60)).run();
 				new NpcJobTest(context, game, origin.offset(40, -1, 0)).run();
@@ -128,6 +129,7 @@ public class SmokeTest implements FabricClientGameTest {
 
 			// Otherwise the npcs of the other tests would use these blocks.
 			game.getServer().runCommand("fill %d %d %d %d %d %d air".formatted(origin.getX() - 26, origin.getY(), origin.getZ() + 6, origin.getX() + 26, origin.getY() + 4, origin.getZ() + 22));
+			CreativeTest.run(context, game);
 			testStations(context, game, origin.offset(0, 0, -6));
 			testTools(game, origin.offset(6, 0, -6));
 			testNotes(game);

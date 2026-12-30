@@ -56,7 +56,7 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 
 		addRows(AutoCraftingBlockEntity.FIRST_STORAGE_SLOT, 2, 81, false);
 		addRows(AutoCraftingBlockEntity.FIRST_OUTPUT_SLOT, 1, 129, true);
-		addSlot(new Slot(container, AutoCraftingBlockEntity.BOOK_SLOT, 8, 34) {
+		addSlot(new Slot(container, AutoCraftingBlockEntity.BOOK_SLOT, 8, 34, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return container.canPlaceItem(getContainerSlot(), stack);
@@ -68,7 +68,7 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 			}
 		});
 		for (int i = 0; i < AutoCraftingBlockEntity.MATRIX_SIZE; i++) {
-			addSlot(new Slot(container, i, 44 + i % 3 * 18, 16 + i / 3 * 18) {
+			addSlot(new Slot(container, i, 44 + i % 3 * 18, 16 + i / 3 * 18, Slot.Section.INPUT) {
 				@Override
 				public int getMaxStackSize() {
 					return 1;
@@ -76,7 +76,7 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 			});
 		}
 		addStandardInventorySlots(playerInv, 8, 159);
-		addSlot(new Slot(result, 0, 134, 34) {
+		addSlot(new Slot(result, 0, 134, 34, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;
@@ -108,7 +108,7 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 
 	private void addRows(int firstSlot, int rows, int y, boolean output) {
 		for (int i = 0; i < rows * 9; i++) {
-			addSlot(new Slot(container, firstSlot + i, 8 + i % 9 * 18, y + i / 9 * 18) {
+			addSlot(new Slot(container, firstSlot + i, 8 + i % 9 * 18, y + i / 9 * 18, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return !output;

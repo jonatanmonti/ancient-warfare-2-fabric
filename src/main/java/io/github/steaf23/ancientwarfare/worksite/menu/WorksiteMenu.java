@@ -66,7 +66,7 @@ public class WorksiteMenu extends ExtendedContainerMenu {
 		for (Section section : site.sections()) {
 			labels.add(new Label(section.name(), x, y));
 			for (int i = 0; i < section.size(); i++) {
-				addSlot(new Slot(container, section.start() + i, x + i % 9 * 18, y + LABEL_HEIGHT + i / 9 * 18) {
+				addSlot(new Slot(container, section.start() + i, x + i % 9 * 18, y + LABEL_HEIGHT + i / 9 * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return section.filter().test(stack);

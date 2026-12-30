@@ -8,7 +8,6 @@ import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import io.github.steaf23.ancientwarfare.npc.item.CommandBaton;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,7 +27,7 @@ public class SelectedUnitsElement implements HudElement {
 
 	@Override
 	//~ if <= 1.21.11 'extractRenderState(' -> 'render('
-	public void extractRenderState(GuiGraphicsExtractor gui, DeltaTracker tickCounter) {
+	public void extractRenderState(GuiGraphicsExtractor gui) {
 		Player player = Minecraft.getInstance().player;
 
 		if (player == null) {

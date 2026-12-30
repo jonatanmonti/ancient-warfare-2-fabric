@@ -4,7 +4,7 @@ import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlocks;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,11 +46,11 @@ public class AWDecorBlocks {
 	public static final Block ALTAR_LECTERN = decor("altar_lectern", wood(), DecorSpec.of(0, 0, 2, 16, 5, 15));
 	public static final Block ALTAR_SUN = decor("altar_sun", gold(), DecorSpec.of(3, 0, 5, 13, 14, 11));
 	public static final Map<DyeColor, Block> ALTAR_CANDLES = registerDyes("altar_candle", properties -> new ShapedBlock(properties, box(6, 0, 6, 10, 10, 10)),
-			() -> BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.CANDLE).noOcclusion().lightLevel(_ -> 12));
+			() -> BlockBehaviour.Properties.of().strength(0.4f).sound(BlockSoundSets.CANDLE).noOcclusion().lightLevel(_ -> 12));
 	public static final Map<DyeColor, Block> ALTAR_LONG_CLOTHS = registerDyes("altar_long_cloth", properties -> new ShapedBlock(properties, Shapes.block()), AWDecorBlocks::wood);
 	public static final Map<DyeColor, Block> ALTAR_SHORT_CLOTHS = registerDyes("altar_short_cloth", properties -> new ShapedBlock(properties, Shapes.block()), AWDecorBlocks::wood);
 
-	public static final Block LOOT_BASKET = decor("loot_basket", wood().sound(SoundType.GRASS), DecorSpec.of(0, 0, 1, 16, 12, 15).loot(DecorSpec.Loot.USE));
+	public static final Block LOOT_BASKET = decor("loot_basket", wood().sound(BlockSoundSets.GRASS), DecorSpec.of(0, 0, 1, 16, 12, 15).loot(DecorSpec.Loot.USE));
 	public static final Block URN = AWBlocks.register("urn", UrnBlock::new, BlockBehaviour.Properties.of().strength(0.4f).noOcclusion().sound(AWSounds.URN), true);
 	public static final List<Block> GRAVESTONES = IntStream.rangeClosed(1, 8).mapToObj(i -> decor("gravestone_" + i, stone().strength(4),
 			DecorSpec.of(0, 0, 6, 16, 16, 10).loot(i < 6 ? DecorSpec.Loot.BREAK : DecorSpec.Loot.USE))).toList();
@@ -148,15 +148,15 @@ public class AWDecorBlocks {
 	}
 
 	private static BlockBehaviour.Properties wood() {
-		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(SoundType.WOOD);
+		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(BlockSoundSets.WOOD);
 	}
 
 	private static BlockBehaviour.Properties stone() {
-		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(SoundType.STONE);
+		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(BlockSoundSets.STONE);
 	}
 
 	private static BlockBehaviour.Properties metal() {
-		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(SoundType.METAL);
+		return BlockBehaviour.Properties.of().strength(2).noOcclusion().sound(BlockSoundSets.METAL);
 	}
 
 	private static BlockBehaviour.Properties gold() {

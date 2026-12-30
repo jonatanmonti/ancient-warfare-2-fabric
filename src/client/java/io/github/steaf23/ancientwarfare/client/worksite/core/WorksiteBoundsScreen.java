@@ -117,8 +117,8 @@ public class WorksiteBoundsScreen extends WorksiteSubScreen<ExtendedContainerMen
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.drawBackground(graphics, mouseX, mouseY, deltaTicks);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		super.drawBackground(graphics);
 		int size = getCellSize();
 		int gap = size > 4 ? 1 : 0;
 		graphics.fill(getMapX(area.min().getX()) - 1, getMapY(area.min().getZ()) - 1, getMapX(area.max().getX() + 1) + 1, getMapY(area.max().getZ() + 1) + 1, GRID_COLOR);

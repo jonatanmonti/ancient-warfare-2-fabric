@@ -5,7 +5,7 @@ import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.core.util.EntityHelper;
 import io.github.steaf23.ancientwarfare.worksite.marker.SurveyArea;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import java.util.List;
 
 public class DrawSurveyKitInWorld {
 
-	public static void drawSurveyKit(LevelRenderContext context) {
+	public static void drawSurveyKit(LevelSubmitContext context) {
 		List<Vec3> stakes = getStakePositions();
 		if (stakes.isEmpty()) {
 			return;

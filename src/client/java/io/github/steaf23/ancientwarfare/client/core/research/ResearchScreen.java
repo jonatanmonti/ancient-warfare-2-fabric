@@ -84,16 +84,18 @@ public class ResearchScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 
 		SpritePart book = Manual.SPRITE.part("book");
 		book.blit(graphics, width / 2 - book.width() / 2, height / 2 - book.height() / 2);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 
 		int y = top();
 		graphics.text(font, Component.translatable("gui.ancientwarfare.research.researcher", contents.researcher().name()), leftPage(), y, TEXT_COLOR, false);

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.order;
 
+import net.minecraft.nbt.NbtAccounter;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Direction;
@@ -59,7 +60,7 @@ public interface NpcOrder<O extends NpcOrder<O>> {
 	 */
 	record Edit(Action action, int section, int index, int slot, int value) {
 		public static final StreamCodec<ByteBuf, Edit> CODEC = StreamCodec.composite(
-				ByteBufCodecs.fromCodec(Action.CODEC), Edit::action,
+				ByteBufCodecs.fromCodec(Action.CODEC, NbtAccounter::defaultQuota), Edit::action,
 				ByteBufCodecs.VAR_INT, Edit::section,
 				ByteBufCodecs.VAR_INT, Edit::index,
 				ByteBufCodecs.VAR_INT, Edit::slot,

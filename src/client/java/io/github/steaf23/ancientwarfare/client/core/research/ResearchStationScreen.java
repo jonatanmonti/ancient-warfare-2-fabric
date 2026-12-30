@@ -85,7 +85,7 @@ public class ResearchStationScreen extends ExtendedScreen<ResearchStationMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		ResearchStationPayload.Status status = menu.getStatus();
 		Component researcher = status.researcher().<Component>map(r -> Component.literal(r.name())).orElse(Component.translatable("gui.ancientwarfare.research.no_researcher"));
 		label(graphics, researcher, 8, 8);
@@ -104,7 +104,7 @@ public class ResearchStationScreen extends ExtendedScreen<ResearchStationMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 
 		int x = leftPos + BAR_X;
@@ -120,8 +120,10 @@ public class ResearchStationScreen extends ExtendedScreen<ResearchStationMenu> {
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 
 		ResearchStationPayload.Status status = menu.getStatus();
 		if (status.research().current().isEmpty() && !status.research().queue().isEmpty()) {

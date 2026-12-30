@@ -50,7 +50,7 @@ public final class StructurePreview {
 		public static final StreamCodec<ByteBuf, Blocks> CODEC = StreamCodec.composite(
 				Identifier.STREAM_CODEC, Blocks::id,
 				SIZE_CODEC, Blocks::size,
-				ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY).apply(ByteBufCodecs.list()), Blocks::states,
+				ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byIdOrThrow, Block.BLOCK_STATE_REGISTRY::getId).apply(ByteBufCodecs.list()), Blocks::states,
 				ByteBufCodecs.byteArray(MAX_BYTES), Blocks::cells,
 				Blocks::new);
 

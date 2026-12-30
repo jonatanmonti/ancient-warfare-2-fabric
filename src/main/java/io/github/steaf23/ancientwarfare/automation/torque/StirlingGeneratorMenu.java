@@ -54,7 +54,7 @@ public class StirlingGeneratorMenu extends ExtendedContainerMenu {
 		super(AWContainerMenus.STIRLING_GENERATOR, containerId, playerInv);
 		this.container = container;
 		this.data = data;
-		addSlot(new Slot(container, 0, 80, 40) {
+		addSlot(new Slot(container, 0, 80, 40, Slot.Section.FUEL) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return StirlingGeneratorBlockEntity.isFuel(stack);

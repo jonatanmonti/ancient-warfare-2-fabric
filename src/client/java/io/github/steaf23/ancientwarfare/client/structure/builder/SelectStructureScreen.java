@@ -84,13 +84,13 @@ public class SelectStructureScreen extends SubScreen {
 	}
 
 	@Override
-	public void drawBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractPanel(graphics, left, top, WIDTH, HEIGHT);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		graphics.text(font, title, left + 8, top + 7, 0xff404040, false);
 	}
 }

@@ -11,7 +11,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
@@ -149,19 +149,19 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 6, LABEL_COLOR, false);
 		Component stored = Component.translatable("gui.ancientwarfare.warehouse.storage", menu.getStoredCount(), menu.getCapacity());
 		graphics.text(font, stored, 8, GRID_Y + ROWS * 18 + 4, LABEL_COLOR, false);
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		for (int i = 0; i < COLUMNS * ROWS; i++) {
 			int x = leftPos + GRID_X + i % COLUMNS * 18;
 			int y = topPos + GRID_Y + i / COLUMNS * 18;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.SLOT, x - 1, y - 1, 18, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.SLOT, x - 1, y - 1, 18, 18);
 			int index = scrollRow * COLUMNS + i;
 			if (index < shown.size()) {
 				StoredItemsPayload.Entry entry = shown.get(index);
@@ -186,8 +186,10 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		StoredItemsPayload.Entry entry = getEntryAt(mouseX, mouseY);
 		if (entry != null && menu.getCarried().isEmpty()) {
 			List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(minecraft, entry.item()));

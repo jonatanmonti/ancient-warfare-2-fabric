@@ -51,7 +51,7 @@ public class VehicleScreen extends ExtendedScreen<VehicleMenu> {
 	}
 
 	private void scroll(int rows) {
-		int row = Mth.clamp(menu.scrolledRow() + rows, 0, menu.maxScroll());
+		int row = Math.clamp(menu.scrolledRow() + rows, 0, menu.maxScroll());
 		if (row != menu.scrolledRow() && menu.clickMenuButton(minecraft.player, VehicleMenu.scrollButton(row))) {
 			press(VehicleMenu.scrollButton(row));
 		}
@@ -100,13 +100,13 @@ public class VehicleScreen extends ExtendedScreen<VehicleMenu> {
 	}
 
 	@Override
-	public void drawBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(GuiGraphicsExtractor graphics) {
 		stats.setTooltip(Tooltip.create(statistics()));
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, font.plainSubstrByWidth(title.getString(), WIDTH - 88), titleLabelX, titleLabelY, TEXT, false);
 		VehicleType type = menu.getVehicle().vehicleType();
 		int y = VehicleMenu.SECTION_Y - 10;

@@ -22,7 +22,7 @@ public class StirlingGeneratorScreen extends ExtendedScreen<StirlingGeneratorMen
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		ScreenHelper.extractEnergyBar(graphics, leftPos + 48, topPos + 22, 80, 10, (double) menu.getEnergy() / StirlingGeneratorBlockEntity.MAX_ENERGY);
 		int x = leftPos + 102;
@@ -32,8 +32,10 @@ public class StirlingGeneratorScreen extends ExtendedScreen<StirlingGeneratorMen
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		if (isHovering(48, 22, 80, 10, mouseX, mouseY)) {
 			graphics.setTooltipForNextFrame(font, Component.translatable("gui.ancientwarfare.energy", menu.getEnergy(), StirlingGeneratorBlockEntity.MAX_ENERGY), mouseX, mouseY);
 		}

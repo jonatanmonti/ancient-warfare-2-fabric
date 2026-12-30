@@ -115,7 +115,7 @@ public class GateEntity extends Entity {
 	}
 
 	public GateType gateType() {
-		return GateType.values()[Mth.clamp(entityData.get(TYPE), 0, GateType.values().length - 1)];
+		return GateType.values()[Math.clamp(entityData.get(TYPE), 0, GateType.values().length - 1)];
 	}
 
 	public BlockPos first() {
@@ -247,7 +247,7 @@ public class GateEntity extends Entity {
 		if (moving == 0) {
 			return;
 		}
-		edge = Mth.clamp(edge + moving * gateType().speed(), 0, openEdge());
+		edge = Math.clamp(edge + moving * gateType().speed(), 0, openEdge());
 		if (!(level() instanceof ServerLevel level)) {
 			return;
 		}

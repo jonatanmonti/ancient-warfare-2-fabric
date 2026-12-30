@@ -58,8 +58,8 @@ public class WorksiteSidesScreen extends WorksiteSubScreen<ExtendedContainerMenu
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.drawBackground(graphics, mouseX, mouseY, deltaTicks);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		super.drawBackground(graphics);
 		for (MachineSide side : MachineSide.values()) {
 			graphics.text(font, Component.translatable("gui.ancientwarfare.side." + side.name().toLowerCase(Locale.ROOT)), left + 8, rowY(side) + 3, WorksiteScreen.LABEL_COLOR, false);
 			graphics.text(font, Component.translatable("gui.ancientwarfare.direction." + side.toDirection(block.getFront()).getName()), left + 64, rowY(side) + 3, WorksiteScreen.LABEL_COLOR, false);

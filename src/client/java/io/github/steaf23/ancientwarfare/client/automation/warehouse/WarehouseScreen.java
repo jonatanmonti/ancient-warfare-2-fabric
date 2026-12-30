@@ -71,20 +71,22 @@ public class WarehouseScreen extends StoredItemsScreen<WarehouseMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		graphics.text(font, playerInventoryTitle, 8, 131, LABEL_COLOR, false);
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.drawBackground(graphics, mouseX, mouseY, deltaTicks);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		super.drawBackground(graphics);
 		ScreenHelper.extractEnergyBar(graphics, leftPos + 110, topPos + 121, 60, 8, menu.getEnergy() / AbstractWorksiteBlockEntity.MAX_ENERGY);
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		if (isHovering(110, 121, 60, 8, mouseX, mouseY)) {
 			graphics.setTooltipForNextFrame(font, Component.translatable("gui.ancientwarfare.energy", menu.getEnergy(), (int) AbstractWorksiteBlockEntity.MAX_ENERGY), mouseX, mouseY);
 		}

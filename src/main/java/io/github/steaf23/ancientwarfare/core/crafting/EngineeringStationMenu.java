@@ -61,10 +61,10 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 		addSlot(new CraftResultSlot(134, 26));
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 3; x++) {
-				addSlot(new Slot(container, y * 3 + x, 44 + 18 * x, 8 + 18 * y));
+				addSlot(new Slot(container, y * 3 + x, 44 + 18 * x, 8 + 18 * y, Slot.Section.INPUT));
 			}
 		}
-		addSlot(new Slot(container, EngineeringStationBlockEntity.BOOK_SLOT, 8, 26) {
+		addSlot(new Slot(container, EngineeringStationBlockEntity.BOOK_SLOT, 8, 26, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ResearchBook.getResearcher(stack) != null;
@@ -77,7 +77,7 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 		});
 		for (int y = 0; y < storageRows; y++) {
 			for (int x = 0; x < 9; x++) {
-				addSlot(new Slot(container, EngineeringStationBlockEntity.FIRST_STORAGE_SLOT + y * 9 + x, 8 + 18 * x, 66 + 18 * y));
+				addSlot(new Slot(container, EngineeringStationBlockEntity.FIRST_STORAGE_SLOT + y * 9 + x, 8 + 18 * x, 66 + 18 * y, Slot.Section.CONTAINER));
 			}
 		}
 		playerStart = STORAGE_START + storageRows * 9;
@@ -199,7 +199,7 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 	private class CraftResultSlot extends Slot {
 
 		CraftResultSlot(int x, int y) {
-			super(result, 0, x, y);
+			super(result, 0, x, y, Section.RESULT);
 		}
 
 		@Override

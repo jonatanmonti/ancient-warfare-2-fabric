@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.core.registry;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import io.github.steaf23.ancientwarfare.client.vehicle.VehicleMissileRenderer;
 import io.github.steaf23.ancientwarfare.client.vehicle.VehicleRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -29,11 +30,11 @@ public class AWRenderer {
 	}
 
 	public static void initialize() {
-		EntityRenderers.register(AWEntities.PLAYER_NPC, NpcEntityRenderer::new);
-		EntityRenderers.register(AWEntities.FACTION_NPC, NpcEntityRenderer::new);
-		EntityRenderers.register(AWEntities.GATE, GateRenderer::new);
-		EntityRenderers.register(AWEntities.VEHICLE, VehicleRenderer::new);
-		EntityRenderers.register(AWEntities.VEHICLE_MISSILE, VehicleMissileRenderer::new);
-		EntityRenderers.register(AWEntities.SEAT, NoopRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.PLAYER_NPC, NpcEntityRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.FACTION_NPC, NpcEntityRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.GATE, GateRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.VEHICLE, VehicleRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.VEHICLE_MISSILE, VehicleMissileRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, AWEntities.SEAT, NoopRenderer::new);
 	}
 }

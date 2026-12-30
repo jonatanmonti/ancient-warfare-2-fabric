@@ -6,7 +6,7 @@ import io.github.steaf23.ancientwarfare.client.core.render.RenderHelper;
 import io.github.steaf23.ancientwarfare.structure.builder.StructurePlan;
 import io.github.steaf23.ancientwarfare.structure.builder.StructurePreview;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -63,7 +63,7 @@ public final class StructurePreviewRenderer {
 		return baked.size();
 	}
 
-	public static void draw(LevelRenderContext context, StructurePlan plan, BlockPos origin, Rotation rotation) {
+	public static void draw(LevelSubmitContext context, StructurePlan plan, BlockPos origin, Rotation rotation) {
 		if (!plan.id().equals(requested)) {
 			clear();
 			requested = plan.id();

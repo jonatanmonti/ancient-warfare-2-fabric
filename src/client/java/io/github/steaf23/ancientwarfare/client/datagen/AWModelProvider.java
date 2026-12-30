@@ -55,7 +55,6 @@ public class AWModelProvider extends FabricModelProvider {
 	public AWModelProvider(FabricPackOutput output) {
 		super(output);
 
-		ModelDatagenHelper.initialize();
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.template.legacy;
 
+import io.github.steaf23.ancientwarfare.core.util.DyeColors;
 import net.fabricmc.loader.api.FabricLoader;
 import com.mojang.serialization.Codec;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
@@ -595,7 +596,7 @@ public class LegacyBlocks {
 		for (DyeColor dye : DyeColor.values()) {
 			int distance = 0;
 			for (int shift = 0; shift <= 16; shift += 8) {
-				int difference = (dye.getTextureDiffuseColor() >> shift & 0xff) - (color >> shift & 0xff);
+				int difference = (DyeColors.of(dye) >> shift & 0xff) - (color >> shift & 0xff);
 				distance += difference * difference;
 			}
 			if (distance < bestDistance) {

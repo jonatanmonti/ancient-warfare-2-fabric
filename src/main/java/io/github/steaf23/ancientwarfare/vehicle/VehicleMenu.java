@@ -56,7 +56,7 @@ public class VehicleMenu extends ExtendedContainerMenu {
 
 	private void addSection(Container container, int size, int x, Predicate<ItemStack> allowed, int maxStack) {
 		for (int i = 0; i < size; i++) {
-			addSlot(new Slot(container, i, x + i % 3 * 18, SECTION_Y + i / 3 * 18) {
+			addSlot(new Slot(container, i, x + i % 3 * 18, SECTION_Y + i / 3 * 18, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return allowed.test(stack);
@@ -73,7 +73,7 @@ public class VehicleMenu extends ExtendedContainerMenu {
 	/** Shows another slot of the storage after scrolling. */
 	private class StorageSlot extends Slot {
 		private StorageSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+			super(container, index, x, y, Section.CONTAINER);
 		}
 
 		private int row() {

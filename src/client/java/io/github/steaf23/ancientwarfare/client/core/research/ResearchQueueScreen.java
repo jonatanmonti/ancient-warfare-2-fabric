@@ -68,8 +68,8 @@ public class ResearchQueueScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		Component current = menu.getStatus().research().current().map(ResearchGoal::name).orElse(Component.translatable("gui.ancientwarfare.research.no_research"));
 		graphics.centeredText(font, Component.translatable("gui.ancientwarfare.research.current_goal", current), width / 2, 12, TEXT_COLOR);
 		graphics.text(font, Component.translatable("gui.ancientwarfare.research.queued_research"), queued.getX() + 2, 32, TEXT_COLOR);

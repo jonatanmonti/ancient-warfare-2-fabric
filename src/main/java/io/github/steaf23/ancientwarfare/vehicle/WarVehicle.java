@@ -162,9 +162,9 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 
 	public void setVehicleType(VehicleType type, int materialLevel) {
 		entityData.set(TYPE, type.ordinal());
-		entityData.set(LEVEL, Mth.clamp(materialLevel, 0, VehicleLevel.COUNT - 1));
+		entityData.set(LEVEL, Math.clamp(materialLevel, 0, VehicleLevel.COUNT - 1));
 		typeChanged();
-		targetPitch = Mth.clamp(type.weapon.pitch, stats.minPitch(), stats.maxPitch());
+		targetPitch = Math.clamp(type.weapon.pitch, stats.minPitch(), stats.maxPitch());
 		entityData.set(PITCH, targetPitch);
 		entityData.set(POWER, maxVelocity());
 	}
@@ -250,7 +250,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	}
 
 	public void setHealth(float health) {
-		entityData.set(HEALTH, Mth.clamp(health, 0, stats.maxHealth()));
+		entityData.set(HEALTH, Math.clamp(health, 0, stats.maxHealth()));
 	}
 
 	public @Nullable NameAndId getOwner() {
@@ -504,16 +504,16 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	public void aimManually(float up, float right) {
 		entityData.set(MOUSE_AIM, false);
 		if (vehicleType().weapon.aimsPitch()) {
-			targetPitch = Mth.clamp(targetPitch + up, stats.minPitch(), stats.maxPitch());
+			targetPitch = Math.clamp(targetPitch + up, stats.minPitch(), stats.maxPitch());
 		} else if (vehicleType().weapon.aimsPower()) {
-			entityData.set(POWER, Mth.clamp(power() + up, 0, maxVelocity()));
+			entityData.set(POWER, Math.clamp(power() + up, 0, maxVelocity()));
 		}
 		targetTurret = limitTurret(targetTurret + right);
 	}
 
 	private float limitTurret(float rotation) {
 		float max = stats.turretRotation();
-		return max >= 180 ? Mth.wrapDegrees(rotation) : Mth.clamp(Mth.wrapDegrees(rotation), -max, max);
+		return max >= 180 ? Mth.wrapDegrees(rotation) : Math.clamp(Mth.wrapDegrees(rotation), -max, max);
 	}
 
 	/** Aims as well as it can. Returns whether it would hit, once the turret has turned. */
@@ -557,7 +557,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 
 	/** How far it shoots, to something that is higher or lower. */
 	public double range(double height) {
-		float best = Mth.clamp(45, stats.minPitch(), stats.maxPitch());
+		float best = Math.clamp(45, stats.minPitch(), stats.maxPitch());
 		return vehicleType().weapon.usesAmmo() ? Ballistics.range(maxVelocity(), best, height - missileOffset().y, usesRockets()) : 0;
 	}
 
@@ -573,8 +573,8 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	}
 
 	private void turnTurret() {
-		targetPitch = Mth.clamp(targetPitch, stats.minPitch(), stats.maxPitch());
-		entityData.set(PITCH, Mth.clamp(Mth.approach(turretPitch(), targetPitch, TURRET_SPEED), stats.minPitch(), stats.maxPitch()));
+		targetPitch = Math.clamp(targetPitch, stats.minPitch(), stats.maxPitch());
+		entityData.set(PITCH, Math.clamp(Mth.approach(turretPitch(), targetPitch, TURRET_SPEED), stats.minPitch(), stats.maxPitch()));
 		if (!vehicleType().canAimTurret()) {
 			entityData.set(TURRET, 0f);
 			return;
@@ -582,7 +582,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 		targetTurret = limitTurret(targetTurret);
 		// With a limit it can't go around the back.
 		float difference = stats.turretRotation() >= 180 ? Mth.wrapDegrees(targetTurret - turretRotation()) : targetTurret - turretRotation();
-		entityData.set(TURRET, Mth.wrapDegrees(turretRotation() + Mth.clamp(difference, -TURRET_SPEED, TURRET_SPEED)));
+		entityData.set(TURRET, Mth.wrapDegrees(turretRotation() + Math.clamp(difference, -TURRET_SPEED, TURRET_SPEED)));
 	}
 
 	// ---- Shooting
@@ -822,7 +822,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 		boolean braking = forwardInput * forwardMotion < 0;
 		float missing = 1 - Math.abs(forwardMotion) / (forwardMotion >= 0 ? max : maxReverse);
 		float change = (braking ? 0.5f : Math.min(0.25f, missing)) * forwardInput * 0.0125f;
-		forwardMotion = Mth.clamp(forwardMotion + change, -maxReverse, max);
+		forwardMotion = Math.clamp(forwardMotion + change, -maxReverse, max);
 	}
 
 	private void applyTurn() {
@@ -835,7 +835,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 		} else {
 			boolean braking = turnInput * turnMotion < 0;
 			float change = (braking ? 2 : 1 - Math.abs(turnMotion) / max) * turnInput * 0.1f;
-			turnMotion = Mth.clamp(turnMotion + change, -max, max);
+			turnMotion = Math.clamp(turnMotion + change, -max, max);
 		}
 		setYRot(getYRot() + turnMotion);
 	}
@@ -1082,7 +1082,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 		}
 		values.getString("ammo").ifPresent(name -> entityData.set(AMMO, Ammo.byName(name).index()));
 		contentsChanged();
-		entityData.set(HEALTH, Mth.clamp(values.getFloatOr("health", stats.maxHealth()), 1, stats.maxHealth()));
+		entityData.set(HEALTH, Math.clamp(values.getFloatOr("health", stats.maxHealth()), 1, stats.maxHealth()));
 		targetPitch = values.getFloatOr("turret_pitch", turretPitch());
 		entityData.set(PITCH, targetPitch);
 		targetTurret = values.getFloatOr("turret_rotation", 0);

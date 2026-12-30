@@ -16,7 +16,7 @@ public class MobEquipmentSlot extends Slot {
 	private final Identifier background;
 
 	public MobEquipmentSlot(Mob entity, int index, int x, int y, EquipmentSlot slot, Identifier background) {
-		super(new SimpleContainer(0), index, x, y);
+		super(new SimpleContainer(0), index, x, y, Section.EQUIPMENT);
 		this.entity = entity;
 		this.slot = slot;
 		this.background = background;

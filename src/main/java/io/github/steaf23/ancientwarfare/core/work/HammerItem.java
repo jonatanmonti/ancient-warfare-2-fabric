@@ -18,7 +18,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -77,8 +77,8 @@ public class HammerItem extends Item implements WorkTool {
 			}
 		}
 
-		SoundType sound = state.getSoundType();
-		level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume() * 0.5f, sound.getPitch() * 0.8f);
+		BlockSoundSet sounds = state.getSounds(level);
+		sounds.placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, sounds.volume() * 0.5f, sounds.pitch() * 0.8f));
 		return InteractionResult.SUCCESS;
 	}
 

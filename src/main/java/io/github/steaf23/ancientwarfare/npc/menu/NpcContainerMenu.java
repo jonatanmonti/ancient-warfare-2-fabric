@@ -87,7 +87,7 @@ public class NpcContainerMenu extends ExtendedContainerMenu {
 		addEquipmentSlot(npc, EquipmentSlot.LEGS, 12, 62, InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS);
 		addEquipmentSlot(npc, EquipmentSlot.FEET, 12, 81, InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS);
 
-		addSlot(new Slot(npc.getItems(), PlayerOwnedNpc.ORDER_SLOT, 47, 86) {
+		addSlot(new Slot(npc.getItems(), PlayerOwnedNpc.ORDER_SLOT, 47, 86, Slot.Section.INPUT) {
 			@Override
 			public Identifier getNoItemIcon() {
 				return EMPTY_ORDER_BACKGROUND_TEXTURE;
@@ -98,7 +98,7 @@ public class NpcContainerMenu extends ExtendedContainerMenu {
 				return isOrderForNpc(stack);
 			}
 		});
-		addSlot(new Slot(npc.getItems(), PlayerOwnedNpc.UPKEEP_ORDER_SLOT, UPKEEP_SLOT_X, UPKEEP_SLOT_Y) {
+		addSlot(new Slot(npc.getItems(), PlayerOwnedNpc.UPKEEP_ORDER_SLOT, UPKEEP_SLOT_X, UPKEEP_SLOT_Y, Slot.Section.INPUT) {
 			@Override
 			public Identifier getNoItemIcon() {
 				return EMPTY_UPKEEP_BACKGROUND_TEXTURE;

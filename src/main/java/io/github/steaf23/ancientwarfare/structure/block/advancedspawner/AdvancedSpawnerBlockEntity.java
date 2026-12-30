@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -79,7 +80,7 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity implements BlockEnti
 	}
 
 	@Override
-	public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+	public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
 		return saveWithoutMetadata(registryLookup);
 	}
 

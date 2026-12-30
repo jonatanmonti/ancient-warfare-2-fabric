@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.structure.editor;
 
+import net.minecraft.core.Holder;
 import io.github.steaf23.ancientwarfare.client.core.gui.components.ActionList;
 import io.github.steaf23.ancientwarfare.structure.block.sound.SoundSettings;
 import io.github.steaf23.ancientwarfare.structure.editor.EditorPayloads;
@@ -66,7 +67,7 @@ public class SoundBlockScreen extends EditorScreen {
 		if (selected >= 0) {
 			SoundSettings.Entry entry = sounds.get(selected);
 			button(text("sound_block.change"), right + 49, y + 7 * ROW, 46, () -> choose(selected));
-			button(text("sound_block.play"), right + 98, y + 7 * ROW, 46, () -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(entry.sound()), 1, entry.volume() / 100f)));
+			button(text("sound_block.play"), right + 98, y + 7 * ROW, 46, () -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvent.createVariableRangeEvent(entry.sound())), 1, entry.volume() / 100f)));
 			number(text("sound_block.volume"), right, y + 8 * ROW, COLUMN, 28, entry.volume(), 0, 100, 5, value ->
 					sounds.set(selected, new SoundSettings.Entry(entry.sound(), entry.length(), (int) value)));
 			button(text("sound_block.up"), right, y + 9 * ROW, 46, () -> move(-1));

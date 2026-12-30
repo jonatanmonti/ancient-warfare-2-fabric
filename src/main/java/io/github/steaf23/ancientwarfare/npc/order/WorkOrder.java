@@ -82,7 +82,7 @@ public record WorkOrder(List<Entry> entries, Priority priority, boolean nightShi
 					yield this;
 				}
 				List<Entry> result = new ArrayList<>(entries);
-				result.set(index, new Entry(entries.get(index).pos(), Mth.clamp(edit.value(), 0, MAX_TIME)));
+				result.set(index, new Entry(entries.get(index).pos(), Math.clamp(edit.value(), 0, MAX_TIME)));
 				yield new WorkOrder(List.copyOf(result), priority, nightShift);
 			}
 			case NEXT_PRIORITY -> new WorkOrder(entries, Priority.values()[(priority.ordinal() + 1) % Priority.values().length], nightShift);

@@ -27,7 +27,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 		size = rows * 9;
 		BackpackContainer container = new BackpackContainer(backpack, rows);
 		for (int slot = 0; slot < size; slot++) {
-			addSlot(new Slot(container, slot, 8 + slot % 9 * 18, 18 + slot / 9 * 18) {
+			addSlot(new Slot(container, slot, 8 + slot % 9 * 18, 18 + slot / 9 * 18, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return container.canPlaceItem(getContainerSlot(), stack);

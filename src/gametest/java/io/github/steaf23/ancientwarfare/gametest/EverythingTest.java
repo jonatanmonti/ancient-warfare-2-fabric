@@ -75,6 +75,7 @@ class EverythingTest {
 		step("factions", this::testFactions);
 		step("trades", this::testTrades);
 		step("sounds", this::testSounds);
+		step("legacy", this::testLegacyBlocks);
 		step("library", this::testLibrary);
 	}
 
@@ -454,7 +455,7 @@ class EverythingTest {
 		});
 		// Placing and breaking them plays what their set says.
 		Set<String> played = java.util.concurrent.ConcurrentHashMap.newKeySet();
-		context.runOnClient(client -> client.getSoundManager().addListener((sound, _, _) -> played.add(sound.getIdentifier().toString())));
+		context.runOnClient(client -> client.getSoundManager().addListener((sound, _, _, _) -> played.add(sound.getIdentifier().toString())));
 		for (String block : List.of("coin_stack", "urn")) {
 			var found = BuiltInRegistries.BLOCK.keySet().stream().filter(id -> id.getNamespace().equals(AncientWarfare.MOD_ID) && id.getPath().contains(block)).findFirst();
 			if (found.isEmpty()) {
@@ -477,6 +478,49 @@ class EverythingTest {
 	// ---- Structures
 
 	/** Builds all of them on the same place, one after the other. */
+	/** Compares how the original structures were converted with how the game itself upgrades the blocks of old worlds. */
+	private void testLegacyBlocks() {
+		java.util.Map<String, Integer> rules = new java.util.TreeMap<>();
+		try (var files = java.nio.file.Files.walk(java.nio.file.Path.of(System.getenv("AW_LEGACY")))) {
+			for (var file : files.filter(path -> path.toString().endsWith(".aws")).toList()) {
+				java.nio.file.Files.readAllLines(file, java.nio.charset.StandardCharsets.ISO_8859_1).stream()
+						.filter(line -> line.startsWith("JSON:{blockState:{blockName:\"minecraft:")).distinct().forEach(line -> rules.merge(line.substring(5), 1, Integer::sum));
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		game.getServer().runOnServer(server -> {
+			java.util.Map<String, Integer> different = new java.util.TreeMap<>();
+			int same = 0;
+			int unknown = 0;
+			for (var rule : rules.entrySet()) {
+				try {
+					var tag = net.minecraft.nbt.TagParser.parseCompoundFully(rule.getKey());
+					var old = new net.minecraft.nbt.CompoundTag();
+					var state = tag.getCompoundOrEmpty("blockState");
+					old.putString("Name", state.getStringOr("blockName", ""));
+					state.getCompound("properties").ifPresent(properties -> old.put("Properties", properties));
+					var upgraded = net.minecraft.util.datafix.DataFixers.getDataFixer().update(net.minecraft.util.datafix.fixes.References.BLOCK_STATE, new com.mojang.serialization.Dynamic<>(net.minecraft.nbt.NbtOps.INSTANCE, old), 1343, net.minecraft.SharedConstants.getCurrentVersion().dataVersion().version());
+					var expected = net.minecraft.world.level.block.state.BlockState.CODEC.parse(upgraded).result().orElse(null);
+					var converter = new io.github.steaf23.ancientwarfare.structure.template.legacy.TemplateRuleBlock();
+					converter.parseRule(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, server.registryAccess(), tag));
+					if (expected == null || upgraded.getValue().equals(old) && old.contains("Properties") && expected.isAir()) {
+						unknown++;
+						different.merge("? " + old + " => " + converter.getState(), rule.getValue(), Integer::sum);
+					} else if (expected != converter.getState()) {
+						different.merge(old + " => " + converter.getState() + " instead of " + expected, rule.getValue(), Integer::sum);
+					} else {
+						same++;
+					}
+				} catch (Exception e) {
+					different.merge(rule.getKey().substring(0, Math.min(150, rule.getKey().length())) + " " + e, rule.getValue(), Integer::sum);
+				}
+			}
+			log(same + " old blocks are the same, " + different.size() + " are not, " + unknown + " unknown");
+			different.forEach((text, count) -> System.out.println("LEGACY " + count + " " + text));
+		});
+	}
+
 	private void testLibrary() {
 		BlockPos far = ground.offset(0, 10, 300);
 		look(0, 60, 250, 0, 40);

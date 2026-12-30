@@ -42,7 +42,7 @@ public class RecipeButtons {
 		shownIndex = index.getAsInt();
 		Tooltip tooltip = Tooltip.create(Component.translatable("gui.ancientwarfare.crafting.other_recipe", shownIndex + 1, shownCount));
 		for (Button button : new Button[]{previous, next}) {
-			button.visible = shownCount > 1;
+			button.setVisible(shownCount > 1);
 			button.setTooltip(tooltip);
 		}
 	}

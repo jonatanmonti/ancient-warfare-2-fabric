@@ -151,7 +151,7 @@ public class CropFarmBlockEntity extends PlotWorksiteBlockEntity {
 
 	private static void place(ServerLevel level, BlockPos pos, BlockState state) {
 		level.setBlock(pos, state, Block.UPDATE_ALL);
-		level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 0.8f);
+		state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 0.8f));
 	}
 
 	private boolean harvestCrop(ServerLevel level, BlockPos pos) {

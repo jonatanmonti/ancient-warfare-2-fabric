@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -135,7 +134,7 @@ public class TownBuilder {
 		if (biome == null) {
 			return;
 		}
-		chunk.fillBiomesFromNoise((x, y, z) -> town.contains(QuartPos.toBlock(x) + 2, QuartPos.toBlock(z) + 2) ? biome : chunk.getNoiseBiome(x, y, z));
+		chunk.fillBiomes((x, y, z) -> town.contains(x, z) ? biome : chunk.getBiome(x, y, z));
 		chunk.markUnsaved();
 		if (level instanceof ServerLevel serverLevel) {
 			serverLevel.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));

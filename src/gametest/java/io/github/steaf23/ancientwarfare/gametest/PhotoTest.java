@@ -218,7 +218,7 @@ class PhotoTest {
 	}
 
 	private static int height(ChunkGenerator generator, ServerLevel level, RandomState state, int x, int z) {
-		return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, state);
+		return generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, state);
 	}
 
 	private static long key(int x, int z) {

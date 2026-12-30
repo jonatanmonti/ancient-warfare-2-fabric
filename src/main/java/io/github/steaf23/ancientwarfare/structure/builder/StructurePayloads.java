@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.builder;
 
+import net.minecraft.nbt.NbtAccounter;
 import io.github.steaf23.ancientwarfare.structure.town.TownBuilderItem;
 import io.github.steaf23.ancientwarfare.structure.town.TownTemplate;
 import io.github.steaf23.ancientwarfare.structure.town.TownLibrary;
@@ -86,7 +87,7 @@ public final class StructurePayloads {
 		public static final Type<OpenScanner> ID = new Type<>(AncientWarfare.id("open_scanner"));
 		public static final StreamCodec<ByteBuf, OpenScanner> CODEC = StreamCodec.composite(
 				ByteBufCodecs.optional(BlockPos.STREAM_CODEC), OpenScanner::block,
-				ByteBufCodecs.fromCodec(ScanSettings.CODEC), OpenScanner::settings,
+				ByteBufCodecs.fromCodec(ScanSettings.CODEC, NbtAccounter::defaultQuota), OpenScanner::settings,
 				ByteBufCodecs.BOOL, OpenScanner::ready,
 				ByteBufCodecs.BOOL, OpenScanner::showsBox,
 				OpenScanner::new);
@@ -109,7 +110,7 @@ public final class StructurePayloads {
 		public static final Type<SaveScan> ID = new Type<>(AncientWarfare.id("save_scan"));
 		public static final StreamCodec<ByteBuf, SaveScan> CODEC = StreamCodec.composite(
 				ByteBufCodecs.optional(BlockPos.STREAM_CODEC), SaveScan::block,
-				ByteBufCodecs.fromCodec(ScanSettings.CODEC), SaveScan::settings,
+				ByteBufCodecs.fromCodec(ScanSettings.CODEC, NbtAccounter::defaultQuota), SaveScan::settings,
 				ByteBufCodecs.BOOL, SaveScan::showsBox,
 				ByteBufCodecs.VAR_INT.map(id -> ScanAction.values()[Math.floorMod(id, ScanAction.values().length)], ScanAction::ordinal), SaveScan::action,
 				SaveScan::new);

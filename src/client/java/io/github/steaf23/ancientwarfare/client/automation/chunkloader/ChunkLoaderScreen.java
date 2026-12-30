@@ -46,7 +46,7 @@ public class ChunkLoaderScreen extends ExtendedScreen<ChunkLoaderMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 6, TEXT_COLOR, false);
 		int y = 19;
 		for (var line : font.split(Component.translatable("gui.ancientwarfare.chunk_loader.help"), imageWidth - 16)) {
@@ -56,7 +56,7 @@ public class ChunkLoaderScreen extends ExtendedScreen<ChunkLoaderMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		int x = leftPos + MAP_X;
 		int y = topPos + MAP_Y;
@@ -71,8 +71,10 @@ public class ChunkLoaderScreen extends ExtendedScreen<ChunkLoaderMenu> {
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		int cell = getCellAt(mouseX, mouseY);
 		if (cell >= 0) {
 			ChunkPos chunk = menu.getChunk(cell % ChunkLoaderMenu.MAP_SIZE, cell / ChunkLoaderMenu.MAP_SIZE);

@@ -11,7 +11,7 @@ public class SubScreen extends Screen {
 		super(title);
 	}
 
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {};
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {};
 
 	//?if <=1.21.11 {
 	/*@Override
@@ -21,9 +21,9 @@ public class SubScreen extends Screen {
 	}
 	*///?} else {
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
-		drawBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		drawBackground(graphics);
 	}
 	//?}
 }

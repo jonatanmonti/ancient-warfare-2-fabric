@@ -44,7 +44,7 @@ public record UpkeepOrder(Optional<GlobalPos> pos, Direction side, int amount) i
 	public UpkeepOrder apply(Edit edit, ItemStack stack) {
 		return switch (edit.action()) {
 			case REMOVE -> EMPTY;
-			case SET_TIME -> new UpkeepOrder(pos, side, Mth.clamp(edit.value(), 0, WorkOrder.MAX_TIME));
+			case SET_TIME -> new UpkeepOrder(pos, side, Math.clamp(edit.value(), 0, WorkOrder.MAX_TIME));
 			case NEXT_SIDE -> new UpkeepOrder(pos, Direction.values()[(side.ordinal() + 1) % Direction.values().length], amount);
 			default -> this;
 		};

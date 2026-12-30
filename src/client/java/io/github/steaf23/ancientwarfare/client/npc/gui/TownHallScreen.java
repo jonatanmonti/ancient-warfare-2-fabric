@@ -6,7 +6,7 @@ import io.github.steaf23.ancientwarfare.npc.menu.TownHallContainerMenu;
 import java.util.List;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,8 +24,8 @@ public class TownHallScreen extends ExtendedScreen<TownHallContainerMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MENU, leftPos, topPos, 0, 0, 256, 256, 256, 256);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		graphics.blit(GuiPipeline.TEXTURED, MENU, leftPos, topPos, 0, 0, 256, 256, 256, 256);
 	}
 
 	@Override
@@ -34,14 +34,16 @@ public class TownHallScreen extends ExtendedScreen<TownHallContainerMenu> {
 		if (!menu.getDeaths().isEmpty()) {
 			addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.town_hall.clear_deaths"), button -> {
 				menu.clearDeaths();
-				button.visible = false;
+				button.setVisible(false);
 			}).bounds(leftPos + imageWidth + 8, topPos + 22 + 12 * MAX_DEATHS, 80, 16).build());
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		List<Component> deaths = menu.getDeaths();
 		if (deaths.isEmpty()) {
 			return;

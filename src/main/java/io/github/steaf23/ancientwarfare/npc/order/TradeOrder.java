@@ -96,7 +96,7 @@ public record TradeOrder(List<Trade> trades, List<Stop> stops, List<RoutingOrder
 	private List<Stop> editStops(Edit edit) {
 		return switch (edit.action()) {
 			case MOVE_UP, MOVE_DOWN, REMOVE -> NpcOrder.edit(stops, edit);
-			case SET_TIME -> NpcOrder.replace(stops, edit.index(), stop -> new Stop(stop.pos(), Mth.clamp(edit.value(), 0, WorkOrder.MAX_TIME), stop.restock()));
+			case SET_TIME -> NpcOrder.replace(stops, edit.index(), stop -> new Stop(stop.pos(), Math.clamp(edit.value(), 0, WorkOrder.MAX_TIME), stop.restock()));
 			case TOGGLE_RESTOCK -> NpcOrder.replace(stops, edit.index(), stop -> new Stop(stop.pos(), stop.delay(), !stop.restock()));
 			default -> stops;
 		};

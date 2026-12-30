@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.wardedblock;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.structure.loot.LootSettings;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -114,7 +115,7 @@ public class WardedBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 

@@ -34,12 +34,12 @@ public class WarehouseCraftingScreen extends ExtendedScreen<WarehouseCraftingMen
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, playerInventoryTitle, 8, 71, 0xff404040, false);
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		ScreenHelper.extractArrow(graphics, leftPos + 106, topPos + 34);
 	}

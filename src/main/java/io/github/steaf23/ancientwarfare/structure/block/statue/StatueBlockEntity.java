@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.statue;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -46,7 +47,7 @@ public class StatueBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.sound;
 
+import net.minecraft.core.HolderGetter;
 import com.mojang.serialization.Codec;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -162,7 +163,7 @@ public class SoundBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 

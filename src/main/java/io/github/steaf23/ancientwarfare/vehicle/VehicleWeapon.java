@@ -74,7 +74,7 @@ public class VehicleWeapon {
 		return switch (step) {
 			case READY -> 1;
 			case FIRING, LAUNCHING -> 0;
-			case RELOADING -> 1 - Mth.clamp(reloadTicks / (float) vehicle.stats().reloadTicks(), 0, 1);
+			case RELOADING -> 1 - Math.clamp(reloadTicks / (float) vehicle.stats().reloadTicks(), 0, 1);
 		};
 	}
 

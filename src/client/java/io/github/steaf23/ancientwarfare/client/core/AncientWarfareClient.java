@@ -100,10 +100,10 @@ public class AncientWarfareClient implements ClientModInitializer {
 
 		WorldRenderEvents.AFTER_ENTITIES.register(CommandBatonOverlay::renderOutlineBoxes);
 		*///?} else {
-		LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(CommandBatonOverlay::renderOutlineBoxes);
-		LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(DrawSurveyKitInWorld::drawSurveyKit);
-		LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(CornerOverlay::draw);
-		LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(VehicleOverlay::draw);
+		LevelRenderEvents.COLLECT_SUBMITS.register(CommandBatonOverlay::renderOutlineBoxes);
+		LevelRenderEvents.COLLECT_SUBMITS.register(DrawSurveyKitInWorld::drawSurveyKit);
+		LevelRenderEvents.COLLECT_SUBMITS.register(CornerOverlay::draw);
+		LevelRenderEvents.COLLECT_SUBMITS.register(VehicleOverlay::draw);
 		//?}
 
 		ClientPlayNetworking.registerGlobalReceiver(ResearchBookPayload.ID, (payload, context) -> {

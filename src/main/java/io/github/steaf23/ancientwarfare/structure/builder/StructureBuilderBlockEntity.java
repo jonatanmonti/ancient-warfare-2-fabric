@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.builder;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.automation.torque.TorqueTile;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlocks;
@@ -221,7 +222,7 @@ public class StructureBuilderBlockEntity extends BlockEntity implements Workable
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 

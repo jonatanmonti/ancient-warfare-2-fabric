@@ -4,7 +4,7 @@ import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.layouts.Layout;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -25,14 +25,14 @@ public class ScreenHelper {
 
 	/** Draws a background with all the slots of the menu, for menus that don't have a texture of their own. */
 	public static void extractMenuBackground(GuiGraphicsExtractor graphics, AbstractContainerMenu menu, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, GUI_BACKGROUND, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, GUI_BACKGROUND, x, y, width, height);
 		for (Slot slot : menu.slots) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT, x + slot.x - 1, y + slot.y - 1, 18, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT, x + slot.x - 1, y + slot.y - 1, 18, 18);
 		}
 	}
 
 	public static void extractPanel(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, GUI_BACKGROUND, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, GUI_BACKGROUND, x, y, width, height);
 	}
 
 	public static void extractEnergyBar(GuiGraphicsExtractor graphics, int x, int y, int width, int height, double filled) {
@@ -49,15 +49,15 @@ public class ScreenHelper {
 	}
 
 	public static void extractInventoryBackground(GuiGraphicsExtractor graphics, Layout layout) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, GUI_BACKGROUND, layout.getX() - 4, layout.getY() - 4, layout.getWidth() + 8, layout.getHeight() + 8);
+		graphics.blitSprite(GuiPipeline.TEXTURED, GUI_BACKGROUND, layout.getX() - 4, layout.getY() - 4, layout.getWidth() + 8, layout.getHeight() + 8);
 	}
 
 	public static void extractScrollAreaBackground(GuiGraphicsExtractor graphics, Layout layout) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLABLE_BACKGROUND, layout.getX(), layout.getY() - 1, layout.getWidth() + 1, layout.getHeight() + 2);
+		graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLABLE_BACKGROUND, layout.getX(), layout.getY() - 1, layout.getWidth() + 1, layout.getHeight() + 2);
 	}
 
 	public static void extractInnerInventoryBackground(GuiGraphicsExtractor graphics, Layout layout) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, INNER_GUI_BACKGROUND, layout.getX() - 3, layout.getY() - 3, layout.getWidth() + 6, layout.getHeight() + 6);
+		graphics.blitSprite(GuiPipeline.TEXTURED, INNER_GUI_BACKGROUND, layout.getX() - 3, layout.getY() - 3, layout.getWidth() + 6, layout.getHeight() + 6);
 	}
 
 	public static void blitPartLayoutCenter(GuiGraphicsExtractor graphics, SpritePart sprite, Layout layout) {

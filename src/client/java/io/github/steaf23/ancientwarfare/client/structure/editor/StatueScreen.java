@@ -105,7 +105,7 @@ public class StatueScreen extends EditorScreen {
 
 	/** The statue has to be seen. */
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		drawBackground(graphics, mouseX, mouseY, deltaTicks);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		drawBackground(graphics);
 	}
 }

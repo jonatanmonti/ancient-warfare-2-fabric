@@ -167,7 +167,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		}
 
 		scrollContents.addChild(groupsLayout, LayoutSettings.defaults().padding(5));
-		scrollContents.addChild(new Button.Builder(Component.literal("Add group"), (btn) -> {
+		scrollContents.addChild(Button.builder(Component.literal("Add group"), (btn) -> {
 			AdvancedSpawnerSettings.SpawnGroup group = new AdvancedSpawnerSettings.SpawnGroup(1,
 					List.of(AdvancedSpawnerSettings.SpawnEntry.standard()));
 
@@ -255,7 +255,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractInventoryBackground(graphics, mainLayout);
 		ScreenHelper.extractScrollAreaBackground(graphics, scrollableSettingsLayout);
 		ScreenHelper.extractScrollAreaBackground(graphics, scrollableLayout);
@@ -308,7 +308,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	}
 
 	private Button entityButton(Identifier selected, BiConsumer<Button, Identifier> onSelected) {
-		Button selectButton = new Button.Builder(BuiltInRegistries.ENTITY_TYPE.getValue(selected).getDescription(), (btn) -> {
+		Button selectButton = Button.builder(BuiltInRegistries.ENTITY_TYPE.getValue(selected).getDescription(), (btn) -> {
 			Screen current = this;
 
 			OptionList newScreen = new OptionList(current, allEntityOptions(), (clickedId) -> {

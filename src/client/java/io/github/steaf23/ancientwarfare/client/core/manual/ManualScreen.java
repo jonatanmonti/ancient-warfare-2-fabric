@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -100,9 +100,9 @@ public class ManualScreen extends Screen {
 
 	private void update() {
 		page = Math.clamp(page, 0, Math.max(0, pages.size() - 1)) / 2 * 2;
-		previous.visible = page > 0;
-		next.visible = page + 2 < pages.size();
-		back.visible = !history.isEmpty();
+		previous.setVisible(page > 0);
+		next.setVisible(page + 2 < pages.size());
+		back.setVisible(!history.isEmpty());
 	}
 
 	private int pageWidth() {
@@ -178,14 +178,16 @@ public class ManualScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, left, top, 0, 0, bookWidth, bookHeight, BOOK_WIDTH, BOOK_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blit(GuiPipeline.TEXTURED, BOOK, left, top, 0, 0, bookWidth, bookHeight, BOOK_WIDTH, BOOK_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		for (int side = 0; side < 2 && page + side < pages.size(); side++) {
 			int x = pageLeft(side);
 			int y = top + MARGIN;
@@ -205,7 +207,7 @@ public class ManualScreen extends Screen {
 		} else if (piece.image != null) {
 			ManualContent.Image image = piece.image;
 			int width = Math.min(pageWidth(), piece.height * image.width() / image.height());
-			graphics.blit(RenderPipelines.GUI_TEXTURED, image.texture(), x + (pageWidth() - width) / 2, y, 0, 0, width, piece.height, image.width(), image.height(), image.width(), image.height());
+			graphics.blit(GuiPipeline.TEXTURED, image.texture(), x + (pageWidth() - width) / 2, y, 0, 0, width, piece.height, image.width(), image.height(), image.width(), image.height());
 		}
 		int itemX = x + (pageWidth() - piece.items.size() * ITEM) / 2;
 		for (ItemStack stack : piece.items) {

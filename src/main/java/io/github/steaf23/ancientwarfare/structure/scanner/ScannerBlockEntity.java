@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.scanner;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.structure.builder.StructurePlan;
@@ -142,7 +143,7 @@ public class ScannerBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 

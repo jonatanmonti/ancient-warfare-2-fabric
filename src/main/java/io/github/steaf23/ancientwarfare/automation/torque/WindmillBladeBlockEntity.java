@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -88,7 +89,7 @@ public class WindmillBladeBlockEntity extends BlockEntity implements MultiblockB
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveCustomOnly(registries);
 	}
 

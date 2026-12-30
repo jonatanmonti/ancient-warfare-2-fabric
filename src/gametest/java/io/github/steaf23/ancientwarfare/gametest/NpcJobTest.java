@@ -385,7 +385,7 @@ class NpcJobTest {
 
 	private void testBard() {
 		AtomicBoolean heard = new AtomicBoolean();
-		SoundEventListener listener = (sound, _, _) -> {
+		SoundEventListener listener = (sound, _, _, _) -> {
 			if (sound.getIdentifier().getNamespace().equals(AncientWarfare.MOD_ID) && sound.getIdentifier().getPath().startsWith("bard.")) {
 				heard.set(true);
 			}

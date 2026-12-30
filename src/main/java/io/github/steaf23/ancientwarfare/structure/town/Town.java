@@ -52,7 +52,7 @@ public record Town(Identifier id, int minX, int minZ, int maxX, int maxZ, int su
 	/** How far around the town the land is changed. */
 	public int slope() {
 		BoundingBox bounds = bounds();
-		return Mth.clamp(Math.max(bounds.getXSpan(), bounds.getZSpan()) / 8, 1, MAX_SLOPE);
+		return Math.clamp(Math.max(bounds.getXSpan(), bounds.getZSpan()) / 8, 1, MAX_SLOPE);
 	}
 
 	/** Everything that changes in the world. */

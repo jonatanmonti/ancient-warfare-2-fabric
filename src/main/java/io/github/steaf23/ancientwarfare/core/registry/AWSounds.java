@@ -1,6 +1,7 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.npc.bard.Tune;
 import java.util.Arrays;
@@ -10,7 +11,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public class AWSounds {
 
@@ -46,14 +47,9 @@ public class AWSounds {
 
 	public static final Map<Tune, SoundEvent> TUNES = Arrays.stream(Tune.values()).collect(Collectors.toMap(tune -> tune, tune -> registerSound("bard." + tune.getSerializedName())));
 
-	public static final SoundType COIN_STACK_BLOCK = new SoundType(1.0f, 1.0f,
-			COIN_STACK_BREAK,
-			COIN_STACK_INTERACT,
-			COIN_STACK_INTERACT,
-			COIN_STACK_INTERACT,
-			COIN_STACK_BREAK);
-
-	public static final SoundType URN = new SoundType(1.0f, 1.0f, URN_BREAK, SoundEvents.DECORATED_POT_STEP, SoundEvents.DECORATED_POT_PLACE, SoundEvents.DECORATED_POT_HIT, SoundEvents.DECORATED_POT_FALL);
+	/** What these are made of is in data/ancientwarfare/block_sound_set. */
+	public static final ResourceKey<BlockSoundSet> COIN_STACK_BLOCK = ResourceKey.create(Registries.BLOCK_SOUND_SET, AncientWarfare.id("coin_stack"));
+	public static final ResourceKey<BlockSoundSet> URN = ResourceKey.create(Registries.BLOCK_SOUND_SET, AncientWarfare.id("urn"));
 
 	private static SoundEvent registerSound(String id) {
 		Identifier identifier = AncientWarfare.id(id);

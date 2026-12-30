@@ -45,9 +45,9 @@ public class DraftingStationMenu extends ExtendedContainerMenu {
 		this.container = container;
 		this.station = station;
 		for (int i = 0; i < DraftingStationBlockEntity.INPUTS; i++) {
-			addSlot(new Slot(container, i, 8 + i % 9 * 18, 68 + i / 9 * 18));
+			addSlot(new Slot(container, i, 8 + i % 9 * 18, 68 + i / 9 * 18, Slot.Section.CONTAINER));
 		}
-		addSlot(new Slot(container, DraftingStationBlockEntity.OUTPUT, 152, 44) {
+		addSlot(new Slot(container, DraftingStationBlockEntity.OUTPUT, 152, 44, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;

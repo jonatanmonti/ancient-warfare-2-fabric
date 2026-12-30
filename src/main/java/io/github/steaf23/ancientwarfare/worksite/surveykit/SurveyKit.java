@@ -82,7 +82,7 @@ public class SurveyKit extends Item {
 
 	public void playSound(Level level, BlockPos pos) {
 		RandomSource random = level.getRandom();
-		level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
+		SoundEvents.WOOD.placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F));
 	}
 
 	public boolean canPlace(Level level, BlockState blockState, BlockPos pos) {

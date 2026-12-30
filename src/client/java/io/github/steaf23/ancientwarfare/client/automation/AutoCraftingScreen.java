@@ -35,7 +35,7 @@ public class AutoCraftingScreen extends ExtendedScreen<AutoCraftingMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, titleLabelX, titleLabelY, 0xff404040, false);
 		graphics.text(font, Component.translatable("gui.ancientwarfare.auto_crafting.ingredients"), 8, 71, 0xff404040, false);
 		graphics.text(font, Component.translatable("gui.ancientwarfare.worksite.section.output"), 8, 119, 0xff404040, false);
@@ -43,15 +43,17 @@ public class AutoCraftingScreen extends ExtendedScreen<AutoCraftingMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		ScreenHelper.extractArrow(graphics, leftPos + 106, topPos + 41);
 		ScreenHelper.extractEnergyBar(graphics, leftPos + 110, topPos + 60, 58, 8, menu.getEnergy() / AbstractWorksiteBlockEntity.MAX_ENERGY);
 	}
 
 	@Override
-	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		if (isHovering(110, 60, 58, 8, mouseX, mouseY)) {
 			graphics.setTooltipForNextFrame(font, Component.translatable("gui.ancientwarfare.energy", menu.getEnergy(), (int) AbstractWorksiteBlockEntity.MAX_ENERGY), mouseX, mouseY);
 		}

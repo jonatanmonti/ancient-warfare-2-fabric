@@ -116,7 +116,7 @@ public class TreeFarmBlockEntity extends PlotWorksiteBlockEntity {
 		}
 		BlockState sapling = ((BlockItem) getItem(slot).getItem()).getBlock().defaultBlockState();
 		level.setBlock(pos, sapling, Block.UPDATE_ALL);
-		level.playSound(null, pos, sapling.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 0.8f);
+		sapling.getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 0.8f));
 		removeItem(slot, 1);
 		return true;
 	}

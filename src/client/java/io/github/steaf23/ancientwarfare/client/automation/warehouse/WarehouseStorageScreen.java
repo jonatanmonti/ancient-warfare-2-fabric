@@ -17,8 +17,8 @@ public class WarehouseStorageScreen extends StoredItemsScreen<WarehouseStorageMe
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		Component filters = Component.translatable("gui.ancientwarfare.warehouse.filters");
 		graphics.text(font, filters, 170 - font.width(filters), 110, LABEL_COLOR, false);
 		graphics.text(font, playerInventoryTitle, 8, 147, LABEL_COLOR, false);

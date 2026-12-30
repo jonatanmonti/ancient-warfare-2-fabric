@@ -5,11 +5,15 @@ import io.github.steaf23.ancientwarfare.core.menu.ScreenUpdate;
 import io.github.steaf23.ancientwarfare.core.network.ExtendedScreenUpdatePayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
+
+import java.util.Optional;
 
 //~ if <= 1.21.11 'extractRenderState(' -> 'render(' {
 //~ if <= 1.21.11 'extractTooltip(' -> 'renderTooltip(' {
@@ -34,18 +38,27 @@ public abstract class ExtendedScreen<Menu extends ExtendedContainerMenu> extends
 		menu.setUpdateNotifier(this::updateFromHandler);
 	}
 
+	/** The slots of a menu are in groups, which also cover the space between them. What is drawn there gets the clicks first. */
+	@Override
+	public Optional<GuiEventListener> getChildAt(double x, double y) {
+		for (GuiEventListener child : children()) {
+			if (!(child instanceof SlotGroup) && child.isMouseOver(x, y)) {
+				return Optional.of(child);
+			}
+		}
+		return super.getChildAt(x, y);
+	}
+
 	public void sendUpdateToServer(ScreenUpdate update) {
 		ClientPlayNetworking.send(new ExtendedScreenUpdatePayload(menu.containerId, update));
 	}
 
 	public abstract void updateFromHandler();
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {};
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {};
 
 	@Override
-	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-
-		this.extractTooltip(graphics, mouseX, mouseY);
+	public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 	}
 
 	//?if <=1.21.11 {
@@ -55,9 +68,9 @@ public abstract class ExtendedScreen<Menu extends ExtendedContainerMenu> extends
 	}
 	*///?} else {
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
-		drawBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		drawBackground(graphics);
 	}
 	//?}
 }

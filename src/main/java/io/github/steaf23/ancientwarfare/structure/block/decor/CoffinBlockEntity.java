@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.decor;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -63,7 +64,7 @@ public class CoffinBlockEntity extends LootDecorBlockEntity {
 		if (open) {
 			return OPEN_ANGLE;
 		}
-		float progress = opening ? Mth.clamp((openTime + partialTick) / kind().openTime(), 0, 1) : 0;
+		float progress = opening ? Math.clamp((openTime + partialTick) / kind().openTime(), 0, 1) : 0;
 		return OPEN_ANGLE * progress * progress * (3 - 2 * progress);
 	}
 
@@ -90,7 +91,7 @@ public class CoffinBlockEntity extends LootDecorBlockEntity {
 
 	/** Only the lid is sent, the loot stays a secret. */
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		tag.putBoolean("opening", opening);
 		tag.putBoolean("open", open);

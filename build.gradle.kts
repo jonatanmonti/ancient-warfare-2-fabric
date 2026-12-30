@@ -186,7 +186,7 @@ stonecutter {
 
 // Plays the tests with the jar that people download, in a game without the development tools.
 if (sc.current.parsed >= "26.3") {
-    val playerFabricApi = "0.170.0+26.3"
+    val playerFabricApi = "0.170.1+26.4.1"
     dependencies {
         "productionRuntimeMods"("net.fabricmc.fabric-api:fabric-api:$playerFabricApi")
         "productionRuntimeMods"(fabricApi.module("fabric-client-gametest-api-v1", playerFabricApi))

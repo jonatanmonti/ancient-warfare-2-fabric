@@ -58,7 +58,7 @@ public class StockSignScreen extends ExtendedScreen<StockSignMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 6, LABEL_COLOR, false);
 		int right = comparisons.isEmpty() ? 168 : 142;
 		for (int i = 0; i < StockViewerBlockEntity.FILTER_COUNT; i++) {
@@ -74,7 +74,7 @@ public class StockSignScreen extends ExtendedScreen<StockSignMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 	}
 }

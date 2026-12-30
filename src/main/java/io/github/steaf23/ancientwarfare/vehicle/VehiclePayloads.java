@@ -74,7 +74,7 @@ public final class VehiclePayloads {
 		PayloadTypeRegistry.clientboundPlay().register(AmmoList.ID, AmmoList.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(Aim.ID, (payload, context) -> {
 			if (context.player().getVehicle() instanceof WarVehicle vehicle && Float.isFinite(payload.up) && Float.isFinite(payload.right)) {
-				vehicle.aimManually(Mth.clamp(payload.up, -1, 1), Mth.clamp(payload.right, -1, 1));
+				vehicle.aimManually(Math.clamp(payload.up, -1, 1), Math.clamp(payload.right, -1, 1));
 			}
 		});
 		ServerPlayNetworking.registerGlobalReceiver(Act.ID, (payload, context) -> {

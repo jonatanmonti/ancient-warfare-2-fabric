@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.mail;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -216,7 +217,7 @@ public class MailboxBlockEntity extends BaseContainerBlockEntity implements Worl
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag = saveCustomOnly(registries);
 		tag.remove(ContainerHelper.TAG_ITEMS);
 		return tag;

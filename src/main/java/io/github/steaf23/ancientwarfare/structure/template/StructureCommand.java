@@ -1,8 +1,9 @@
 package io.github.steaf23.ancientwarfare.structure.template;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import java.util.Map;
 import java.util.Comparator;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import io.github.steaf23.ancientwarfare.structure.town.TownBuilderItem;
 import io.github.steaf23.ancientwarfare.structure.town.TownBuilder;
 import io.github.steaf23.ancientwarfare.structure.town.TownTemplate;
@@ -19,7 +20,8 @@ import io.github.steaf23.ancientwarfare.structure.level.StructureMap;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.Direction;
@@ -34,11 +36,11 @@ public class StructureCommand {
 	private static final DynamicCommandExceptionType UNKNOWN = new DynamicCommandExceptionType(id -> Component.translatableEscape("command.ancientwarfare.structure.unknown", id));
 	private static final DynamicCommandExceptionType NOT_SCANNED = new DynamicCommandExceptionType(id -> Component.translatableEscape("command.ancientwarfare.structure.not_scanned", id));
 	private static final SimpleCommandExceptionType NOTHING_HERE = new SimpleCommandExceptionType(Component.translatable("command.ancientwarfare.structure.none"));
-	private static final SuggestionProvider<CommandSourceStack> ALL = (_, builder) -> SharedSuggestionProvider.suggestResource(StructureLibrary.all().stream().map(StructureHeader::id), builder);
-	private static final SuggestionProvider<CommandSourceStack> SCANNED = (_, builder) -> SharedSuggestionProvider.suggestResource(
-			StructureLibrary.all().stream().map(StructureHeader::id).filter(id -> id.getPath().startsWith(StructureLibrary.SCANNED)), builder);
+	private static final SuggestionProvider<CommandSourceStack> ALL = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggestResource(StructureLibrary.all().stream().map(StructureHeader::id), builder));
+	private static final SuggestionProvider<CommandSourceStack> SCANNED = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggestResource(
+			StructureLibrary.all().stream().map(StructureHeader::id).filter(id -> id.getPath().startsWith(StructureLibrary.SCANNED)), builder));
 
-	private static final SuggestionProvider<CommandSourceStack> TOWNS = (_, builder) -> SharedSuggestionProvider.suggestResource(TownLibrary.all().stream().map(Map.Entry::getKey), builder);
+	private static final SuggestionProvider<CommandSourceStack> TOWNS = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggestResource(TownLibrary.all().stream().map(Map.Entry::getKey), builder));
 
 	public static void initialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
@@ -47,7 +49,7 @@ public class StructureCommand {
 				place.then(Commands.literal(direction.getSerializedName()).executes(context -> build(context, direction)));
 			}
 			dispatcher.register(Commands.literal("awstructure")
-					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.then(Commands.literal("build").then(Commands.argument("structure", IdentifierArgument.id()).suggests(ALL).then(place)))
 					.then(Commands.literal("delete").then(Commands.argument("structure", IdentifierArgument.id()).suggests(SCANNED).executes(StructureCommand::delete)))
 					.then(Commands.literal("name").executes(StructureCommand::name))
@@ -56,7 +58,7 @@ public class StructureCommand {
 							.then(Commands.literal("nearest").executes(StructureCommand::nearestTown))
 							.then(Commands.literal("build").then(Commands.argument("town", IdentifierArgument.id()).suggests(TOWNS)
 									.then(Commands.argument("ground", BlockPosArgument.blockPos()).executes(context -> buildTown(context, 0))
-											.then(Commands.argument("size", IntegerArgumentType.integer(3, 24)).executes(context -> buildTown(context, IntegerArgumentType.getInteger(context, "size")))))))));
+											.then(Commands.argument("size", IntegerArgument.integer(3, 24)).executes(context -> buildTown(context, IntegerArgument.getInteger(context, "size")))))))));
 		});
 	}
 

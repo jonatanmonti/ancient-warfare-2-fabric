@@ -52,7 +52,7 @@ public class MailboxMenu extends ExtendedContainerMenu {
 		for (int i = 0; i < 2 * SECTION_SIZE; i++) {
 			boolean received = i < SECTION_SIZE;
 			int row = i % SECTION_SIZE / 9;
-			addSlot(new Slot(container, i, 8 + i % 9 * 18, (received ? 26 : 74) + row * 18) {
+			addSlot(new Slot(container, i, 8 + i % 9 * 18, (received ? 26 : 74) + row * 18, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return !received;

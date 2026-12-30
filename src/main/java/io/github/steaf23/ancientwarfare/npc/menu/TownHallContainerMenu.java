@@ -53,7 +53,7 @@ public class TownHallContainerMenu extends ExtendedContainerMenu {
 		int invStartY = 18;
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 9; x++) {
-				addSlot(new Slot(townHall, y * 9 + x, invStartX + 18 * x, invStartY + 18 * y));
+				addSlot(new Slot(townHall, y * 9 + x, invStartX + 18 * x, invStartY + 18 * y, Slot.Section.CONTAINER));
 			}
 		}
 

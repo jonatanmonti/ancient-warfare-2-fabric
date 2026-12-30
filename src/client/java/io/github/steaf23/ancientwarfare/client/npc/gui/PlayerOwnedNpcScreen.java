@@ -15,7 +15,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -109,11 +109,12 @@ public class PlayerOwnedNpcScreen extends ExtendedScreen<NpcContainerMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MENU, leftPos, topPos, 0, 0, 256, 256, 256, 256);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		float deltaTicks = graphics.partialTicks();
+		graphics.blit(GuiPipeline.TEXTURED, MENU, leftPos, topPos, 0, 0, 256, 256, 256, 256);
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.GUI_BACKGROUND, leftPos + NpcContainerMenu.UPKEEP_SLOT_X - 6, topPos + NpcContainerMenu.UPKEEP_SLOT_Y - 6, 28, 28);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.SLOT, leftPos + NpcContainerMenu.UPKEEP_SLOT_X - 1, topPos + NpcContainerMenu.UPKEEP_SLOT_Y - 1, 18, 18);
+		graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.GUI_BACKGROUND, leftPos + NpcContainerMenu.UPKEEP_SLOT_X - 6, topPos + NpcContainerMenu.UPKEEP_SLOT_Y - 6, 28, 28);
+		graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.SLOT, leftPos + NpcContainerMenu.UPKEEP_SLOT_X - 1, topPos + NpcContainerMenu.UPKEEP_SLOT_Y - 1, 18, 18);
 		extractStatus(graphics);
 
 		entityYRot += deltaTicks / 20.0f;

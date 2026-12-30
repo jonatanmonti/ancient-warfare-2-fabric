@@ -42,8 +42,8 @@ public class WorksiteSettingsScreen extends WorksiteSubScreen<WorksiteMenu> {
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.drawBackground(graphics, mouseX, mouseY, deltaTicks);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		super.drawBackground(graphics);
 		List<Setting> settings = menu.getSite().getSettings();
 		for (int i = 0; i < settings.size(); i++) {
 			Setting setting = settings.get(i);

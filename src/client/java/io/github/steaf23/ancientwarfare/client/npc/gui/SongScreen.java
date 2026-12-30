@@ -7,7 +7,7 @@ import io.github.steaf23.ancientwarfare.npc.menu.NpcContainerMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -67,14 +67,14 @@ public class SongScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.GUI_BACKGROUND, left, top, WIDTH, HEIGHT);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.GUI_BACKGROUND, left, top, WIDTH, HEIGHT);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		graphics.text(font, title, left + 8, top + 7, 0xff404040, false);
 		Component pause = Component.translatable("gui.ancientwarfare.songs.pause", songs().pause());
 		graphics.text(font, pause, left + 69 - font.width(pause) / 2, top + HEIGHT - 16, 0xff404040, false);

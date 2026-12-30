@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.worksite.core;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.automation.torque.TorqueTile;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
@@ -204,7 +205,7 @@ public abstract class AbstractWorksiteBlockEntity extends BaseContainerBlockEnti
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag = saveCustomOnly(registries);
 		tag.remove(ContainerHelper.TAG_ITEMS);
 		return tag;

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import io.github.steaf23.ancientwarfare.core.manual.ManualItem;
 import io.github.steaf23.ancientwarfare.structure.item.ConstructionToolItem;
 import io.github.steaf23.ancientwarfare.structure.item.LootPlacerItem;
@@ -189,11 +190,11 @@ public class AWItems {
 
 	public static final NpcSpawnerItem NPC_SPAWNER = registerItemNoCreativeTab("npc_spawner", NpcSpawnerItem::new,
 			new Item.Properties()
-					.spawnEgg(AWEntities.PLAYER_NPC));
+					.spawns(AWEntities.PLAYER_NPC).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
 	public static final SpawnEggItem FACTION_NPC_SPAWNER = AWItems.registerItemNoCreativeTab("faction_npc_spawner", SpawnEggItem::new,
 			new Item.Properties()
-					.spawnEgg(AWEntities.FACTION_NPC));
+					.spawns(AWEntities.FACTION_NPC).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
 	public static final WardSealItem WARD_SEAL = AWItems.registerItem("ward_seal", WardSealItem::new, new Item.Properties());
 

@@ -8,7 +8,7 @@ import io.github.steaf23.ancientwarfare.structure.builder.StructurePayloads;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -83,7 +83,7 @@ public class DraftingStationScreen extends ExtendedScreen<DraftingStationMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		StructurePayloads.DraftingStatus status = menu.getStatus();
 		graphics.text(font, title, 8, 6, LABEL_COLOR, false);
 		Component name = status.name().isEmpty() ? Component.translatable("tooltip.ancientwarfare.structure.none") : Component.literal(status.name());
@@ -97,13 +97,13 @@ public class DraftingStationScreen extends ExtendedScreen<DraftingStationMenu> {
 	}
 
 	@Override
-	public void drawBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		List<BuildMaterials.Material> missing = menu.getStatus().missing();
 		for (int i = 0; i < COLUMNS * ROWS; i++) {
 			int x = leftPos + GRID_X + i % COLUMNS * 18;
 			int y = topPos + GRID_Y + i / COLUMNS * 18;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.SLOT, x - 1, y - 1, 18, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.SLOT, x - 1, y - 1, 18, 18);
 			int index = scrollRow * COLUMNS + i;
 			if (index < missing.size()) {
 				ItemStack stack = new ItemStack(missing.get(index).item());
@@ -123,8 +123,10 @@ public class DraftingStationScreen extends ExtendedScreen<DraftingStationMenu> {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		BuildMaterials.Material material = getMaterialAt(mouseX, mouseY);
 		if (material != null && menu.getCarried().isEmpty()) {
 			graphics.setComponentTooltipForNextFrame(font, List.of(new ItemStack(material.item()).getHoverName(),

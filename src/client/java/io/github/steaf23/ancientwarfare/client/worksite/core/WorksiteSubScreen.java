@@ -5,7 +5,7 @@ import io.github.steaf23.ancientwarfare.client.core.gui.components.SubScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -63,8 +63,8 @@ public abstract class WorksiteSubScreen<Menu extends AbstractContainerMenu> exte
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ScreenHelper.GUI_BACKGROUND, left, top, width, height);
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
+		graphics.blitSprite(GuiPipeline.TEXTURED, ScreenHelper.GUI_BACKGROUND, left, top, width, height);
 		graphics.text(font, title, left + 8, top + 7, WorksiteScreen.LABEL_COLOR, false);
 	}
 }

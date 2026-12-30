@@ -33,12 +33,12 @@ public class EngineeringStationScreen extends ExtendedScreen<EngineeringStationM
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		// The slots fill the whole screen, there is no room for labels.
 	}
 
 	@Override
-	public void drawBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+	public void drawBackground(@NotNull GuiGraphicsExtractor graphics) {
 		ScreenHelper.extractMenuBackground(graphics, menu, leftPos, topPos, imageWidth, imageHeight);
 		ScreenHelper.extractArrow(graphics, leftPos + 106, topPos + 34);
 	}

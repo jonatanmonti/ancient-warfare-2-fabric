@@ -6,7 +6,7 @@ import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.client.core.render.RenderHelper;
 import io.github.steaf23.ancientwarfare.structure.item.CornerSelection;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -22,7 +22,7 @@ import java.util.List;
 /** The box between the corners that were marked with the item in the hand of the player. */
 public class CornerOverlay {
 
-	public static void draw(LevelRenderContext context) {
+	public static void draw(LevelSubmitContext context) {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) {
 			return;
@@ -43,7 +43,7 @@ public class CornerOverlay {
 	}
 
 	/** Where a structure would be built, or the place in front of the one that is being scanned. */
-	private static void drawPlan(LevelRenderContext context, LocalPlayer player, ItemStack stack) {
+	private static void drawPlan(LevelSubmitContext context, LocalPlayer player, ItemStack stack) {
 		StructurePlan plan = stack.get(AWComponents.STRUCTURE_PLAN);
 		StructurePlan.Place marked = stack.get(AWComponents.MARKED_PLACE);
 		if (stack.is(AWItems.STRUCTURE_SCANNER) && marked != null) {
@@ -63,7 +63,7 @@ public class CornerOverlay {
 		StructurePreviewRenderer.draw(context, plan, origin, place.rotation());
 	}
 
-	private static void drawBox(LevelRenderContext context, AABB box, float red, float green, float blue) {
+	private static void drawBox(LevelSubmitContext context, AABB box, float red, float green, float blue) {
 		RenderHelper.customGeometry(context, RenderTypes.debugQuads(), (consumer, poses, cameraPos) -> {
 			Vec3 direction = cameraPos.subtract(box.getCenter()).normalize();
 			RenderHelper.renderBoxOutline(poses.last().pose(), consumer, box.move(cameraPos.reverse()), red, green, blue, 0.6f, direction);

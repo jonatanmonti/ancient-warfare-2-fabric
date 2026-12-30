@@ -1,12 +1,12 @@
 package io.github.steaf23.ancientwarfare.client.core.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public record SpritePart(DefinedSprite sprite, int startX, int startY, int endX, int endY) {
 
 	public void blit(GuiGraphicsExtractor graphics, int x1, int y1) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite.sprite(),
+		graphics.blitSprite(GuiPipeline.TEXTURED, sprite.sprite(),
 				sprite.width(), sprite.height(),
 				startX, startY,
 				x1, y1,

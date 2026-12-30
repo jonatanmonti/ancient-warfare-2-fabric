@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.warehouse;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -119,7 +120,7 @@ public class StockViewerBlockEntity extends WarehousePartBlockEntity implements 
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveCustomOnly(registries);
 	}
 

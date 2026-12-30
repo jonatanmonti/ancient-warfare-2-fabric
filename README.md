@@ -1,23 +1,23 @@
 # Ancient Warfare 2: Unofficial Fabric Port
 
-Source code of an unofficial port of [Ancient Warfare 2](https://github.com/P3pp3rF1y/AncientWarfare2) to Fabric for Minecraft 26.3, built on [Ancient Warfare Legacy](https://github.com/Steaf23/AncientWarfare).
+Source code of an unofficial port of [Ancient Warfare 2](https://github.com/P3pp3rF1y/AncientWarfare2) to Fabric for Minecraft 26.4.1, built on [Ancient Warfare Legacy](https://github.com/Steaf23/AncientWarfare).
 
 It is not made, endorsed or supported by the authors of those projects. Please do not report problems with this port to them. Most of the porting code was written with an AI assistant.
 
 ## Requirements to play
 
-Fabric Loader, Fabric API and [Trinkets Updated](https://modrinth.com/mod/trinkets-updated), for Minecraft 26.3.
+Fabric Loader, Fabric API and [Trinkets Updated](https://modrinth.com/mod/trinkets-updated), for Minecraft 26.4.1.
 
 ## Build
 
 You need JDK 25.
 
 ```
-./gradlew :26.3:runDatagen
-./gradlew :26.3:build
+./gradlew :26.4.1:runDatagen
+./gradlew :26.4.1:build
 ```
 
-The first command creates the generated files and has to run before the second. The jar is in `versions/26.3/build/libs`.
+The first command creates the generated files and has to run before the second. The jar is in `versions/26.4.1/build/libs`.
 
 ## Folders
 

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.block.factionbanner;
 
+import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.util.FactionOwned;
@@ -32,7 +33,7 @@ public class FactionBannerBlockEntity extends BlockEntity implements FactionOwne
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return this.saveWithoutMetadata(registries);
 	}
 

@@ -31,7 +31,7 @@ public class WarehouseInterfaceMenu extends FilterMenu {
 		super(AWContainerMenus.WAREHOUSE_INTERFACE, containerId, playerInv, holder, true);
 		this.container = container;
 		for (int i = 0; i < SIZE; i++) {
-			addSlot(new Slot(container, i, 8 + i * 18, 61));
+			addSlot(new Slot(container, i, 8 + i * 18, 61, Slot.Section.CONTAINER));
 		}
 		addStandardInventorySlots(playerInv, 8, 96);
 		addFilterSlots(SIZE, 8, 29, 18, 0);
