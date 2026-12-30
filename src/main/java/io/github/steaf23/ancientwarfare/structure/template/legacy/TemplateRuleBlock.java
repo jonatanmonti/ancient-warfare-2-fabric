@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -135,7 +136,9 @@ public class TemplateRuleBlock extends TemplateRule {
 					if (variant.isEmpty()) {
 						return Blocks.AIR.defaultBlockState();
 					}
-					blockId = Identifier.withDefaultNamespace(variant + "_" + blockId.getPath().replace("2", ""));
+					// Logs without a direction have bark on all sides.
+					boolean bark = stateProperties.getStringOr("axis", "").equals("none");
+					blockId = Identifier.withDefaultNamespace(variant + "_" + (bark ? "wood" : blockId.getPath().replace("2", "")));
 				}
 				case "wooden_slab", "double_wooden_slab" -> {
 					String variant = stateProperties.getStringOr("variant", "");
@@ -209,6 +212,8 @@ public class TemplateRuleBlock extends TemplateRule {
 				case "daylight_detector_inverted" -> blockId = Identifier.withDefaultNamespace("daylight_detector");
 				case "red_nether_brick" -> blockId = Identifier.withDefaultNamespace("red_nether_bricks");
 				case "web" -> blockId = Identifier.withDefaultNamespace("cobweb");
+				case "snow" -> blockId = Identifier.withDefaultNamespace("snow_block");
+				case "sand" -> blockId = Identifier.withDefaultNamespace(stateProperties.getStringOr("variant", "sand"));
 				case "snow_layer" -> blockId = Identifier.withDefaultNamespace("snow");
 				case "trapdoor" -> blockId = Identifier.withDefaultNamespace("oak_trapdoor");
 				case "wooden_button" -> blockId = Identifier.withDefaultNamespace("oak_button");
@@ -241,7 +246,7 @@ public class TemplateRuleBlock extends TemplateRule {
 					blockId = Identifier.withDefaultNamespace(stateProperties.getStringOr("variant", blockId.getPath()) + "_leaves");
 				}
 				case "brown_mushroom_block", "red_mushroom_block" -> {
-					if (stateProperties.getStringOr("variant", "").equals("stem")) {
+					if (stateProperties.getStringOr("variant", "").endsWith("stem")) {
 						blockId = Identifier.withDefaultNamespace("mushroom_stem");
 					}
 				}
@@ -261,7 +266,8 @@ public class TemplateRuleBlock extends TemplateRule {
 					blockId = Identifier.withDefaultNamespace(bannerColor.getSerializedName() + "_banner");
 				}
 				case "sandstone", "red_sandstone" -> {
-					blockId = Identifier.withDefaultNamespace(stateProperties.getStringOr("type", blockId.getPath()));
+					// What was called smooth is cut now, there is something else that is smooth.
+					blockId = Identifier.withDefaultNamespace(stateProperties.getStringOr("type", blockId.getPath()).replace("smooth_", "cut_"));
 				}
 				case "stone_slab", "double_stone_slab", "stone_slab2", "double_stone_slab2" -> {
 					String variant = stateProperties.getStringOr("variant", "stone");
@@ -514,6 +520,9 @@ public class TemplateRuleBlock extends TemplateRule {
 				}
 			}
 		}
+		if (blockId.getPath().equals("piston_head")) {
+			state = tryApplyProperty(propertiesToIgnore, state, BlockStateProperties.PISTON_TYPE, stateProperties.getStringOr("type", "normal").equals("sticky") ? PistonType.STICKY : PistonType.DEFAULT);
+		}
 		if (blockId.getPath().equals("quartz_pillar")) {
 			String variant = stateProperties.getStringOr("variant", "lines_y");
 			state = tryApplyProperty(propertiesToIgnore, state, RotatedPillarBlock.AXIS, Direction.Axis.byName(variant.replace("lines_", "")));
@@ -535,7 +544,7 @@ public class TemplateRuleBlock extends TemplateRule {
 			String side = stateProperties.getStringOr("facing", "north");
 			if (side.startsWith("up") || side.startsWith("down")) {
 				state = state.setValue(BlockStateProperties.ATTACH_FACE, side.startsWith("up") ? AttachFace.FLOOR : AttachFace.CEILING)
-						.setValue(BlockStateProperties.HORIZONTAL_FACING, side.endsWith("_x") ? Direction.EAST : Direction.NORTH);
+						.setValue(BlockStateProperties.HORIZONTAL_FACING, side.endsWith("_x") ? Direction.WEST : Direction.NORTH);
 				propertiesToIgnore.add("facing");
 			}
 		}
@@ -587,7 +596,7 @@ public class TemplateRuleBlock extends TemplateRule {
 					}
 				}
 				case "half" -> {
-					if (blockId.getPath().contains("door")) {
+					if (blockId.getPath().endsWith("_door")) {
 						yield BlockStateProperties.DOUBLE_BLOCK_HALF;
 					} else if (blockId.getPath().contains("slab")) {
 						yield BlockStateProperties.SLAB_TYPE;
@@ -739,7 +748,7 @@ public class TemplateRuleBlock extends TemplateRule {
 	}
 
 	private static String getFlowerPotString(String itemName, int itemMeta) {
-		if (itemName.isEmpty()) {
+		if (itemName.isEmpty() || itemName.equals("minecraft:air")) {
 			return "flower_pot";
 		}
 		Identifier id = Identifier.parse(itemName);

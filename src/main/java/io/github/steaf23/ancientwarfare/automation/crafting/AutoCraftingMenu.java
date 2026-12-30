@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.automation.crafting;
 
+import io.github.steaf23.ancientwarfare.core.crafting.EngineeringStationMenu;
+import io.github.steaf23.ancientwarfare.core.crafting.RecipeOptions;
+import java.util.Objects;
+import net.minecraft.resources.Identifier;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ExtendedContainerMenu;
 import io.github.steaf23.ancientwarfare.core.menu.MenuHelper;
@@ -29,6 +33,10 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 	private final @Nullable AutoCraftingBlockEntity station;
 	private final ResultContainer result = new ResultContainer();
 	private final DataSlot energy;
+	private final DataSlot recipeCount = DataSlot.standalone();
+	private final DataSlot recipeIndex = DataSlot.standalone();
+	private RecipeOptions options = new RecipeOptions(List.of());
+	private @Nullable Identifier knownChoice;
 	/** The recipe that the result belongs to. */
 	private List<ItemStack> knownRecipe = List.of();
 
@@ -84,6 +92,8 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 				return true;
 			}
 		});
+		addDataSlot(recipeCount);
+		addDataSlot(recipeIndex);
 		energy = addDataSlot(station == null ? DataSlot.standalone() : new DataSlot() {
 			@Override
 			public int get() {
@@ -111,6 +121,24 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 		return energy.get();
 	}
 
+	/** How many recipes the items in the grid fit, and which of them is shown. */
+	public int getRecipeCount() {
+		return recipeCount.get();
+	}
+
+	public int getRecipeIndex() {
+		return recipeIndex.get();
+	}
+
+	@Override
+	public boolean clickMenuButton(Player player, int id) {
+		if (station == null || id != EngineeringStationMenu.BUTTON_PREVIOUS_RECIPE && id != EngineeringStationMenu.BUTTON_NEXT_RECIPE) {
+			return false;
+		}
+		station.setChosenRecipe(options.next(station.getChosenRecipe(), id == EngineeringStationMenu.BUTTON_NEXT_RECIPE ? 1 : -1));
+		return true;
+	}
+
 	@Override
 	public void broadcastChanges() {
 		if (station != null && getPlayer().level() instanceof ServerLevel level) {
@@ -118,9 +146,13 @@ public class AutoCraftingMenu extends ExtendedContainerMenu {
 			for (int slot = 0; slot <= AutoCraftingBlockEntity.BOOK_SLOT; slot++) {
 				recipe.add(station.getItem(slot).copy());
 			}
-			if (!ItemStack.listMatches(recipe, knownRecipe)) {
+			if (!ItemStack.listMatches(recipe, knownRecipe) || !Objects.equals(station.getChosenRecipe(), knownChoice)) {
 				knownRecipe = recipe;
-				result.setItem(0, station.getResult(level));
+				knownChoice = station.getChosenRecipe();
+				options = station.getOptions(level);
+				result.setItem(0, options.craft(knownChoice).map(craft -> craft.result().copy()).orElse(ItemStack.EMPTY));
+				recipeCount.set(options.all().size());
+				recipeIndex.set(options.selected(knownChoice));
 			}
 		}
 		super.broadcastChanges();

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.automation.warehouse;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StoredItemsMenu;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StoredItemsPayload;
 import io.github.steaf23.ancientwarfare.automation.warehouse.WarehouseBlockEntity;
@@ -119,11 +120,11 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (isOverGrid(event.x(), event.y()) && event.button() <= 1) {
+		if (isOverGrid(event.x(), event.y()) && (event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_RIGHT)) {
 			search.setFocused(false);
 			setFocused(null);
 			StoredItemsPayload.Entry entry = getEntryAt(event.x(), event.y());
-			menu.sendDataToServer(StoredItemsMenu.CLICK, new StoredItemsMenu.Click(entry == null ? -1 : entry.id(), event.button() == 1, event.hasShiftDown()));
+			menu.sendDataToServer(StoredItemsMenu.CLICK, new StoredItemsMenu.Click(entry == null ? -1 : entry.id(), event.button() == InputConstants.MOUSE_BUTTON_RIGHT, event.hasShiftDown()));
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);

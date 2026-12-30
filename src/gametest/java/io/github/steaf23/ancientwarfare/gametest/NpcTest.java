@@ -248,7 +248,7 @@ class NpcTest {
 		throw new AssertionError("The npc is gone");
 	}
 
-	private static List<PlayerOwnedNpc> all(ServerLevel level) {
+	static List<PlayerOwnedNpc> all(ServerLevel level) {
 		List<PlayerOwnedNpc> result = new ArrayList<>();
 		level.getAllEntities().forEach(entity -> {
 			if (entity instanceof PlayerOwnedNpc npc) {

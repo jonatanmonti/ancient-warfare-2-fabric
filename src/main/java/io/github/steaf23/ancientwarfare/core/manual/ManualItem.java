@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 
 /** The book that explains the mod. Players get one with the first thing of the mod that they craft. */
 public class ManualItem extends Item {
-	private static final AttachmentType<Boolean> GIVEN = AttachmentRegistry.create(AncientWarfare.id("manual_given"), builder -> builder.persistent(Codec.BOOL).copyOnDeath());
+	public static final AttachmentType<Boolean> GIVEN = AttachmentRegistry.create(AncientWarfare.id("manual_given"), builder -> builder.persistent(Codec.BOOL).copyOnDeath());
 	private static Runnable opener = () -> {
 	};
 

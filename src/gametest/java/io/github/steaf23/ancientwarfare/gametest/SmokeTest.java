@@ -65,6 +65,10 @@ public class SmokeTest implements FabricClientGameTest {
 				.toList();
 
 		context.takeScreenshot("title");
+		if (ONLY.equals("photos")) {
+			PhotoTest.run(context);
+			return;
+		}
 		if (!ONLY.isEmpty() && !shouldRun("blocks")) {
 			try (TestSingleplayerContext game = context.worldBuilder().create()) {
 				BlockPos origin = game.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().blockPosition());
@@ -73,6 +77,8 @@ public class SmokeTest implements FabricClientGameTest {
 					context.getInput().resizeWindow(1920, 1080);
 					context.runOnClient(client -> client.gui.hud.toggle());
 				}
+				new ClickTest(context, game, origin.offset(-60, -1, 0)).run();
+				new EverythingTest(context, game, origin.offset(-60, -1, 60)).run();
 				new NpcJobTest(context, game, origin.offset(40, -1, 0)).run();
 				new AutomationTest(context, game, origin.offset(80, -1, 0)).run();
 				new StructureTest(context, game, origin.offset(140, -1, 0)).run();
@@ -203,7 +209,7 @@ public class SmokeTest implements FabricClientGameTest {
 			// Enough for one more hammer.
 			crafting.setItem(EngineeringStationBlockEntity.FIRST_STORAGE_SLOT, new ItemStack(Items.IRON_INGOT, 2));
 			crafting.setItem(EngineeringStationBlockEntity.FIRST_STORAGE_SLOT + 1, new ItemStack(Items.STICK, 3));
-			check(crafting.findCraft(server.overworld()).isEmpty(), "A hammer can be made without research");
+			check(crafting.findOptions(server.overworld()).all().isEmpty(), "A hammer can be made without research");
 			ResearchData.get(server).update(player.getUUID(), r -> r.learn(engineering));
 			player.openMenu(crafting);
 		});
@@ -360,7 +366,7 @@ public class SmokeTest implements FabricClientGameTest {
 		});
 		context.getInput().setCursorPos(position[0], position[1]);
 		context.waitTick();
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(1);
 	}
 
 	static void useOn(ServerPlayer player, ItemStack stack, BlockPos pos) {

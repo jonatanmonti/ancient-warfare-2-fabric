@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.core.crafting;
 
+import net.minecraft.world.inventory.DataSlot;
+import java.util.List;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ExtendedContainerMenu;
 import io.github.steaf23.ancientwarfare.core.menu.sync.DataApplier;
@@ -22,6 +24,8 @@ import java.util.Optional;
 
 public class EngineeringStationMenu extends ExtendedContainerMenu {
 
+	public static final int BUTTON_PREVIOUS_RECIPE = 0;
+	public static final int BUTTON_NEXT_RECIPE = 1;
 	private static final int RESULT_INDEX = 0;
 	private static final int MATRIX_START = 1;
 	private static final int BOOK_INDEX = MATRIX_START + EngineeringStationBlockEntity.MATRIX_SIZE;
@@ -31,9 +35,12 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 	private final Container container;
 	private final @Nullable CraftingStation station;
 	private final ResultContainer result = new ResultContainer();
+	private final DataSlot recipeCount = DataSlot.standalone();
+	private final DataSlot recipeIndex = DataSlot.standalone();
 
 	// What the current result is based on, only used on the server.
 	private Optional<EngineeringStationBlockEntity.Craft> craft = Optional.empty();
+	private RecipeOptions options = new RecipeOptions(List.of());
 	private int knownChanges = -1;
 	private @Nullable PlayerResearch knownResearch = null;
 
@@ -75,7 +82,28 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 		}
 		playerStart = STORAGE_START + storageRows * 9;
 		addStandardInventorySlots(playerInv, 8, storageRows > 0 ? 74 + storageRows * 18 : 82);
+		addDataSlot(recipeCount);
+		addDataSlot(recipeIndex);
 		updateResult();
+	}
+
+	/** How many recipes the items in the grid fit, and which of them is shown. */
+	public int getRecipeCount() {
+		return recipeCount.get();
+	}
+
+	public int getRecipeIndex() {
+		return recipeIndex.get();
+	}
+
+	@Override
+	public boolean clickMenuButton(Player player, int id) {
+		if (station == null || id != BUTTON_PREVIOUS_RECIPE && id != BUTTON_NEXT_RECIPE) {
+			return false;
+		}
+		updateResult();
+		station.setChosenRecipe(options.next(station.getChosenRecipe(), id == BUTTON_NEXT_RECIPE ? 1 : -1));
+		return true;
 	}
 
 	/**
@@ -93,7 +121,10 @@ public class EngineeringStationMenu extends ExtendedContainerMenu {
 		}
 		knownChanges = station.getChanges();
 		knownResearch = research;
-		craft = station.findCraft(level);
+		options = station.findOptions(level);
+		craft = options.craft(station.getChosenRecipe());
+		recipeCount.set(options.all().size());
+		recipeIndex.set(options.selected(station.getChosenRecipe()));
 		result.setItem(0, craft.map(c -> c.result().copy()).orElse(ItemStack.EMPTY));
 		return false;
 	}

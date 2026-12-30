@@ -26,6 +26,10 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.ChorusPlantBlock;
+import net.minecraft.world.level.block.SnowyBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -121,7 +125,7 @@ public class LegacyConverter {
 
 	private static boolean connects(Block block) {
 		return block instanceof StairBlock || block instanceof CrossCollisionBlock || block instanceof TableBlock || block instanceof BenchBlock
-				|| block instanceof RedstoneWireBlock || block instanceof FenceGateBlock;
+				|| block instanceof RedstoneWireBlock || block instanceof FenceGateBlock || block instanceof SnowyBlock || block instanceof ChorusPlantBlock;
 	}
 
 	/** The rest of the parts of a block that takes up more than one. */
@@ -150,6 +154,11 @@ public class LegacyConverter {
 			}
 			return lower ? state.setValue(DoorBlock.HINGE, other.getValue(DoorBlock.HINGE)).setValue(DoorBlock.POWERED, other.getValue(DoorBlock.POWERED))
 					: state.setValue(DoorBlock.FACING, other.getValue(DoorBlock.FACING)).setValue(DoorBlock.OPEN, other.getValue(DoorBlock.OPEN));
+		}
+		if (state.getBlock() instanceof VineBlock) {
+			// They used to hang from the block above without saying so.
+			BlockState above = cells.get(pos.above()).state();
+			return state.setValue(VineBlock.UP, above.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.DOWN));
 		}
 		if (state.getBlock() instanceof DoublePlantBlock && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
 			BlockState below = cells.get(pos.below()).state();

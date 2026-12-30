@@ -128,8 +128,13 @@ public class CommandBaton extends Item {
 
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player user, LivingEntity entity, InteractionHand hand) {
+		if (user.isSecondaryUseActive()) {
+			// Changes the order, also while looking at an npc.
+			return InteractionResult.PASS;
+		}
 		if (user.level().isClientSide()) {
-			return super.interactLivingEntity(stack, user, entity, hand);
+			// Otherwise the client also uses the baton in the air, and the npc is selected and left out again.
+			return entity instanceof PlayerOwnedNpc ? InteractionResult.SUCCESS : super.interactLivingEntity(stack, user, entity, hand);
 		}
 
 		if (entity instanceof PlayerOwnedNpc npc && npc.canBeCommandedBy(user)) {

@@ -269,6 +269,8 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	@Override
 	public void onClose() {
 		sendSettingsToServer();
+		// Without this the server thinks that it is still open, and stops sending the changes of the inventory.
+		minecraft.player.closeContainer();
 		super.onClose();
 	}
 
@@ -309,7 +311,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		Button selectButton = new Button.Builder(BuiltInRegistries.ENTITY_TYPE.getValue(selected).getDescription(), (btn) -> {
 			Screen current = this;
 
-			OptionList newScreen = new OptionList(allEntityOptions(), (clickedId) -> {
+			OptionList newScreen = new OptionList(current, allEntityOptions(), (clickedId) -> {
 				onSelected.accept(btn, clickedId);
 				minecraft.setScreenAndShow(current);
 			});

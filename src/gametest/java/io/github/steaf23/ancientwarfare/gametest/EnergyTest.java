@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.gametest;
 
+import io.github.steaf23.ancientwarfare.core.manual.ManualItem;
 import io.github.steaf23.ancientwarfare.client.core.manual.ManualContent;
 import io.github.steaf23.ancientwarfare.client.core.manual.ManualScreen;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
@@ -102,6 +103,8 @@ record EnergyTest(ClientGameTestContext context, TestSingleplayerContext game, B
 		game.getServer().runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			player.getInventory().clearContent();
+			// The other tests craft things too.
+			player.removeAttached(ManualItem.GIVEN);
 			new ItemStack(AWItems.WOODEN_HAMMER).onCraftedBy(player, 1);
 			new ItemStack(AWItems.WOODEN_HAMMER).onCraftedBy(player, 1);
 			check(player.getInventory().countItem(AWItems.MANUAL) == 1, "The first thing that a player crafts gives one manual, not " + player.getInventory().countItem(AWItems.MANUAL));

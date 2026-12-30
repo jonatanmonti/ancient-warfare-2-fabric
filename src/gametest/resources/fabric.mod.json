@@ -11,5 +11,6 @@
       "io.github.steaf23.ancientwarfare.gametest.DedicatedServerTest"
     ]
   },
+  "mixins": [ "ancientwarfare-gametest.mixins.json" ],
   "depends": { "ancientwarfare": "*" }
 }

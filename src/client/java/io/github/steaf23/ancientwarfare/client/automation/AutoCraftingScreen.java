@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.automation;
 
+import io.github.steaf23.ancientwarfare.client.core.crafting.RecipeButtons;
 import io.github.steaf23.ancientwarfare.automation.crafting.AutoCraftingMenu;
 import io.github.steaf23.ancientwarfare.client.core.gui.ExtendedScreen;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
@@ -11,8 +12,22 @@ import org.jetbrains.annotations.NotNull;
 
 public class AutoCraftingScreen extends ExtendedScreen<AutoCraftingMenu> {
 
+	private RecipeButtons recipeButtons;
+
 	public AutoCraftingScreen(AutoCraftingMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, 176, 240);
+	}
+
+	@Override
+	protected void init() {
+		super.init();
+		recipeButtons = new RecipeButtons(menu, leftPos + 129, topPos + 19, menu::getRecipeCount, menu::getRecipeIndex, this::addRenderableWidget);
+	}
+
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		recipeButtons.update();
 	}
 
 	@Override

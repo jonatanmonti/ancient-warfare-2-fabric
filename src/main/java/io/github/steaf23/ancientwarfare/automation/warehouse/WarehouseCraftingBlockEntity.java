@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.automation.warehouse;
 
+import io.github.steaf23.ancientwarfare.core.crafting.RecipeOptions;
+import net.minecraft.resources.Identifier;
 import io.github.steaf23.ancientwarfare.core.crafting.CraftingStation;
 import io.github.steaf23.ancientwarfare.core.crafting.EngineeringStationBlockEntity;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
@@ -40,6 +42,7 @@ public class WarehouseCraftingBlockEntity extends BaseContainerBlockEntity imple
 
 	private NonNullList<ItemStack> stacks = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 	private int changes = 0;
+	private @Nullable Identifier chosenRecipe;
 	/** What was in the warehouse when the last recipe was found. */
 	private List<ItemKey> stock = List.of();
 
@@ -63,14 +66,25 @@ public class WarehouseCraftingBlockEntity extends BaseContainerBlockEntity imple
 	}
 
 	@Override
-	public Optional<EngineeringStationBlockEntity.Craft> findCraft(ServerLevel level) {
+	public RecipeOptions findOptions(ServerLevel level) {
 		WarehouseBlockEntity warehouse = getWarehouse();
 		List<ItemStack> all = new ArrayList<>(stacks);
 		stock = warehouse == null ? List.of() : List.copyOf(warehouse.getContents().keySet());
 		for (ItemKey item : stock) {
 			all.add(item.toStack(warehouse.count(item)));
 		}
-		return EngineeringStationBlockEntity.findCraft(level, all, getResearch(level), true);
+		return EngineeringStationBlockEntity.findOptions(level, all, getResearch(level), true).affordable();
+	}
+
+	@Override
+	public @Nullable Identifier getChosenRecipe() {
+		return chosenRecipe;
+	}
+
+	@Override
+	public void setChosenRecipe(@Nullable Identifier recipe) {
+		chosenRecipe = recipe;
+		setChanged();
 	}
 
 	@Override
@@ -138,6 +152,7 @@ public class WarehouseCraftingBlockEntity extends BaseContainerBlockEntity imple
 	protected void saveAdditional(@NonNull ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, stacks);
+		output.storeNullable("recipe", Identifier.CODEC, chosenRecipe);
 	}
 
 	@Override
@@ -145,5 +160,6 @@ public class WarehouseCraftingBlockEntity extends BaseContainerBlockEntity imple
 		super.loadAdditional(input);
 		stacks = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, stacks);
+		chosenRecipe = input.read("recipe", Identifier.CODEC).orElse(null);
 	}
 }

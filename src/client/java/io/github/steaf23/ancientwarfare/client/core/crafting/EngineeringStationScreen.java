@@ -10,8 +10,22 @@ import org.jetbrains.annotations.NotNull;
 
 public class EngineeringStationScreen extends ExtendedScreen<EngineeringStationMenu> {
 
+	private RecipeButtons recipeButtons;
+
 	public EngineeringStationScreen(EngineeringStationMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, 176, 192);
+	}
+
+	@Override
+	protected void init() {
+		super.init();
+		recipeButtons = new RecipeButtons(menu, leftPos + 129, topPos + 47, menu::getRecipeCount, menu::getRecipeIndex, this::addRenderableWidget);
+	}
+
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		recipeButtons.update();
 	}
 
 	@Override

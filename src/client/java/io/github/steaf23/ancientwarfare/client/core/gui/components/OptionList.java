@@ -27,6 +27,7 @@ public class OptionList extends SubScreen {
 	EditBox filterBox;
 	Consumer<Identifier> clickResponder;
 
+	private final Screen parent;
 	final List<Option> allOptions;
 	final List<Option> filtered;
 
@@ -34,8 +35,9 @@ public class OptionList extends SubScreen {
 
 	String filter = "";
 
-	public OptionList(List<Option> options, @NotNull Consumer<Identifier> clickResponder) {
+	public OptionList(Screen parent, List<Option> options, @NotNull Consumer<Identifier> clickResponder) {
 		super(Component.empty());
+		this.parent = parent;
 		this.allOptions = options;
 		this.filtered = new ArrayList<>(options);
 		this.clickResponder = clickResponder;
@@ -45,7 +47,8 @@ public class OptionList extends SubScreen {
 		this.filter = filter;
 		filtered.clear();
 		for (Option o : allOptions) {
-			if (o.id.getPath().replace("_", " ").contains(this.filter.toLowerCase())) {
+			String text = this.filter.toLowerCase();
+			if (o.id.getPath().replace("_", " ").contains(text) || o.text.getString().toLowerCase().contains(text)) {
 				filtered.add(o);
 			}
 		}
@@ -54,6 +57,13 @@ public class OptionList extends SubScreen {
 			return;
 		}
 		init();
+		// It is a new one, the next letters go there too.
+		setFocused(filterBox);
+	}
+
+	@Override
+	public void onClose() {
+		minecraft.setScreenAndShow(parent);
 	}
 
 	@Override

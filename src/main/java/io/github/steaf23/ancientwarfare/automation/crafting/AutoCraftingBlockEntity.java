@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.automation.crafting;
 
+import io.github.steaf23.ancientwarfare.core.crafting.RecipeOptions;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.resources.Identifier;
 import io.github.steaf23.ancientwarfare.core.crafting.EngineeringStationBlockEntity;
 import io.github.steaf23.ancientwarfare.core.crafting.EngineeringStationBlockEntity.Craft;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
@@ -38,6 +42,8 @@ public class AutoCraftingBlockEntity extends AbstractWorksiteBlockEntity {
 	private static final int[] STORAGE_SLOTS = IntStream.range(FIRST_STORAGE_SLOT, FIRST_OUTPUT_SLOT).toArray();
 	private static final int[] OUTPUT_SLOTS = IntStream.range(FIRST_OUTPUT_SLOT, SIZE).toArray();
 
+	private @Nullable Identifier chosenRecipe;
+
 	public AutoCraftingBlockEntity(BlockPos pos, BlockState state) {
 		super(AWBlockEntities.AUTO_CRAFTING, pos, state, SIZE);
 	}
@@ -58,16 +64,39 @@ public class AutoCraftingBlockEntity extends AbstractWorksiteBlockEntity {
 	}
 
 	private Optional<Craft> findCraft(ServerLevel level) {
-		return EngineeringStationBlockEntity.findCraft(level, getItems(), EngineeringStationBlockEntity.getResearch(level, getItem(BOOK_SLOT)), false);
+		// When there is not enough for the chosen recipe it waits, it does not make something else.
+		return EngineeringStationBlockEntity.findOptions(level, getItems(), EngineeringStationBlockEntity.getResearch(level, getItem(BOOK_SLOT)), false).craft(chosenRecipe);
 	}
 
-	/** What the recipe makes, no matter if there is enough of everything. */
-	public ItemStack getResult(ServerLevel level) {
-		List<ItemStack> stacks = new ArrayList<>(getItems());
-		// As if all ingredients were there more than once, for recipes that need several of the same.
-		stacks.replaceAll(stack -> stack.isEmpty() ? stack : stack.copyWithCount(stack.getMaxStackSize()));
-		return EngineeringStationBlockEntity.findCraft(level, stacks, EngineeringStationBlockEntity.getResearch(level, getItem(BOOK_SLOT)), true)
-				.map(Craft::result).orElse(ItemStack.EMPTY);
+	/** What the recipe can be, no matter if there is enough of everything. */
+	public RecipeOptions getOptions(ServerLevel level) {
+		List<ItemStack> stacks = new ArrayList<>(getItems().subList(0, MATRIX_SIZE + 1));
+		// As if the storage had plenty of all of them, for recipes that need several of the same.
+		for (int slot = 0; slot < MATRIX_SIZE; slot++) {
+			stacks.add(stacks.get(slot).isEmpty() ? ItemStack.EMPTY : stacks.get(slot).copyWithCount(9999));
+		}
+		return EngineeringStationBlockEntity.findOptions(level, stacks, EngineeringStationBlockEntity.getResearch(level, getItem(BOOK_SLOT)), false);
+	}
+
+	public @Nullable Identifier getChosenRecipe() {
+		return chosenRecipe;
+	}
+
+	public void setChosenRecipe(@Nullable Identifier recipe) {
+		chosenRecipe = recipe;
+		setChanged();
+	}
+
+	@Override
+	protected void loadAdditional(@NonNull ValueInput input) {
+		super.loadAdditional(input);
+		chosenRecipe = input.read("recipe", Identifier.CODEC).orElse(null);
+	}
+
+	@Override
+	protected void saveAdditional(@NonNull ValueOutput output) {
+		super.saveAdditional(output);
+		output.storeNullable("recipe", Identifier.CODEC, chosenRecipe);
 	}
 
 	private boolean craft(ServerLevel level) {

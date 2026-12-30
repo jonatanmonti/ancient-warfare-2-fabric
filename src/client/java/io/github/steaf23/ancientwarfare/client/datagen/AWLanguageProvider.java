@@ -409,6 +409,7 @@ public class AWLanguageProvider extends FabricLanguageProvider {
 				.custom("gui.ancientwarfare.side.right", "Right")
 				.custom("gui.ancientwarfare.energy", "Energy: %s / %s")
 				.custom("gui.ancientwarfare.auto_crafting.ingredients", "Ingredients")
+				.custom("gui.ancientwarfare.crafting.other_recipe", "Recipe %s of %s with these items")
 				.custom("gui.ancientwarfare.torque.status", "Stored | In | Out | Loss :: %s | %s | %s | %s")
 				.custom("gui.ancientwarfare.warehouse.search", "Search")
 				.custom("gui.ancientwarfare.warehouse.sort_type", "Sort by")

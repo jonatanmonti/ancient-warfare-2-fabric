@@ -17,9 +17,9 @@ public final class VehicleKeys {
 	private static final KeyMapping DOWN = key("aim_down", InputConstants.KEY_DOWN);
 	private static final KeyMapping LEFT = key("turret_left", InputConstants.KEY_LEFT);
 	private static final KeyMapping RIGHT = key("turret_right", InputConstants.KEY_RIGHT);
-	private static final KeyMapping MOUSE_AIM = key("mouse_aim", InputConstants.KEY_C);
+	private static final KeyMapping MOUSE_AIM = key("mouse_aim", InputConstants.KEY_M);
 	private static final KeyMapping LIST_AMMO = key("list_ammo", InputConstants.KEY_V);
-	private static final KeyMapping PREVIOUS_AMMO = key("previous_ammo", InputConstants.KEY_G);
+	private static final KeyMapping PREVIOUS_AMMO = key("previous_ammo", InputConstants.KEY_B);
 	private static final KeyMapping NEXT_AMMO = key("next_ammo", InputConstants.KEY_H);
 
 	private VehicleKeys() {

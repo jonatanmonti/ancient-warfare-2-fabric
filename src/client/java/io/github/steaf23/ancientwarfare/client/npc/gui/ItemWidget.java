@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.npc.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -39,13 +40,13 @@ public class ItemWidget extends AbstractWidget {
 
 	@Override
 	protected boolean isValidClickButton(MouseButtonInfo info) {
-		return info.button() == 0 || info.button() == 1;
+		return info.button() == InputConstants.MOUSE_BUTTON_LEFT || info.button() == InputConstants.MOUSE_BUTTON_RIGHT;
 	}
 
 	@Override
 	public void onClick(MouseButtonEvent event, boolean doubleClick) {
 		if (onClick != null) {
-			onClick.click((event.button() == 0 ? 1 : -1) * (event.hasShiftDown() ? 10 : 1));
+			onClick.click((event.button() == InputConstants.MOUSE_BUTTON_LEFT ? 1 : -1) * (event.hasShiftDown() ? 10 : 1));
 		}
 	}
 

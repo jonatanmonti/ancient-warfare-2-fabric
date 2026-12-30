@@ -328,7 +328,7 @@ class NpcJobTest {
 				.orElseThrow(() -> new AssertionError(item + " is not on the screen")));
 		context.getInput().setCursorPos(position[0], position[1]);
 		context.waitTick();
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(1);
 		context.waitTicks(10);
 	}
 

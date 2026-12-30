@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.core.crafting;
 
+import net.minecraft.resources.Identifier;
+import java.util.Comparator;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -55,6 +57,7 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 
 	private NonNullList<ItemStack> stacks = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 	private int changes = 0;
+	private @Nullable Identifier chosenRecipe;
 
 	public EngineeringStationBlockEntity(BlockPos pos, BlockState state) {
 		super(AWBlockEntities.ENGINEERING_STATION, pos, state);
@@ -85,34 +88,44 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 	}
 
 	@Override
-	public Optional<Craft> findCraft(ServerLevel level) {
-		return findCraft(level, stacks, getResearch(level), true);
+	public RecipeOptions findOptions(ServerLevel level) {
+		return findOptions(level, stacks, getResearch(level), true).affordable();
+	}
+
+	@Override
+	public @Nullable Identifier getChosenRecipe() {
+		return chosenRecipe;
+	}
+
+	@Override
+	public void setChosenRecipe(@Nullable Identifier recipe) {
+		chosenRecipe = recipe;
+		setChanged();
 	}
 
 	/**
 	 * @param stacks the ingredients, the research book and the storage, in the same order as in this block.
 	 * @param useMatrix whether the ingredients themselves can be used too, or only show what to take from the storage.
 	 */
-	public static Optional<Craft> findCraft(ServerLevel level, List<ItemStack> stacks, PlayerResearch research, boolean useMatrix) {
+	public static RecipeOptions findOptions(ServerLevel level, List<ItemStack> stacks, PlayerResearch research, boolean useMatrix) {
 		CraftingInput.Positioned positioned = CraftingInput.ofPositioned(GRID_SIZE, GRID_SIZE, stacks.subList(0, MATRIX_SIZE));
 		CraftingInput input = positioned.input();
 		if (input.isEmpty()) {
-			return Optional.empty();
+			return new RecipeOptions(List.of());
 		}
 
+		List<RecipeOptions.Option> options = new ArrayList<>();
 		if (!research.completed().isEmpty()) {
 			for (RecipeHolder<?> holder : level.recipeAccess().getRecipes()) {
 				if (holder.value() instanceof ResearchRecipe recipe && research.hasCompleted(recipe.research())) {
-					Optional<List<Optional<CountedIngredient>>> match = recipe.match(input);
-					if (match.isPresent()) {
-						return prepare(stacks, useMatrix, recipe.assemble(input), positioned, match.get(), null);
-					}
+					recipe.match(input).ifPresent(match -> options.add(prepare(holder.id().identifier(), stacks, useMatrix, recipe.assemble(input), positioned, match, null)));
 				}
 			}
 		}
-
-		Optional<RecipeHolder<CraftingRecipe>> vanilla = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level);
-		return vanilla.flatMap(holder -> prepare(stacks, useMatrix, holder.value().assemble(input), positioned, null, holder.value()));
+		level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level)
+				.ifPresent(holder -> options.add(prepare(holder.id().identifier(), stacks, useMatrix, holder.value().assemble(input), positioned, null, holder.value())));
+		options.sort(Comparator.comparingInt(RecipeOptions.Option::needed).thenComparing(RecipeOptions.Option::recipe));
+		return new RecipeOptions(List.copyOf(options));
 	}
 
 	/**
@@ -120,9 +133,12 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 	 *
 	 * @param match what every slot of the input needs, or null when each of them needs one item of its own kind.
 	 */
-	private static Optional<Craft> prepare(List<ItemStack> stacks, boolean useMatrix, ItemStack result, CraftingInput.Positioned positioned, @Nullable List<Optional<CountedIngredient>> match, @Nullable CraftingRecipe vanilla) {
+	private static RecipeOptions.Option prepare(Identifier id, List<ItemStack> stacks, boolean useMatrix, ItemStack result, CraftingInput.Positioned positioned, @Nullable List<Optional<CountedIngredient>> match, @Nullable CraftingRecipe vanilla) {
 		CraftingInput input = positioned.input();
 		int[] taken = new int[stacks.size()];
+		int total = 0;
+		boolean paidByGrid = true;
+		boolean enough = !result.isEmpty();
 		for (int i = 0; i < input.size(); i++) {
 			ItemStack template = input.getItem(i);
 			if (template.isEmpty()) {
@@ -135,6 +151,8 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 				test = ingredient::test;
 				needed = ingredient.count();
 			}
+			total += needed;
+			paidByGrid &= template.getCount() >= needed;
 			for (int slot = FIRST_STORAGE_SLOT; slot < stacks.size(); slot++) {
 				needed -= take(stacks, taken, slot, needed, test);
 			}
@@ -142,12 +160,13 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 				int matrixSlot = (positioned.top() + i / input.width()) * GRID_SIZE + positioned.left() + i % input.width();
 				needed -= take(stacks, taken, matrixSlot, needed, test);
 			}
-			if (needed > 0) {
-				return Optional.empty();
-			}
+			enough &= needed <= 0;
+		}
+		if (!enough) {
+			return new RecipeOptions.Option(id, total, paidByGrid, Optional.empty());
 		}
 		List<ItemStack> remainders = vanilla != null ? vanilla.getRemainingItems(input) : CraftingRecipe.defaultCraftingReminder(input);
-		return result.isEmpty() ? Optional.empty() : Optional.of(new Craft(result, taken, remainders.stream().filter(stack -> !stack.isEmpty()).toList()));
+		return new RecipeOptions.Option(id, total, paidByGrid, Optional.of(new Craft(result, taken, remainders.stream().filter(stack -> !stack.isEmpty()).toList())));
 	}
 
 	private static int take(List<ItemStack> stacks, int[] taken, int slot, int needed, Predicate<ItemStack> test) {
@@ -244,6 +263,7 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 	protected void saveAdditional(@NonNull ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, stacks);
+		output.storeNullable("recipe", Identifier.CODEC, chosenRecipe);
 	}
 
 	@Override
@@ -251,5 +271,6 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 		super.loadAdditional(input);
 		stacks = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, stacks);
+		chosenRecipe = input.read("recipe", Identifier.CODEC).orElse(null);
 	}
 }
