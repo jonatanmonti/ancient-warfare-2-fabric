@@ -14,7 +14,7 @@ public class ModelDatagenHelper {
 	public static void initialize() {
 		ItemTintSources.ID_MAPPER.put(AncientWarfare.id("coin_metal"), CoinMetalTintSource.CODEC);
 		SelectItemModelProperties.ID_MAPPER.put(AncientWarfare.id("coin_metal"), CoinMetalSelectProperty.TYPE);
-		SelectItemModelProperties.ID_MAPPER.put(AncientWarfare.id("npc_role"), NpcRoleSelectProperty.TYPE);
+		SelectItemModelProperties.ID_MAPPER.put(AncientWarfare.id("npc_icon"), NpcIconSelectProperty.TYPE);
 		ItemTintSources.ID_MAPPER.put(AncientWarfare.id("faction"), FactionTintSource.CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(AncientWarfare.id("faction_banner"), FactionBannerSpecialRenderer.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(AncientWarfare.id("machine"), MachineItemRenderer.Unbaked.MAP_CODEC);

@@ -29,7 +29,7 @@ public class MenuBlock extends SimpleEntityBlock {
 
 	@Override
 	protected @NotNull InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!world.isClientSide()) {
+		if (!world.isClientSide() && Ownership.canOpen(world.getBlockEntity(pos), player)) {
 			MenuProvider factory = state.getMenuProvider(world, pos);
 			if (factory != null) {
 				player.openMenu(factory);

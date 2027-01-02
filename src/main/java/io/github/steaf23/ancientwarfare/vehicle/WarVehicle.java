@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.vehicle;
 
+import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.menu.EntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.EntityScreenProvider;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -99,7 +101,6 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	/** The ground of a rider is this much below the seat. */
 	private static final double SEAT_TO_FEET = 0.35;
 	private static final double MENU_DISTANCE = 8;
-	private static final float RAM_BREAK_CHANCE = 0.2f;
 
 	private final SimpleContainer ammo = container(VehicleType.AMMO_SLOTS);
 	private final SimpleContainer upgrades = container(6);
@@ -218,7 +219,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	}
 
 	private void updateStats() {
-		stats = VehicleStats.of(vehicleType(), materialLevel(), unpack(entityData.get(UPGRADES), VehicleUpgrade.ALL.size()), unpack(entityData.get(ARMOR), VehicleArmor.ALL.size()), hasUnlimitedAmmo());
+		stats = VehicleStats.of(vehicleType(), materialLevel(), unpack(entityData.get(UPGRADES), VehicleUpgrade.ALL.size()), unpack(entityData.get(ARMOR), VehicleArmor.ALL.size()), pilot() instanceof FactionNpc);
 	}
 
 	private static int[] unpack(int packed, int size) {
@@ -399,7 +400,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 	}
 
 	public void selectAmmo(Ammo selected) {
-		if (selected.isFor(vehicleType().weapon) && !hasUnlimitedAmmo()) {
+		if (selected.isFor(vehicleType()) && !hasUnlimitedAmmo()) {
 			entityData.set(AMMO, selected.index());
 			countAmmo();
 		}
@@ -419,7 +420,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 
 	/** Soldiers of the factions don't have to carry any. */
 	private boolean hasUnlimitedAmmo() {
-		return pilot() instanceof FactionNpc;
+		return pilot() instanceof FactionNpc || !AWConfig.ownedSoldiersUseAmmo && pilot() instanceof PlayerOwnedNpc;
 	}
 
 	private Ammo soldierAmmo() {
@@ -615,7 +616,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 		}
 		Vec3 forwards = forwards(getYRot());
 		Vec3 pos = position().add(missileOffset()).add(-forwards.z * right, up, forwards.x * right);
-		float spread = 1 - stats.accuracy();
+		float spread = AWConfig.inaccurateShots ? 1 - stats.accuracy() : 0;
 		for (int i = 0; i < selected.projectileCount(); i++) {
 			float shotPower = power();
 			float shotPitch = turretPitch();
@@ -678,7 +679,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 			BlockState state = level.getBlockState(pos);
 			if (!state.isAir()) {
 				hitBlock |= state.is(BlockTags.MINEABLE_WITH_PICKAXE);
-				if (state.getDestroySpeed(level, pos) >= 0 && random.nextFloat() < RAM_BREAK_CHANCE) {
+				if (AWConfig.ramBreaksBlocks && state.getDestroySpeed(level, pos) >= 0 && random.nextDouble() < AWConfig.ramBreakChance) {
 					level.destroyBlock(pos, true, this);
 				}
 			}
@@ -873,7 +874,7 @@ public class WarVehicle extends Entity implements EntityScreenProvider, HasCusto
 			if (state.getBlock() instanceof VegetationBlock || state.getBlock() instanceof SnowLayerBlock) {
 				level().destroyBlock(pos, true, this);
 			}
-			if (level().getBlockState(pos.below()).is(Blocks.GRASS_BLOCK)) {
+			if (AWConfig.vehiclesTearUpGrass && level().getBlockState(pos.below()).is(Blocks.GRASS_BLOCK)) {
 				level().setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
 			}
 		}

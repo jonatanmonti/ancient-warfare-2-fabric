@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.core.crafting;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import net.minecraft.resources.Identifier;
 import java.util.Comparator;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
@@ -115,9 +116,9 @@ public class EngineeringStationBlockEntity extends BaseContainerBlockEntity impl
 		}
 
 		List<RecipeOptions.Option> options = new ArrayList<>();
-		if (!research.completed().isEmpty()) {
+		if (!AWConfig.useResearch || !research.completed().isEmpty()) {
 			for (RecipeHolder<?> holder : level.recipeAccess().getRecipes()) {
-				if (holder.value() instanceof ResearchRecipe recipe && research.hasCompleted(recipe.research())) {
+				if (holder.value() instanceof ResearchRecipe recipe && (!AWConfig.useResearch || research.hasCompleted(recipe.research()))) {
 					recipe.match(input).ifPresent(match -> options.add(prepare(holder.id().identifier(), stacks, useMatrix, recipe.assemble(input), positioned, match, null)));
 				}
 			}

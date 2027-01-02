@@ -42,9 +42,9 @@ public class ResearchStationScreen extends ExtendedScreen<ResearchStationMenu> {
 				.bounds(leftPos + 28, topPos + 23, 34, 14).build());
 		addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.research.research_queue"), _ -> minecraft.setScreenAndShow(new ResearchQueueScreen(this, menu)))
 				.bounds(leftPos + 64, topPos + 23, 106, 14).build());
-		adjacentButton = addSettingButton(ResearchStationMenu.BUTTON_USE_ADJACENT, 8, 64, "use_adjacent_inventory");
-		directionButton = addSettingButton(ResearchStationMenu.BUTTON_DIRECTION, 74, 47, "inventory_direction");
-		sideButton = addSettingButton(ResearchStationMenu.BUTTON_SIDE, 123, 47, "inventory_side");
+		adjacentButton = addSettingButton(ResearchStationMenu.BUTTON_USE_ADJACENT, 8, 70, "use_adjacent_inventory");
+		directionButton = addSettingButton(ResearchStationMenu.BUTTON_DIRECTION, 80, 44, "inventory_direction");
+		sideButton = addSettingButton(ResearchStationMenu.BUTTON_SIDE, 126, 44, "inventory_side");
 		updateButtons();
 	}
 

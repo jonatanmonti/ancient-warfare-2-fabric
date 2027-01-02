@@ -28,7 +28,9 @@ public class Factions {
 			0xff8e8989,
 			Set.of(),
 			0,
-			Map.of()
+			true,
+			Map.of(),
+			Set.of()
 	);
 
 //	//~ if <=1.21.11 'create(' -> 'createSimple('

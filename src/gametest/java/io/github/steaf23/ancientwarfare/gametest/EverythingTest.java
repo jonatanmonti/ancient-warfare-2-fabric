@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.gametest;
 
+import io.github.steaf23.ancientwarfare.npc.item.NpcEquipmentFixed;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.core.crafting.EngineeringStationBlockEntity;
 import io.github.steaf23.ancientwarfare.core.crafting.ResearchRecipe;
@@ -40,6 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -61,6 +64,9 @@ class EverythingTest {
 	private final TestSingleplayerContext game;
 	private final BlockPos ground;
 	private final List<String> problems = new ArrayList<>();
+	private final List<String> all = new ArrayList<>();
+	/** The original gives nothing for these either. The last one is only for structures that could not be converted. */
+	private static final java.util.Set<String> DROP_NOTHING = java.util.Set.of("advanced_spawner", "urn", "invalid_conversion");
 
 	EverythingTest(ClientGameTestContext context, TestSingleplayerContext game, BlockPos ground) {
 		this.context = context;
@@ -75,7 +81,9 @@ class EverythingTest {
 		step("factions", this::testFactions);
 		step("trades", this::testTrades);
 		step("sounds", this::testSounds);
+		step("drops", this::testDrops);
 		step("library", this::testLibrary);
+		SmokeTest.check(all.isEmpty(), "Everything: " + String.join("\n", all));
 	}
 
 	private void step(String name, Runnable test) {
@@ -94,6 +102,7 @@ class EverythingTest {
 		}
 		System.out.println("ALL " + name + ": " + problems.size() + " problems");
 		problems.forEach(problem -> System.out.println("ALL - " + problem));
+		all.addAll(problems);
 	}
 
 	private void look(double x, double y, double z, int yaw, int pitch) {
@@ -152,36 +161,7 @@ class EverythingTest {
 				if (goals.getValue(recipe.research()) == null) {
 					problems.add(id + " needs the unknown research " + recipe.research());
 				}
-				List<ItemStack> stacks = new ArrayList<>();
-				for (int i = 0; i < EngineeringStationBlockEntity.SIZE; i++) {
-					stacks.add(ItemStack.EMPTY);
-				}
-				if (recipe instanceof ShapelessResearchRecipe) {
-					List<CountedIngredient> ingredients = (List<CountedIngredient>) field(recipe, "ingredients");
-					for (int i = 0; i < ingredients.size(); i++) {
-						stacks.set(i, first(ingredients.get(i), level));
-					}
-				} else {
-					ShapedResearchRecipe.Pattern pattern = (ShapedResearchRecipe.Pattern) field(recipe, "pattern");
-					for (int y = 0; y < pattern.height(); y++) {
-						for (int x = 0; x < pattern.width(); x++) {
-							CountedIngredient ingredient = pattern.key().get(String.valueOf(pattern.rows().get(y).charAt(x)));
-							if (ingredient != null) {
-								stacks.set(y * 3 + x, first(ingredient, level));
-							}
-						}
-					}
-				}
-				if (stacks.stream().anyMatch(stack -> stack.getCount() > stack.getMaxStackSize())) {
-					// More than fits on one slot, the rest comes out of the storage.
-					int slot = 10;
-					for (int i = 0; i < 9; i++) {
-						ItemStack stack = stacks.get(i);
-						while (stack.getCount() > stack.getMaxStackSize() && slot < stacks.size()) {
-							stacks.set(slot++, stack.split(stack.getMaxStackSize()));
-						}
-					}
-				}
+				List<ItemStack> stacks = grid(recipe, level);
 				for (List<Identifier> known : List.of(List.of(recipe.research()), everything)) {
 					var options = EngineeringStationBlockEntity.findOptions(level, stacks, new PlayerResearch(known, List.of(), Optional.empty(), 0), true).affordable();
 					var craft = options.craft(holder.id().identifier());
@@ -314,7 +294,7 @@ class EverythingTest {
 				if (!seen) {
 					problems.add(type + " shot nothing with " + ammo.name());
 				}
-				game.getServer().runCommand("kill @e[type=ancientwarfare:missile]");
+				game.getServer().runCommand("kill @e[type=ancientwarfare:vehicle_missile]");
 				game.getServer().runOnServer(server -> {
 					List<Entity> entities = new ArrayList<>();
 					server.overworld().getAllEntities().forEach(entities::add);
@@ -349,7 +329,7 @@ class EverythingTest {
 
 	/** Every npc of every faction is placed with its item, lives for a while and says who it is. */
 	private void testFactions() {
-		look(0, 12, -22, 0, 30);
+		look(0, 4, -13, 0, 12);
 		List<Identifier> factions = game.getServer().computeOnServer(_ -> new ArrayList<>(AWResources.factionIds()));
 		int count = 0;
 		for (Identifier faction : factions) {
@@ -373,6 +353,7 @@ class EverythingTest {
 					}
 				}
 			});
+			game.getServer().runCommand("clear @a");
 			context.waitTicks(30);
 			context.takeScreenshot("faction_" + faction.getPath());
 			count += npcs.size();
@@ -382,6 +363,31 @@ class EverythingTest {
 					String path = String.valueOf(npc.getFullNpcId());
 					if (npc.getName().getString().contains("ancientwarfare") || npc.getName().getString().contains("entity.")) {
 						problems.add(path + " has no name: " + npc.getName().getString());
+					}
+					FactionNpcData data = AWResources.npc(npc.getFullNpcId());
+					data.defaultAttributes().forEach((id, value) -> {
+						double actual = npc.getAttributeBaseValue(BuiltInRegistries.ATTRIBUTE.get(id).orElseThrow());
+						if (Math.abs(actual - value) > 1e-6) {
+							problems.add(path + " has " + actual + " " + id + " instead of " + value);
+						}
+					});
+					// These keep their place.
+					boolean stands = path.endsWith("/trader") || path.endsWith("/elite_archer");
+					if (npc.getMaxHealth() < 5 || (npc.getAttributeValue(Attributes.MOVEMENT_SPEED) <= 0) != stands) {
+						problems.add(path + " can't live or walk, or walks and shouldn't");
+					}
+					double height = npc.getBbHeight();
+					if (height < data.size().minHeight() - 0.01 || height > data.size().maxHeight() + 0.01 || Math.abs(npc.getBbWidth() - height / 3 * data.size().thinness()) > 0.01) {
+						problems.add(path + " is " + npc.getBbWidth() + " x " + height + " instead of " + data.size());
+					}
+					if (data.equipment() instanceof NpcEquipmentFixed fixed && fixed.mainHandItemId() != null && !BuiltInRegistries.ITEM.getKey(npc.getMainHandItem().getItem()).equals(fixed.mainHandItemId())) {
+						problems.add(path + " holds " + npc.getMainHandItem() + " instead of " + fixed.mainHandItemId());
+					}
+					if (npc.getName().getString().equals("Faction Npc")) {
+						problems.add(path + " has the name of its entity type");
+					}
+					if (data.mount().isPresent() && (npc.getVehicle() == null || npc.getVehicle().getType() != data.mount().get().type())) {
+						problems.add(path + " rides " + npc.getVehicle() + " instead of " + data.mount().get().type());
 					}
 					if (path.endsWith("/trader") && npc.getOffers().isEmpty()) {
 						problems.add(path + " sells nothing");
@@ -476,6 +482,59 @@ class EverythingTest {
 
 	// ---- Structures
 
+	/** Places every item of the creative inventory that is a block, and breaks it like a player. The same item has to come back. */
+	private void testDrops() {
+		List<ItemStack> stacks = context.computeOnClient(client -> {
+			net.minecraft.world.item.CreativeModeTabs.tryRebuildTabContents(client.player.connection.enabledFeatures(), true, client.level.registryAccess());
+			return BuiltInRegistries.CREATIVE_MODE_TAB.stream().filter(tab -> BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab).getNamespace().equals(AncientWarfare.MOD_ID))
+					.flatMap(tab -> tab.getDisplayItems().stream()).filter(stack -> stack.getItem() instanceof net.minecraft.world.item.BlockItem).map(ItemStack::copy).toList();
+		});
+		game.getServer().runCommand("gamemode survival @a");
+		Set<net.minecraft.world.level.block.Block> placed = new java.util.HashSet<>();
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			var player = SmokeTest.player(server);
+			BlockPos floor = ground.offset(0, 0, 8);
+			for (ItemStack stack : stacks) {
+				for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-4, 1, -4), floor.offset(4, 6, 4))) {
+					level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+				}
+				String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+				if (path.equals("coins")) {
+					// The test of the details places these.
+					continue;
+				}
+				String name = stack.getHoverName().getString() + " (" + BuiltInRegistries.ITEM.getKey(stack.getItem()) + ")";
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack.copyWithCount(1));
+				var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(floor).add(0, 0.5, 0), net.minecraft.core.Direction.UP, floor, false);
+				player.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+				BlockPos pos = floor.above();
+				var state = level.getBlockState(pos);
+				if (state.isAir()) {
+					problems.add(name + " can't be placed");
+					continue;
+				}
+				placed.add(state.getBlock());
+				if (!player.getMainHandItem().isEmpty()) {
+					problems.add(name + " is not used up");
+				}
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
+				level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(floor).inflate(9)).forEach(net.minecraft.world.entity.Entity::discard);
+				player.gameMode.destroyBlock(pos);
+				List<ItemStack> drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(floor).inflate(9)).stream().map(net.minecraft.world.entity.item.ItemEntity::getItem).toList();
+				if (DROP_NOTHING.contains(path) ? !drops.isEmpty() : drops.size() != 1 || !ItemStack.isSameItemSameComponents(drops.getFirst(), stack)) {
+					problems.add(name + " drops " + drops + (drops.size() == 1 ? " " + drops.getFirst().getComponentsPatch() + " instead of " + stack.getComponentsPatch() : ""));
+				}
+				if (!level.getBlockState(pos).isAir()) {
+					problems.add(name + " is still there");
+				}
+			}
+			log(stacks.size() + " items placed and broken, " + placed.size() + " blocks. Not placed from the creative inventory: " + BuiltInRegistries.BLOCK.stream()
+					.filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(AncientWarfare.MOD_ID) && !placed.contains(block)).map(block -> BuiltInRegistries.BLOCK.getKey(block).getPath()).toList());
+		});
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
 	/** Builds all of them on the same place, one after the other. */
 	private void testLibrary() {
 		BlockPos far = ground.offset(0, 10, 300);
@@ -484,6 +543,10 @@ class EverythingTest {
 		List<StructureHeader> all = game.getServer().computeOnServer(_ -> List.copyOf(StructureLibrary.all()));
 		int done = 0;
 		int big = 0;
+		int[] hardened = new int[1];
+		int[] rails = new int[2];
+		int[] signals = new int[1];
+		int[] liquids = new int[1];
 		for (int i = 0; i < all.size(); i++) {
 			StructureHeader header = all.get(i);
 			String only = System.getenv().getOrDefault("AW_LIB", "");
@@ -510,13 +573,50 @@ class EverythingTest {
 					var box = placer.bounds();
 					java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
 					for (BlockPos pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+						BlockState now = level.getBlockState(pos);
+						if (placer.stateAt(pos).is(net.minecraft.world.level.block.Blocks.LAVA) && (now.is(net.minecraft.world.level.block.Blocks.COBBLESTONE) || now.is(net.minecraft.world.level.block.Blocks.OBSIDIAN))
+								&& net.minecraft.core.Direction.stream().anyMatch(side -> level.getFluidState(pos.relative(side)).is(net.minecraft.tags.FluidTags.WATER))) {
+							// Lava next to water, the original put it there in the same way.
+							hardened[0]++;
+							continue;
+						}
+						if (now == placer.stateAt(pos) && now.isSignalSource()) {
+							signals[0]++;
+							if (!level.getBlockTicks().hasScheduledTick(pos, now.getBlock())) {
+								kinds.merge("asleep " + BuiltInRegistries.BLOCK.getKey(now.getBlock()).getPath(), 1, Integer::sum);
+								wrong++;
+							}
+						}
+						if (now.getBlock() instanceof net.minecraft.world.level.block.BaseRailBlock) {
+							rails[0]++;
+							if (now != placer.stateAt(pos)) {
+								rails[1]++;
+							}
+						}
 						if (!placer.stateAt(pos).isAir() && !level.getBlockState(pos).is(placer.stateAt(pos).getBlock())) {
+							if (wrong < 3) {
+								System.out.println("LIBRARY " + header.id() + " at " + pos.toShortString() + " light " + level.getRawBrightness(pos, 0) + " " + placer.stateAt(pos) + " over " + level.getBlockState(pos.below()) + " next to "
+										+ net.minecraft.core.Direction.stream().map(side -> level.getBlockState(pos.relative(side))).toList());
+							}
 							wrong++;
 							kinds.merge(BuiltInRegistries.BLOCK.getKey(placer.stateAt(pos).getBlock()).getPath() + (level.isOutsideBuildHeight(pos) ? ">outside" : ">" + BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath()), 1, Integer::sum);
 						}
 					}
-					if (wrong > 0) {
+					// A flame with nothing to burn on goes out at once, in the original one tick later.
+					if (wrong > 0 && !kinds.equals(java.util.Map.of("fire>air", wrong))) {
 						problems.add(header.id() + " " + header.size() + " misses " + wrong + " blocks " + kinds);
+					}
+					// The sea around an island has millions of blocks, only its edge may wait to flow.
+					int waiting = level.getFluidTicks().count();
+					liquids[0] = Math.max(liquids[0], waiting);
+					if (waiting > 400000) {
+						problems.add(header.id() + " leaves " + waiting + " liquids waiting");
+					}
+					if (large) {
+						System.out.println("LIBRARY " + header.id() + " " + waiting + " liquids waiting");
+					}
+					if (System.getenv("AW_KEEP_LIQUIDS") == null) {
+						level.getFluidTicks().clearArea(box);
 					}
 				} catch (RuntimeException e) {
 					problems.add(header.id() + ": " + e);
@@ -529,11 +629,53 @@ class EverythingTest {
 					}
 				}
 			});
+			if (large) {
+				context.waitTicks(2);
+			}
 			if (i % 100 == 0) {
 				context.waitTicks(5);
 				context.takeScreenshot("library_" + i);
 			}
 		}
-		log(done + " structures built, " + big + " are too big for this");
+		if (rails[1] > 0) {
+			problems.add(rails[1] + " rails have another shape");
+		}
+		log(done + " structures built, " + big + " are too big for this, " + hardened[0] + " blocks of lava became stone, " + rails[1] + " of " + rails[0] + " rails have another shape, " + signals[0] + " sources of redstone, at most " + liquids[0] + " liquids waiting");
+	}
+
+	/** What has to be in the engineering station for a recipe. */
+	@SuppressWarnings("unchecked")
+	static List<ItemStack> grid(ResearchRecipe recipe, ServerLevel level) {
+		List<ItemStack> stacks = new ArrayList<>();
+		for (int i = 0; i < EngineeringStationBlockEntity.SIZE; i++) {
+			stacks.add(ItemStack.EMPTY);
+		}
+		if (recipe instanceof ShapelessResearchRecipe) {
+			List<CountedIngredient> ingredients = (List<CountedIngredient>) field(recipe, "ingredients");
+			for (int i = 0; i < ingredients.size(); i++) {
+				stacks.set(i, first(ingredients.get(i), level));
+			}
+		} else {
+			ShapedResearchRecipe.Pattern pattern = (ShapedResearchRecipe.Pattern) field(recipe, "pattern");
+			for (int y = 0; y < pattern.height(); y++) {
+				for (int x = 0; x < pattern.width(); x++) {
+					CountedIngredient ingredient = pattern.key().get(String.valueOf(pattern.rows().get(y).charAt(x)));
+					if (ingredient != null) {
+						stacks.set(y * 3 + x, first(ingredient, level));
+					}
+				}
+			}
+		}
+		if (stacks.stream().anyMatch(stack -> stack.getCount() > stack.getMaxStackSize())) {
+			// More than fits on one slot, the rest comes out of the storage.
+			int slot = 10;
+			for (int i = 0; i < 9; i++) {
+				ItemStack stack = stacks.get(i);
+				while (stack.getCount() > stack.getMaxStackSize() && slot < stacks.size()) {
+					stacks.set(slot++, stack.split(stack.getMaxStackSize()));
+				}
+			}
+		}
+		return stacks;
 	}
 }

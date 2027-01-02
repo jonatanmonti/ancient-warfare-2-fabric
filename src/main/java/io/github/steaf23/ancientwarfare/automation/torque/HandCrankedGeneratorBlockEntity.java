@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.work.Workable;
 import net.minecraft.core.BlockPos;
@@ -13,7 +15,7 @@ import org.jspecify.annotations.NonNull;
 /**
  * Turns the work of players and npcs into torque.
  */
-public class HandCrankedGeneratorBlockEntity extends SingleCellBlockEntity implements Workable {
+public class HandCrankedGeneratorBlockEntity extends SingleCellBlockEntity implements OwnedBlockEntity, Workable {
 
 	private static final int INPUT_EVENT = 1;
 	private static final double SPEED = 2;
@@ -46,7 +48,7 @@ public class HandCrankedGeneratorBlockEntity extends SingleCellBlockEntity imple
 	protected void update(ServerLevel level) {
 		double moved = Math.min(Math.min(SPEED, cell.getRoom()), inputCell.getEnergy());
 		inputCell.setEnergy(inputCell.getEnergy() - moved);
-		cell.setEnergy(cell.getEnergy() + moved);
+		cell.setEnergy(cell.getEnergy() + moved * AWConfig.handCrankOutput);
 	}
 
 	@Override

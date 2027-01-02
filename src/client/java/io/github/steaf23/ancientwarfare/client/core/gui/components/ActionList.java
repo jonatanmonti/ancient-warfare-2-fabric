@@ -85,7 +85,12 @@ public class ActionList extends ObjectSelectionList<ActionList.Line> {
 		@Override
 		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 			Font font = Minecraft.getInstance().font;
-			graphics.text(font, hovered ? text.copy().withStyle(style -> style.withUnderlined(true)) : text, getContentX(), getContentY(), color, shadow);
+			boolean cut = font.width(text) > getContentWidth();
+			Component shown = cut ? Component.literal(font.plainSubstrByWidth(text.getString(), getContentWidth() - font.width("\u2026")) + "\u2026") : text;
+			graphics.text(font, hovered ? shown.copy().withStyle(style -> style.withUnderlined(true)) : shown, getContentX(), getContentY(), color, shadow);
+			if (cut && hovered) {
+				graphics.setTooltipForNextFrame(text, getContentX(), getContentY());
+			}
 		}
 	}
 }

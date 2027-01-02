@@ -1,0 +1,293 @@
+# English = Spanish = Portuguese. What is between { } comes from the lists.
+[wood]
+Acacia=de acacia=de Acácia
+Birch=de abedul=de Bétula
+Dark Oak=de roble oscuro=de Carvalho Escuro
+Jungle=de la jungla=da Selva
+Oak=de roble=de Carvalho
+Spruce=de abeto=de Pinheiro
+[color]
+Black=negro=Preto
+Blue=azul=Azul
+Brown=marrón=Marrom
+Cyan=cian=Ciano
+Gray=gris=Cinza
+Green=verde=Verde
+Light Blue=azul claro=Azul-Claro
+Light Gray=gris claro=Cinza-Claro
+Lime=lima=Verde-Limão
+Magenta=magenta=Magenta
+Orange=naranja=Laranja
+Pink=rosa=Rosa
+Purple=morado=Roxo
+Red=rojo=Vermelho
+White=blanco=Branco
+Yellow=amarillo=Amarelo
+[size]
+Heavy=pesado=Pesado
+Medium=mediano=Médio
+Light=ligero=Leve
+[material]
+Wooden=de madera=de Madeira
+Stone=de piedra=de Pedra
+Iron=de hierro=de Ferro
+Gold=de oro=de Ouro
+Golden=de oro=de Ouro
+Diamond=de diamante=de Diamante
+Steel=de acero=de Aço
+Obsidian=de obsidiana=de Obsidiana
+[kg]
+5kg=de 5 kg=de 5 kg
+10kg=de 10 kg=de 10 kg
+15kg=de 15 kg=de 15 kg
+25kg=de 25 kg=de 25 kg
+30kg=de 30 kg=de 30 kg
+45kg=de 45 kg=de 45 kg
+[texts]
+{wood} Bench=Banco largo {wood}=Banco Longo {wood}
+{wood} Chair=Silla {wood}=Cadeira {wood}
+{wood} Coffin=Ataúd {wood}=Caixão {wood}
+{wood} Stool=Taburete {wood}=Banquinho {wood}
+{wood} Table=Mesa {wood}=Mesa {wood}
+Upright {wood} Coffin=Ataúd {wood} de pie=Caixão {wood} em Pé
+{color} Altar Candle=Vela de altar de color {color}=Vela de Altar na Cor {color}
+{color} Altar Long Cloth=Mantel largo de altar de color {color}=Toalha Longa de Altar na Cor {color}
+{color} Altar Short Cloth=Mantel corto de altar de color {color}=Toalha Curta de Altar na Cor {color}
+{size} Flywheel Controller=Controlador de volante {size}=Controlador de Volante {size}
+{size} Flywheel Energy Storage=Volante de inercia {size}=Volante de Inércia {size}
+{size} Torque Distributor=Distribuidor de torsión {size}=Distribuidor de Torque {size}
+{size} Torque Junction=Unión de torsión {size}=Junção de Torque {size}
+{size} Torque Shaft=Eje de torsión {size}=Eixo de Torque {size}
+{material} Cleaver=Cuchilla {material}=Cutelo {material}
+{material} Command Baton=Bastón de mando {material}=Bastão de Comando {material}
+{material} Halberd=Alabarda {material}=Alabarda {material}
+{material} Hammer=Martillo {material}=Martelo {material}
+{material} Lance=Lanza de caballería {material}=Lança de Cavalaria {material}
+{material} Quill=Pluma {material}=Pena {material}
+{material} Shield=Escudo {material}=Escudo {material}
+{material} Spear=Lanza {material}=Lança {material}
+{material} Bushing Set=Juego de casquillos {material}=Conjunto de Buchas {material}
+{material} Gear Set=Juego de engranajes {material}=Conjunto de Engrenagens {material}
+{material} Torque Shaft=Eje de torsión {material}=Eixo de Torque {material}
+{material} Vehicle Armor=Blindaje {material} para vehículo=Blindagem {material} para Veículo
+Canister {kg}=Bote de metralla {kg}=Lata de Metralha {kg}
+Cluster Shot {kg}=Proyectil de racimo {kg}=Projétil de Fragmentação {kg}
+Explosive Shot {kg}=Proyectil explosivo {kg}=Projétil Explosivo {kg}
+High Explosive Shot {kg}=Proyectil de alto explosivo {kg}=Projétil de Alto Explosivo {kg}
+Flame Shot {kg}=Proyectil incendiario {kg}=Projétil Incendiário {kg}
+Grapeshot {kg}=Metralla {kg}=Metralha {kg}
+Cannonball {kg}=Bala de cañón {kg}=Bala de Canhão {kg}
+Dragon Fire {kg}=Fuego de dragón {kg}=Fogo de Dragão {kg}
+Pebble Shot {kg}=Proyectil de guijarros {kg}=Projétil de Seixos {kg}
+Stone Shot {kg}=Proyectil de piedra {kg}=Projétil de Pedra {kg}
+Advanced Monster Spawner=Generador de monstruos avanzado=Gerador de Monstros Avançado
+Altar Lectern=Atril de altar=Púlpito de Altar
+Altar Sun=Sol de altar=Sol de Altar
+Animal Farm=Granja de animales=Fazenda de Animais
+Auto Crafting Table=Mesa de trabajo automática=Bancada de Trabalho Automática
+Ember Brazier=Brasero con ascuas=Braseiro com Brasas
+Flame Brazier=Brasero con llamas=Braseiro com Chamas
+Deluxe Chunk Loader=Cargador de chunks de lujo=Carregador de Chunks de Luxo
+Simple Chunk Loader=Cargador de chunks simple=Carregador de Chunks Simples
+Coin Stack=Pila de monedas=Pilha de Moedas
+Crop Farm=Granja de cultivos=Fazenda de Plantações
+Demonic Coffin=Ataúd demoníaco=Caixão Demoníaco
+Drafting Bench=Mesa de planos=Mesa de Projetos
+Engineering Bench=Mesa de ingeniería=Mesa de Engenharia
+Faction Banner=Estandarte de facción=Estandarte de Facção
+Faction Wall Banner=Estandarte de facción de pared=Estandarte de Facção de Parede
+Fire Pit=Fogata=Fogueira
+Wood Only Fire Pit=Fogata solo de leña=Fogueira Só de Lenha
+Square Fire Pit=Fogata cuadrada=Fogueira Quadrada
+Fish Farm=Granja de peces=Fazenda de Peixes
+Fruit Farm=Granja de frutas=Fazenda de Frutas
+Gate=Portón=Portão
+Gibbet=Horca=Forca
+Goblin Totem 1=Tótem goblin 1=Totem Goblin 1
+Goblin Totem 2=Tótem goblin 2=Totem Goblin 2
+Goblin Totem 2 Lit=Tótem goblin 2 encendido=Totem Goblin 2 Aceso
+Golden Idol=Ídolo de oro=Ídolo de Ouro
+Golden Throne=Trono de oro=Trono de Ouro
+Gravestone=Lápida=Lápide
+Mossy Gravestone=Lápida con musgo=Lápide com Musgo
+Sandstone Gravestone=Lápida de arenisca=Lápide de Arenito
+Runestone=Piedra rúnica=Pedra Rúnica
+Hand Cranked Torque Generator=Generador de torsión a manivela=Gerador de Torque a Manivela
+Invalid Conversion=Conversión no válida=Conversão Inválida
+Iron Cage=Jaula de hierro=Gaiola de Ferro
+Large Warehouse Storage=Almacenaje grande=Armazenamento Grande
+Medium Warehouse Storage=Almacenaje mediano=Armazenamento Médio
+Small Warehouse Storage=Almacenaje pequeño=Armazenamento Pequeno
+Basket=Cesta=Cesta
+Mailbox=Buzón=Caixa de Correio
+Orc Totem 1=Tótem orco 1=Totem Orc 1
+Orc Totem 2=Tótem orco 2=Totem Orc 2
+Orc Totem 2 Lit=Tótem orco 2 encendido=Totem Orc 2 Aceso
+Prismarine Coffin=Ataúd de prismarina=Caixão de Prismarinho
+Protection Flag=Bandera de protección=Bandeira de Proteção
+Quarry=Cantera=Pedreira
+Research Bench=Mesa de investigación=Mesa de Pesquisa
+Sandstone Sarcophagus=Sarcófago de arenisca=Sarcófago de Arenito
+Scissor Seat=Silla de tijera=Cadeira de Tesoura
+Sound Block=Bloque de sonido=Bloco de Som
+Stake=Estaca=Estaca
+Statue=Estatua=Estátua
+Stirling Generator=Generador Stirling=Gerador Stirling
+Stone Coffin=Ataúd de piedra=Caixão de Pedra
+Stretching Rack=Potro de tortura=Mesa de Tortura
+Structure Builder=Constructor de estructuras=Construtor de Estruturas
+Structure Scanner=Escáner de estructuras=Escâner de Estruturas
+Survey Stake=Estaca de topógrafo=Estaca de Topógrafo
+Totem Base=Base de tótem=Base de Totem
+Elephant Statue=Estatua de elefante=Estátua de Elefante
+Irminsul Base=Base de Irminsul=Base de Irminsul
+Irminsul Middle=Centro de Irminsul=Meio de Irminsul
+Irminsul Side=Lado de Irminsul=Lado de Irminsul
+Irminsul Top=Punta de Irminsul=Topo de Irminsul
+Totem Middle=Centro de tótem=Meio de Totem
+Totem Alternate Middle=Otro centro de tótem=Outro Meio de Totem
+Totem Top=Punta de tótem=Topo de Totem
+Totem Wings=Alas de tótem=Asas de Totem
+Xoltec Idol=Ídolo xolteca=Ídolo Xolteca
+Town Hall=Ayuntamiento=Prefeitura
+Tree Farm=Granja de árboles=Fazenda de Árvores
+Tribal Chair=Silla tribal=Cadeira Tribal
+Tribal Stool=Taburete tribal=Banquinho Tribal
+Urn=Urna=Urna
+Warded Block=Bloque sellado=Bloco Selado
+Warehouse Control Block=Control del almacén=Controle do Armazém
+Warehouse Crafting Table=Mesa de trabajo del almacén=Bancada de Trabalho do Armazém
+Warehouse Interface=Interfaz del almacén=Interface do Armazém
+Warehouse Stock Linker=Enlace de existencias=Vinculador de Estoque
+Warehouse Stock Viewer=Visor de existencias=Visor de Estoque
+Waterwheel Generator=Generador de rueda hidráulica=Gerador de Roda d'Água
+Windmill Blade=Aspa de molino=Pá de Moinho
+Windmill Controller=Controlador de molino=Controlador de Moinho
+Wooden Post=Poste de madera=Poste de Madeira
+Wooden Throne=Trono de madera=Trono de Madeira
+Worksite Marker=Marcador de obra=Marcador de Obra
+Ballista Bolt=Virote de balista=Virote de Balista
+Ballista Explosive Bolt=Virote explosivo de balista=Virote Explosivo de Balista
+Ballista Flame Bolt=Virote incendiario de balista=Virote Incendiário de Balista
+Ballista Iron Bolt=Virote de hierro de balista=Virote de Ferro de Balista
+Hwacha Rocket=Cohete de hwacha=Foguete de Hwacha
+Hwacha Airburst Rocket=Cohete de hwacha de explosión aérea=Foguete de Hwacha de Explosão Aérea
+Hwacha Explosive Rocket=Cohete explosivo de hwacha=Foguete Explosivo de Hwacha
+Hwacha Flame Rocket=Cohete incendiario de hwacha=Foguete Incendiário de Hwacha
+Ballista Mobile Fixed=Balista móvil fija=Balista Móvel Fixa
+Ballista Mobile Turret=Balista móvil con torreta=Balista Móvel com Torre
+Ballista Stand Fixed=Balista fija=Balista Fixa
+Ballista Stand Turret=Balista con torreta=Balista com Torre
+Battering Ram=Ariete=Aríete
+Boat Ballista=Barco con balista=Barco com Balista
+Boat Catapult=Barco con catapulta=Barco com Catapulta
+Boat Transport=Barco de transporte=Barco de Transporte
+Cannon Mobile Fixed=Cañón móvil fijo=Canhão Móvel Fixo
+Cannon Stand Fixed=Cañón fijo=Canhão Fixo
+Cannon Stand Turret=Cañón con torreta=Canhão com Torre
+Catapult Mobile Fixed=Catapulta móvil fija=Catapulta Móvel Fixa
+Catapult Mobile Turret=Catapulta móvil con torreta=Catapulta Móvel com Torre
+Catapult Stand Fixed=Catapulta fija=Catapulta Fixa
+Catapult Stand Turret=Catapulta con torreta=Catapulta com Torre
+Chest Cart=Carro de carga=Carroça de Carga
+Giant Trebuchet=Trabuquete gigante=Trabuco Gigante
+Trebuchet Mobile Fixed=Trabuquete móvil fijo=Trabuco Móvel Fixo
+Trebuchet Stand Fixed=Trabuquete fijo=Trabuco Fixo
+Trebuchet Stand Turret=Trabuquete con torreta=Trabuco com Torre
+Clay Casing=Carcasa de arcilla=Invólucro de Argila
+Cluster Charge=Carga de racimo=Carga de Fragmentação
+Combat Order=Orden de combate=Ordem de Combate
+Construction Tool=Herramienta de construcción=Ferramenta de Construção
+Lake Construction Tool=Herramienta para hacer lagos=Ferramenta para Fazer Lagos
+Counterweight Unit=Contrapeso=Contrapeso
+Death's Scythe=Guadaña de la Muerte=Foice da Morte
+Drum=Tambor=Tambor
+Equipment Bay=Compartimento de equipo=Compartimento de Equipamento
+Explosive Charge=Carga explosiva=Carga Explosiva
+%s Protection Flag=Bandera de protección: %s=Bandeira de Proteção: %s
+%s Banner=Estandarte: %s=Estandarte: %s
+Faction NPC Spawner=Generador de personaje de facción=Gerador de NPC de Facção
+Fine Iron=Hierro fino=Ferro Fino
+Flame Charge=Carga incendiaria=Carga Incendiária
+Flute=Flauta=Flauta
+Food Bundle=Paquete de comida=Pacote de Comida
+Iron Gate (split open)=Portón de hierro (se abre al medio)=Portão de Ferro (abre ao meio)
+Wooden Gate (split open)=Portón de madera (se abre al medio)=Portão de Madeira (abre ao meio)
+Drawbridge (rotate open)=Puente levadizo (gira)=Ponte Levadiça (gira)
+Iron Gate (slide open)=Portón de hierro (corredizo)=Portão de Ferro (corrediço)
+Wooden Gate (slide open)=Portón de madera (corredizo)=Portão de Madeira (corrediço)
+Iron Gate (vert. open)=Portón de hierro (sube)=Portão de Ferro (sobe)
+Wooden Gate (vert. open)=Portón de madera (sube)=Portão de Madeira (sobe)
+Giant Club=Garrote gigante=Clava Gigante
+Harp=Arpa=Harpa
+Hwacha=Hwacha=Hwacha
+Ice Spear=Lanza de hielo=Lança de Gelo
+Iron Casing=Carcasa de hierro=Invólucro de Ferro
+Iron Core Wood=Madera con núcleo de hierro=Madeira com Núcleo de Ferro
+Ironshod Wood=Madera herrada=Madeira Ferrada
+Large Pack=Mochila grande=Mochila Grande
+Medium Pack=Mochila mediana=Mochila Média
+Small Pack=Mochila pequeña=Mochila Pequena
+Travel Pack=Mochila de viaje=Mochila de Viagem
+Loot Chest Placer=Colocador de cofres con botín=Colocador de Baús com Saque
+Lute=Laúd=Alaúde
+Macuahuitl=Macuahuitl=Macuahuitl
+Major Alloy=Aleación mayor=Liga Maior
+Minor Alloy=Aleación menor=Liga Menor
+Treatise on the Principles of Ruling=Tratado sobre los principios del gobierno=Tratado sobre os Princípios do Governo
+Mobility Unit=Unidad de movilidad=Unidade de Mobilidade
+Napalm Charge=Carga de napalm=Carga de Napalm
+NPC Spawner=Generador de personaje=Gerador de NPC
+Bard NPC=Bardo=Bardo
+Combat NPC=Combatiente=Combatente
+Courier NPC=Mensajero=Mensageiro
+Priest NPC=Sacerdote=Sacerdote
+Siege Engineer NPC=Ingeniero de asedio=Engenheiro de Cerco
+Trader NPC=Comerciante=Comerciante
+Worker NPC=Trabajador=Trabalhador
+Pitchfork=Horca de labranza=Forcado
+Powder Case=Caja de pólvora=Caixa de Pólvora
+Research Book=Libro de investigación=Livro de Pesquisa
+Research Note=Nota de investigación=Nota de Pesquisa
+Rocket Charge=Carga de cohete=Carga de Foguete
+Rough Iron=Hierro tosco=Ferro Bruto
+Rough Wood=Madera tosca=Madeira Bruta
+Routing Order=Orden de ruta=Ordem de Rota
+Scythe=Guadaña=Foice Longa
+Buffloka Shield=Escudo buffloka=Escudo Buffloka
+Round Shield=Escudo redondo=Escudo Redondo
+Tribal Shield=Escudo tribal=Escudo Tribal
+Witchbane Shield=Escudo cazabrujas=Escudo Caça-Bruxas
+Sickle=Hoz=Foice
+Mob Spawner Placement Tool=Colocador de generadores de criaturas=Colocador de Geradores de Criaturas
+Steel Ingot=Lingote de acero=Lingote de Aço
+Creative Structure Builder=Constructor de estructuras creativo=Construtor de Estruturas Criativo
+Survey Kit=Equipo de topógrafo=Kit de Topógrafo
+Tempered Iron=Hierro templado=Ferro Temperado
+Torsion Unit=Unidad de torsión=Unidade de Torção
+Creative Town Builder=Constructor de pueblos creativo=Construtor de Cidades Criativo
+Town Hall Key=Llave del ayuntamiento=Chave da Prefeitura
+Trade Order=Orden de comercio=Ordem de Comércio
+Treated Wood=Madera tratada=Madeira Tratada
+Turret Unit=Unidad de torreta=Unidade de Torre
+Upkeep Order=Orden de abastecimiento=Ordem de Abastecimento
+Basic Trajectory Calculator=Calculador de trayectoria básico=Calculador de Trajetória Básico
+Turret Wedge: -3°=Cuña de torreta: -3°=Cunha de Torre: -3°
+Turret Wedge: +3°=Cuña de torreta: +3°=Cunha de Torre: +3°
+Power Upgrade=Mejora de potencia=Melhoria de Potência
+Spring-Fed Reloader=Recargador a resorte=Recarregador a Mola
+Iron Bearings Upgrade=Mejora de rodamientos de hierro=Melhoria de Rolamentos de Ferro
+Pitch Extension=Extensión de inclinación=Extensão de Inclinação
+Ward Seal=Sello de protección=Selo de Proteção
+Work Order=Orden de trabajo=Ordem de Trabalho
+Basic Chunkloader Upgrade=Mejora de cargador de chunks básica=Melhoria de Carregador de Chunks Básica
+Lightly Enchanted Tools Upgrade=Mejora de herramientas algo encantadas=Melhoria de Ferramentas Pouco Encantadas
+Highly Enchanted Tools Upgrade=Mejora de herramientas muy encantadas=Melhoria de Ferramentas Muito Encantadas
+Quarry Chunkloader Upgrade=Mejora de cargador de chunks para cantera=Melhoria de Carregador de Chunks para Pedreira
+Large Quarry Upgrade=Mejora de cantera grande=Melhoria de Pedreira Grande
+Medium Quarry Upgrade=Mejora de cantera mediana=Melhoria de Pedreira Média
+Large Bounds Upgrade=Mejora de zona grande=Melhoria de Área Grande
+Medium Bounds Upgrade=Mejora de zona mediana=Melhoria de Área Média
+Basic Tool Quality Upgrade=Mejora de herramientas básica=Melhoria de Ferramentas Básica
+Intermediate Tool Quality Upgrade=Mejora de herramientas intermedia=Melhoria de Ferramentas Intermediária
+Advanced Tool Quality Upgrade=Mejora de herramientas avanzada=Melhoria de Ferramentas Avançada

@@ -50,7 +50,7 @@ public class SongScreen extends Screen {
 		addToggle(Component.translatable("gui.ancientwarfare.songs.only_for_players"), songs().onlyForPlayers(), y + 17, songs().toggleOnlyForPlayers());
 		addPauseButton("-", left + 8, -PAUSE_STEP);
 		addPauseButton("+", left + 114, PAUSE_STEP);
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()).bounds(left + 134, top + HEIGHT - 20, 48, 16).build());
+		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()).bounds(left + WIDTH - 62, top + HEIGHT - 20, 54, 16).build());
 	}
 
 	private void addToggle(Component name, boolean on, int y, SongSettings toggled) {

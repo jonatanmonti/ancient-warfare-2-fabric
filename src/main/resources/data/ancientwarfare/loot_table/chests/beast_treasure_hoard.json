@@ -13,17 +13,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "copper"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 10,
                 "max": 64
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "copper"
               }
             }
           ],
@@ -33,6 +33,12 @@
           "type": "minecraft:item",
           "name": "ancientwarfare:coins",
           "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "silver"
+              }
+            },
             {
               "type": "minecraft:set_count",
               "count": {
@@ -40,12 +46,6 @@
                 "min": 5,
                 "max": 40
               }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "silver"
-              }
             }
           ],
           "weight": 4
@@ -55,17 +55,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "gold"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 10,
                 "max": 20
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "gold"
               }
             }
           ],

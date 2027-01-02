@@ -77,10 +77,10 @@ public class OptionList extends SubScreen {
 
 	private void setup() {
 		mainLayout = LinearLayout.vertical();
-		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Select Creature"), font), LayoutSettings.defaults().padding(5));
+		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText(Component.translatable("gui.ancientwarfare.options.title")), font), LayoutSettings.defaults().padding(5));
 
 		LinearLayout filterLayout = LinearLayout.horizontal();
-		filterLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Filter: "), font), LayoutSettings.defaults().alignVerticallyMiddle());
+		filterLayout.addChild(new StringWidget(ScreenHelper.inventoryText(Component.translatable("gui.ancientwarfare.options.filter")), font), LayoutSettings.defaults().alignVerticallyMiddle());
 		filterBox = new EditBox(font, 0, 0, 100, 12, Component.empty());
 		filterBox.setBordered(true);
 		filterBox.setVisible(true);
@@ -110,7 +110,7 @@ public class OptionList extends SubScreen {
 		}
 
 		if (filtered.isEmpty()) {
-			optionsLayout.addChild(new StringWidget(Component.literal("No creature like: \"" + filter + "\""), font), LayoutSettings.defaults().padding(5));
+			optionsLayout.addChild(new StringWidget(Component.translatable("gui.ancientwarfare.options.none", filter), font), LayoutSettings.defaults().padding(5));
 		}
 
 		scrollable = new ScrollableLayout(Minecraft.getInstance(), optionsLayout, 200);

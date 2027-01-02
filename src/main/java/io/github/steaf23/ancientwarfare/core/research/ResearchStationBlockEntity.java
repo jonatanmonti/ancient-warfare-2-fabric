@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.core.research;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -35,7 +37,7 @@ import java.util.stream.IntStream;
 /**
  * Works through the research queue of the player that owns the book in the first slot.
  */
-public class ResearchStationBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider, WorldlyContainer, Workable {
+public class ResearchStationBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider, WorldlyContainer, OwnedBlockEntity, Workable {
 
 	public static final int BOOK_SLOT = 0;
 	public static final int FIRST_RESOURCE_SLOT = 1;
@@ -71,8 +73,8 @@ public class ResearchStationBlockEntity extends BaseContainerBlockEntity impleme
 		ResearchData data = ResearchData.get(level.getServer());
 		Registry<ResearchGoal> goals = ResearchGoal.registry(level.registryAccess());
 		if (data.of(researcher.id()).current().isPresent()) {
-			if (station.energy >= 1) {
-				station.energy -= 1;
+			if (station.energy >= AWConfig.energyPerResearchTick) {
+				station.energy -= AWConfig.energyPerResearchTick;
 				data.update(researcher.id(), research -> research.work(1, goals));
 				station.setChanged();
 			}
@@ -92,7 +94,7 @@ public class ResearchStationBlockEntity extends BaseContainerBlockEntity impleme
 			data.update(researcher.id(), r -> r.dequeue(r.queue().getFirst(), goals));
 			return;
 		}
-		boolean paid = takeResources(this, RESOURCE_SLOTS, null, goal.resources());
+		boolean paid = !AWConfig.researchNeedsItems || takeResources(this, RESOURCE_SLOTS, null, goal.resources());
 		if (!paid && useAdjacentInventory) {
 			Container adjacent = HopperBlockEntity.getContainerAt(level, getBlockPos().relative(inventoryDirection));
 			if (adjacent != null) {

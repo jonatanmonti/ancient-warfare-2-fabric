@@ -31,6 +31,7 @@ public record NpcModel(ModelType modelType, List<Identifier> textures) {
 
 	public enum ModelType implements StringRepresentable {
 		HUMANOID("ancientwarfare:humanoid"),
+		SLIM("ancientwarfare:slim"),
 		;
 
 		private final String name;

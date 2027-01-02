@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +16,7 @@ import java.util.Comparator;
 public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	private static final double SIGHT_RANGE = 16;
-	private static final int SEARCH_TIME = 15;
+	private static final int SEARCH_TIME = 5;
 	private static final int STAY_AWAY_TIME = 50;
 	private static final int MAX_FEAR = 600;
 
@@ -24,9 +25,22 @@ public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 	private int fear;
 	private @Nullable LivingEntity enemy;
 	private @Nullable Vec3 awayPos;
+	private int ticks;
+	/** There is an enemy at its home. */
+	private boolean isHomeLost;
 
 	public FleeGoal(PlayerOwnedNpc npc) {
 		super(npc);
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.FLEE;
+	}
+
+	@Override
+	public int getTaskMask() {
+		return super.getTaskMask() | NpcTask.HOME.mask() | (isHomeLost ? NpcTask.ALARM.mask() : 0);
 	}
 
 	@Override
@@ -51,6 +65,8 @@ public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 		time = STAY_AWAY_TIME + fear;
 		fear = Math.min(MAX_FEAR, fear + STAY_AWAY_TIME);
 		awayPos = null;
+		ticks = 0;
+		isHomeLost = false;
 	}
 
 	@Override
@@ -62,6 +78,9 @@ public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 	@Override
 	public void tick() {
 		time--;
+		if (++ticks % STAY_AWAY_TIME == 0) {
+			callSoldiers();
+		}
 		if (time % SEARCH_TIME == 0) {
 			LivingEntity found = findEnemy();
 			if (found != null) {
@@ -69,9 +88,10 @@ public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 				time = Math.max(time, STAY_AWAY_TIME);
 			}
 		}
-		BlockPos shelter = npc.getHome().exists() ? npc.getHome().getPosition() : npc.getTownHallPos();
-		boolean enemyIsAtShelter = shelter != null && enemy != null && enemy.distanceToSqr(Vec3.atCenterOf(shelter)) < SIGHT_RANGE;
-		if (shelter != null && !enemyIsAtShelter) {
+		BlockPos home = npc.getHome().getPosition();
+		isHomeLost = home != null && isEnemyAt(home);
+		BlockPos shelter = home == null || isHomeLost ? npc.getTownHallPos() : home;
+		if (shelter != null && !isEnemyAt(shelter)) {
 			if (!isNear(shelter, ACTION_RANGE)) {
 				moveTo(shelter);
 			}
@@ -83,6 +103,16 @@ public class FleeGoal extends NpcGoal<PlayerOwnedNpc> {
 		if (awayPos != null) {
 			moveTo(awayPos);
 		}
+	}
+
+	private boolean isEnemyAt(BlockPos pos) {
+		return enemy != null && enemy.isAlive() && enemy.distanceToSqr(Vec3.atCenterOf(pos)) < SIGHT_RANGE;
+	}
+
+	private void callSoldiers() {
+		npc.level().getEntitiesOfClass(PlayerOwnedNpc.class, npc.getBoundingBox().inflate(SIGHT_RANGE, 3, SIGHT_RANGE),
+						other -> other.getSubtype().equals("soldier") && npc.isFriendOf(other) && npc.hasLineOfSight(other))
+				.forEach(soldier -> soldier.respondToDistress(npc));
 	}
 
 	private @Nullable LivingEntity findEnemy() {

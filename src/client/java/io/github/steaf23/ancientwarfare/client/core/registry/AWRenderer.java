@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 public class AWRenderer {
 
 	public final static ModelLayerLocation NPC = createMainModelLayer("npc", () -> LayerDefinition.create(NpcEntityModel.getTexturedModelData(CubeDeformation.NONE, false), 64, 64));
+	public final static ModelLayerLocation NPC_SLIM = createMainModelLayer("npc_slim", () -> LayerDefinition.create(NpcEntityModel.getTexturedModelData(CubeDeformation.NONE, true), 64, 64));
 	public static final ArmorModelSet<ModelLayerLocation> NPC_EQUIPMENT = ModelLayers.PLAYER_ARMOR;
 
 	//~ if <=1.21.11 'TexturedLayerDefinitionProvider' -> 'TexturedModelDataProvider'

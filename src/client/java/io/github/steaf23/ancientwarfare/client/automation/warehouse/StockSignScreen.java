@@ -1,9 +1,10 @@
 package io.github.steaf23.ancientwarfare.client.automation.warehouse;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StockLinkerBlockEntity;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StockSignMenu;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StockViewerBlockEntity;
-import io.github.steaf23.ancientwarfare.client.core.gui.ExtendedScreen;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StockSignScreen extends ExtendedScreen<StockSignMenu> {
+public class StockSignScreen extends FilterScreen<StockSignMenu> {
 
 	private static final int LABEL_COLOR = 0xff404040;
 
@@ -37,6 +38,19 @@ public class StockSignScreen extends ExtendedScreen<StockSignMenu> {
 			}
 		}
 		containerTick();
+	}
+
+	/** The right button goes through the comparisons the other way. */
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		for (int i = 0; i < comparisons.size() && event.button() == InputConstants.MOUSE_BUTTON_RIGHT; i++) {
+			if (comparisons.get(i).isMouseOver(event.x(), event.y())) {
+				comparisons.get(i).playDownSound(minecraft.getSoundManager());
+				minecraft.gameMode.handleInventoryButtonClick(menu.containerId, StockViewerBlockEntity.FILTER_COUNT + i);
+				return true;
+			}
+		}
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	private static int getRowY(int filter) {

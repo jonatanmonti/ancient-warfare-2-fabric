@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.mail;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
@@ -25,9 +26,6 @@ import java.util.function.UnaryOperator;
  */
 public class MailData extends SavedData {
 
-	private static final int TICKS_PER_BLOCK = 10;
-	private static final int TICKS_BETWEEN_DIMENSIONS = 100;
-
 	/** An item that was sent, with the time and the place that it comes from. */
 	private record Letter(ItemStack item, GlobalPos origin, long time) {
 
@@ -38,7 +36,7 @@ public class MailData extends SavedData {
 		).apply(instance, Letter::new));
 
 		private boolean arrivedAt(GlobalPos target, long now) {
-			double needed = origin.dimension() == target.dimension() ? Math.sqrt(origin.pos().distSqr(target.pos())) * TICKS_PER_BLOCK : TICKS_BETWEEN_DIMENSIONS;
+			double needed = origin.dimension() == target.dimension() ? Math.sqrt(origin.pos().distSqr(target.pos())) * AWConfig.mailTicksPerBlock : AWConfig.mailTicksBetweenDimensions;
 			return now - time >= needed;
 		}
 	}

@@ -53,17 +53,49 @@ public class SmokeTest implements FabricClientGameTest {
 	/** The parts to run, separated by commas, or nothing to run everything. */
 	private static final String ONLY = System.getenv().getOrDefault("AW_TESTS", "");
 
+	private static final java.util.Set<String> ASKED = new java.util.HashSet<>();
+
 	static boolean shouldRun(String name) {
-		return ONLY.isEmpty() || List.of(ONLY.split(",")).contains(name);
+		boolean run = ONLY.isEmpty() || List.of(ONLY.split(",")).contains(name);
+		if (run && ASKED.add(name)) {
+			System.out.println("PART " + name);
+		}
+		return run;
+	}
+
+	/** A part that nobody asked for did not run, even when nothing failed. */
+	private static void checkParts() {
+		List<String> missing = ONLY.isEmpty() ? List.of() : java.util.Arrays.stream(ONLY.split(",")).filter(name -> !ASKED.contains(name) && !name.equals("server") && !name.equals("gallery")).toList();
+		check(missing.isEmpty(), "These parts did not run: " + missing);
 	}
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof PlayerOwnedNpc || entity instanceof ServerPlayer) {
+				System.out.println("DEATH " + source.getLocalizedDeathMessage(entity).getString() + " (" + source.type().msgId() + ") at " + entity.blockPosition() + ", time " + entity.level().getGameTime());
+			}
+		});
 		List<Identifier> blocks = BuiltInRegistries.BLOCK.keySet().stream()
 				.filter(id -> id.getNamespace().equals(AncientWarfare.MOD_ID))
 				.sorted()
 				.toList();
 
+		String port = System.getenv("AW_JOIN");
+		if (port != null) {
+			JoinTest.run(context, port);
+			return;
+		}
+		String language = System.getenv("AW_LANG");
+		if (language != null) {
+			var reload = context.computeOnClient(client -> {
+				client.options.languageCode = language;
+				client.getLanguageManager().setSelected(language);
+				return client.reloadResourcePacks();
+			});
+			context.waitFor(_ -> reload.isDone(), 1200);
+			context.waitTicks(20);
+		}
 		context.takeScreenshot("title");
 		if (ONLY.equals("photos")) {
 			PhotoTest.run(context);
@@ -77,8 +109,18 @@ public class SmokeTest implements FabricClientGameTest {
 					context.getInput().resizeWindow(1920, 1080);
 					context.runOnClient(client -> client.gui.hud.toggle());
 				}
+				CreativeTest.run(context, game);
 				new ClickTest(context, game, origin.offset(-60, -1, 0)).run();
 				new EverythingTest(context, game, origin.offset(-60, -1, 60)).run();
+				new FactionTest(context, game, origin.offset(-60, -1, 160)).run();
+				new OwnedTest(context, game, origin.offset(-60, -1, 260)).run();
+				new SpawnerTest(context, game, origin.offset(-60, -1, 360)).run();
+				new CommandTest(context, game, origin.offset(-60, -1, 420)).run();
+				new LootTest(context, game, origin.offset(-60, -1, 480)).run();
+				new DetailTest(context, game, origin.offset(-60, -1, 600)).run();
+				new LimitsTest(context, game, origin.offset(-60, -1, 700)).run();
+				new ConfigTest(context, game, origin.offset(-60, -1, 540)).run();
+				new NpcTest(context, game, origin.offset(0, -1, 40)).fights();
 				new NpcJobTest(context, game, origin.offset(40, -1, 0)).run();
 				new AutomationTest(context, game, origin.offset(80, -1, 0)).run();
 				new StructureTest(context, game, origin.offset(140, -1, 0)).run();
@@ -88,6 +130,9 @@ public class SmokeTest implements FabricClientGameTest {
 			}
 			StructureTest.testWorld(context);
 			TownTest.testWorld(context);
+			ReopenTest.run(context);
+			ConfigTest.testLand(context);
+			checkParts();
 			return;
 		}
 		TestWorldSave save;
@@ -128,6 +173,7 @@ public class SmokeTest implements FabricClientGameTest {
 
 			// Otherwise the npcs of the other tests would use these blocks.
 			game.getServer().runCommand("fill %d %d %d %d %d %d air".formatted(origin.getX() - 26, origin.getY(), origin.getZ() + 6, origin.getX() + 26, origin.getY() + 4, origin.getZ() + 22));
+			CreativeTest.run(context, game);
 			testStations(context, game, origin.offset(0, 0, -6));
 			testTools(game, origin.offset(6, 0, -6));
 			testNotes(game);

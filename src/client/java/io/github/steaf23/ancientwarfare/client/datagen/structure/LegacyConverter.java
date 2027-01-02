@@ -276,7 +276,9 @@ public class LegacyConverter {
 				new StructureRules.Location(old.getBoolean("biomeWhiteList", false), List.copyOf(biomes), dimensionWhitelist, dimensions),
 				new StructureRules.Terrain(StructureRules.Type.byName(old.get("type", "ground")), old.getInt("leveling", 0), old.getInt("fill", 0), old.getInt("border", 0),
 						old.getBoolean("preserveBlocks", false), old.getInt("minGenerationHeight", 0), old.getInt("maxGenerationHeight", 255),
-						old.getInt("minWaterDepth", 0), old.getInt("maxWaterDepth", 255)));
+						old.getInt("minWaterDepth", 0), old.getInt("maxWaterDepth", 255)),
+				new StructureRules.Land(old.getBoolean("preventNaturalHostileSpawns", false), old.getBoolean("blockSwap", false),
+						LegacyBiomes.convert(old.get("biomeReplacement", "").replace("minecraft:minecraft:", "minecraft:")).stream().findFirst()));
 	}
 
 	/** The blocks of a structure while it is being converted. */

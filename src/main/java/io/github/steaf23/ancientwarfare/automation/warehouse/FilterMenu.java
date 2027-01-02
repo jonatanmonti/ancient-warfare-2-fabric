@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.automation.warehouse;
 
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import io.netty.buffer.ByteBuf;
+import io.github.steaf23.ancientwarfare.core.menu.sync.DataApplier;
 import io.github.steaf23.ancientwarfare.core.menu.ExtendedContainerMenu;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,6 +21,16 @@ public abstract class FilterMenu extends ExtendedContainerMenu {
 
 	public static final int MAX_AMOUNT = 9999;
 	private static final int BIG_STEP = 16;
+	public static final String AMOUNT = "amount";
+
+	/** A number that the player typed for a filter. */
+	public record SetAmount(int slot, int amount) {
+
+		static final StreamCodec<ByteBuf, SetAmount> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, SetAmount::slot,
+				ByteBufCodecs.VAR_INT, SetAmount::amount,
+				SetAmount::new);
+	}
 
 	private final @Nullable FilterHolder holder;
 	private final boolean hasAmounts;
@@ -29,6 +43,29 @@ public abstract class FilterMenu extends ExtendedContainerMenu {
 		super(type, containerId, playerInv);
 		this.holder = holder;
 		this.hasAmounts = hasAmounts;
+	}
+
+	/** Whether a number can be typed for this slot. */
+	public boolean canSetAmount(@Nullable Slot slot) {
+		return hasAmounts && slot instanceof FilterSlot && slot.hasItem();
+	}
+
+	private void setAmount(int slot, int amount) {
+		if (slot >= 0 && slot < slots.size() && canSetAmount(slots.get(slot))) {
+			slots.get(slot).set(withAmount(slots.get(slot).getItem(), Math.max(1, amount)));
+			if (holder != null) {
+				holder.onFiltersChanged();
+			}
+		}
+	}
+
+	@Override
+	public @Nullable DataApplier<?, ?> getDataApplier(String key) {
+		return key.equals(AMOUNT) ? new DataApplier<FilterMenu, SetAmount>((context, change) -> {
+			if (stillValid(context.player())) {
+				setAmount(change.slot, change.amount);
+			}
+		}, (_, _) -> {}, SetAmount.CODEC, SetAmount.class) : null;
 	}
 
 	/** Has to come after all other slots, so shift clicking other slots can leave these alone. */

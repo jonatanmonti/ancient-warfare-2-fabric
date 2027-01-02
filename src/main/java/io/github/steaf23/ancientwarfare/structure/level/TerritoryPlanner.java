@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.level;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.structure.town.TownTemplate;
 import io.github.steaf23.ancientwarfare.structure.town.TownPlanner;
 import io.github.steaf23.ancientwarfare.structure.town.TownLibrary;
@@ -38,17 +39,13 @@ import java.util.TreeMap;
 class TerritoryPlanner {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final int CHUNKS = StructureMap.TERRITORY_CHUNKS;
-	private static final float CHANCE_PER_CHUNK = 0.075f;
 	/** Structures that are tried in the same place before leaving it empty. */
 	private static final int TRIES = 4;
-	private static final int SPAWN_PROTECTION = 400;
 	private static final int SAMPLE_DISTANCE = 8;
 	/** Bigger structures are for the center of a territory. */
 	private static final int BIG_CLUSTER = 50;
 
 	private static final int TOWN_TRIES = 24;
-	/** Blocks between two towns. */
-	private static final int TOWN_DISTANCE = 1440;
 	/** Chunks that stay free at the edge of a territory, for the slope around the town. */
 	private static final int TOWN_MARGIN = 1;
 	private static final int TOWN_WATER_DEPTH = 4;
@@ -87,7 +84,7 @@ class TerritoryPlanner {
 		TerritorySettings settings = TerritorySettings.get(name);
 		float budget = settings.clusterValue() * CHUNKS * CHUNKS;
 
-		Town town = planTown(random, land, name, budget);
+		Town town = AWConfig.generateTowns ? planTown(random, land, name, budget) : null;
 		if (town != null) {
 			budget -= TownLibrary.get(town.id()).selection().cluster();
 		}
@@ -95,7 +92,7 @@ class TerritoryPlanner {
 		List<int[]> places = new ArrayList<>();
 		for (int x = 0; x < CHUNKS; x++) {
 			for (int z = 0; z < CHUNKS; z++) {
-				if (random.nextFloat() < CHANCE_PER_CHUNK * settings.chance()) {
+				if (AWConfig.generateStructures && random.nextFloat() < AWConfig.structureChance * settings.chance()) {
 					places.add(new int[]{(minChunkX + x) * 16 + random.nextInt(16), (minChunkZ + z) * 16 + random.nextInt(16)});
 				}
 			}
@@ -104,7 +101,7 @@ class TerritoryPlanner {
 		places.sort(Comparator.comparingInt(place -> Math.max(Math.abs(place[0] - center.getX()), Math.abs(place[1] - center.getZ()))));
 		int built = 0;
 		for (int[] place : places) {
-			if ((long) place[0] * place[0] + (long) place[1] * place[1] < SPAWN_PROTECTION * SPAWN_PROTECTION) {
+			if (Math.hypot(place[0], place[1]) < AWConfig.structureFreeSpawn) {
 				continue;
 			}
 			float distance = Math.max(Math.abs(place[0] - center.getX()), Math.abs(place[1] - center.getZ())) / (CHUNKS * 8f);
@@ -135,7 +132,7 @@ class TerritoryPlanner {
 		for (int i = 0; i < TOWN_TRIES; i++) {
 			int x = random.nextIntBetweenInclusive(firstX, lastX);
 			int z = random.nextIntBetweenInclusive(firstZ, lastZ);
-			if (map.towns().stream().anyMatch(other -> Math.hypot(other.centerX() - x * 16, other.centerZ() - z * 16) < TOWN_DISTANCE)) {
+			if (map.towns().stream().anyMatch(other -> Math.hypot(other.centerX() - x * 16, other.centerZ() - z * 16) < AWConfig.townDistance)) {
 				continue;
 			}
 			Identifier biome = biomeAt(x * 16, z * 16);
@@ -163,7 +160,7 @@ class TerritoryPlanner {
 			int limit = Math.min(template.selection().maxSize() + 1, shortSide * 2);
 			Town town = new Town(fitting.get(index).getKey(), area[0], area[1], Math.min(area[2], area[0] + limit - 1), Math.min(area[3], area[1] + limit - 1), 0, false);
 			town = new Town(town.id(), town.minX(), town.minZ(), town.maxX(), town.maxZ(), Math.max(seaLevel, heightAround(town)), false);
-			if (town.outer().inflatedBy(SPAWN_PROTECTION / 2, 0, SPAWN_PROTECTION / 2).isInside(0, town.surface(), 0) || !map.isFree(town.outer()) || isVillageNear(town.outer())) {
+			if (town.outer().inflatedBy(AWConfig.structureFreeSpawn / 2, 0, AWConfig.structureFreeSpawn / 2).isInside(0, town.surface(), 0) || !map.isFree(town.outer()) || isVillageNear(town.outer())) {
 				continue;
 			}
 			map.add(town, TownPlanner.buildings(town, template));

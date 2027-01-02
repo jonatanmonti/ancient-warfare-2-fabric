@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.editor;
 
+import io.github.steaf23.ancientwarfare.structure.block.decor.StakeBlockEntity;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.structure.block.sound.SoundBlockEntity;
 import io.github.steaf23.ancientwarfare.structure.block.sound.SoundSettings;
@@ -72,11 +73,32 @@ public final class EditorPayloads {
 		}
 	}
 
+	/** @param lit whether the wood burns */
+	public record SetStake(BlockPos pos, StakeBlockEntity.Victim victim, boolean lit) implements CustomPacketPayload {
+		public static final Type<SetStake> ID = new Type<>(AncientWarfare.id("set_stake"));
+		public static final StreamCodec<ByteBuf, SetStake> CODEC = StreamCodec.composite(
+				BlockPos.STREAM_CODEC, SetStake::pos,
+				ByteBufCodecs.fromCodec(StakeBlockEntity.Victim.CODEC), SetStake::victim,
+				ByteBufCodecs.BOOL, SetStake::lit,
+				SetStake::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return ID;
+		}
+	}
+
 	public static void initialize() {
 		PayloadTypeRegistry.clientboundPlay().register(Open.ID, Open.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Highlight.ID, Highlight.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SetSounds.ID, SetSounds.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SetStatue.ID, SetStatue.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(SetStake.ID, SetStake.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(SetStake.ID, (payload, context) -> {
+			if (editable(context.player(), payload.pos()) instanceof StakeBlockEntity stake) {
+				stake.set(payload.victim(), payload.lit());
+			}
+		});
 		ServerPlayNetworking.registerGlobalReceiver(SetSounds.ID, (payload, context) -> {
 			if (editable(context.player(), payload.pos()) instanceof SoundBlockEntity sounds) {
 				sounds.edit(payload.settings());

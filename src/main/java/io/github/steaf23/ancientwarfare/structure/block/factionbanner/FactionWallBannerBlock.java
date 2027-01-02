@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.structure.block.factionbanner;
 
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.LootParams;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +26,11 @@ public class FactionWallBannerBlock extends WallBannerBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
 		return new FactionBannerBlockEntity(worldPosition, blockState);
+	}
+
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		return params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof FactionBannerBlockEntity banner ? List.of(banner.getItem()) : List.of();
 	}
 
 	@Override

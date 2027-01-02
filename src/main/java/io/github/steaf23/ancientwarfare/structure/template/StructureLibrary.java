@@ -1,11 +1,11 @@
 package io.github.steaf23.ancientwarfare.structure.template;
 
+import net.minecraft.nbt.NbtAccounter;
 import io.github.steaf23.ancientwarfare.structure.town.TownLibrary;
 import com.mojang.logging.LogUtils;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;

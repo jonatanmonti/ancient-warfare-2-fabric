@@ -32,7 +32,7 @@ public class DedicatedServerTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (!SmokeTest.shouldRun("server")) {
+		if (!SmokeTest.shouldRun("server") || System.getenv("AW_JOIN") != null) {
 			return;
 		}
 		Identifier invention = AncientWarfare.id("invention");
@@ -149,6 +149,12 @@ public class DedicatedServerTest implements FabricClientGameTest {
 		});
 		context.waitTicks(100);
 		check(server.computeOnServer(s -> s.getPlayerList().getPlayerCount()) == 2, "The second player lost the connection");
+		server.runOnServer(s -> JoinTest.prepare(s, first(s), second(s, own), ground.offset(0, 1, 40)));
+		for (int i = 0; server.computeOnServer(s -> s.getPlayerList().getPlayerCount()) == 2; i++) {
+			check(i < 180, "The second player did not finish");
+			context.waitTicks(20);
+		}
+		check(server.computeOnServer(s -> first(s).isAlive()), "The first player died");
 		System.out.println("AW TWO PLAYERS OK");
 	}
 

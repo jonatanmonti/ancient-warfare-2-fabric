@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
+import io.github.steaf23.ancientwarfare.npc.entity.playerowned.OrderProgress;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.work.Workable;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
@@ -20,17 +24,22 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	private static final int SEARCH_TIME = 200;
 	private static final int SEARCH_RANGE = 40;
-	private static final int WORK_TIME = 50;
 
 	private WorkOrder order = WorkOrder.EMPTY;
-	private int index;
+	private final OrderProgress progress;
+	private boolean isLoaded;
 	private int searchDelay;
-	private int ticksUntilWork = WORK_TIME;
-	private int ticksAtSite;
+	private int ticksUntilWork = AWConfig.npcWorkTicks;
 	private @Nullable BlockPos ownSite;
 
 	public WorkGoal(PlayerOwnedNpc npc) {
 		super(npc);
+		progress = npc.orderProgress();
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.WORK;
 	}
 
 	@Override
@@ -52,10 +61,13 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 	private void updateOrder() {
 		WorkOrder current = npc.getOrderStack().getOrDefault(AWComponents.WORK_ORDER, WorkOrder.EMPTY);
 		if (!current.equals(order)) {
+			if (isLoaded || progress.index >= current.entries().size()) {
+				progress.index = 0;
+				resetTimers();
+			}
 			order = current;
-			index = 0;
-			resetTimers();
 		}
+		isLoaded = true;
 		if (!npc.getOrderStack().isEmpty()) {
 			ownSite = null;
 		}
@@ -67,11 +79,11 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 			return ownSite;
 		}
 		for (int i = 0; i < order.entries().size(); i++) {
-			WorkOrder.Entry entry = order.entries().get(index);
+			WorkOrder.Entry entry = order.entries().get(progress.index);
 			if (entry.pos().dimension().equals(npc.level().dimension())) {
 				return entry.pos().pos();
 			}
-			index = (index + 1) % order.entries().size();
+			progress.index = (progress.index + 1) % order.entries().size();
 		}
 		return null;
 	}
@@ -79,12 +91,12 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 	@Override
 	public void start() {
 		super.start();
-		resetTimers();
+		ticksUntilWork = AWConfig.npcWorkTicks;
 	}
 
 	private void resetTimers() {
-		ticksUntilWork = WORK_TIME;
-		ticksAtSite = 0;
+		ticksUntilWork = AWConfig.npcWorkTicks;
+		progress.ticks = 0;
 	}
 
 	@Override
@@ -94,7 +106,7 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 			return;
 		}
 		if (!isNear(pos, ACTION_RANGE)) {
-			ticksUntilWork = WORK_TIME;
+			ticksUntilWork = AWConfig.npcWorkTicks;
 			moveTo(pos);
 			return;
 		}
@@ -103,18 +115,18 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 
 		boolean timed = !npc.getOrderStack().isEmpty() && order.priority() == WorkOrder.Priority.TIMED;
 		boolean canWork = canWorkAt(pos);
-		ticksAtSite++;
+		progress.ticks++;
 		if (canWork) {
-			if (ticksAtSite % 10 == 0) {
+			if (progress.ticks % 10 == 0) {
 				npc.swingForAttack(InteractionHand.MAIN_HAND);
 			}
 			if (--ticksUntilWork <= 0) {
-				ticksUntilWork = WORK_TIME;
-				npc.addExperience(1);
+				ticksUntilWork = AWConfig.npcWorkTicks;
+				npc.addExperience(AWConfig.npcXpPerWork);
 				((Workable) npc.level().getBlockEntity(pos)).addEnergy(Workable.ENERGY_PER_USE * npc.getWorkEffectiveness());
 			}
 		}
-		if (timed ? ticksAtSite > order.entries().get(index).time() : !canWork) {
+		if (timed ? progress.ticks > order.entries().get(progress.index).time() : !canWork) {
 			nextSite();
 		}
 	}
@@ -130,13 +142,13 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 			for (int i = 0; i < entries.size(); i++) {
 				WorkOrder.Entry entry = entries.get(i);
 				if (entry.pos().dimension().equals(npc.level().dimension()) && canWorkAt(entry.pos().pos())) {
-					index = i;
+					progress.index = i;
 					return;
 				}
 			}
-			index = 0;
+			progress.index = 0;
 		} else {
-			index = (index + 1) % entries.size();
+			progress.index = (progress.index + 1) % entries.size();
 		}
 	}
 
@@ -146,6 +158,11 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	private boolean isUsable(@Nullable BlockEntity blockEntity) {
 		return blockEntity instanceof Workable site && site.getWorkType() == npc.getWorkType() && site.hasWork();
+	}
+
+	/** Doesn't start on its own at the sites of someone else. An order can still send it there. */
+	private boolean canUse(BlockEntity site) {
+		return !(site instanceof OwnedBlockEntity owned) || npc.obeys(owned.getOwner());
 	}
 
 	private @Nullable BlockPos findSite() {
@@ -159,7 +176,8 @@ public class WorkGoal extends NpcGoal<PlayerOwnedNpc> {
 				LevelChunk chunk = npc.level().getChunk(x, z);
 				for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
 					BlockPos pos = blockEntity.getBlockPos();
-					if (isUsable(blockEntity) && pos.closerThan(center, SEARCH_RANGE) && (closest == null || pos.distSqr(center) < closest.distSqr(center))) {
+					if (isUsable(blockEntity) && canUse(blockEntity) && Math.abs(pos.getX() - center.getX()) <= SEARCH_RANGE && Math.abs(pos.getZ() - center.getZ()) <= SEARCH_RANGE
+							&& Math.abs(pos.getY() - center.getY()) <= SEARCH_RANGE / 2 && (closest == null || pos.distSqr(center) < closest.distSqr(center))) {
 						closest = pos;
 					}
 				}

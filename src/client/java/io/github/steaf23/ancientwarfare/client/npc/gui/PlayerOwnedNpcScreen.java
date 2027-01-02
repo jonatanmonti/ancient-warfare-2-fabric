@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.npc.gui;
 
+import net.minecraft.client.gui.components.CycleButton;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import io.github.steaf23.ancientwarfare.client.core.gui.ExtendedScreen;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
@@ -19,6 +20,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -31,7 +33,10 @@ public class PlayerOwnedNpcScreen extends ExtendedScreen<NpcContainerMenu> {
 	public static final Identifier SET_HOME_BUTTON = AncientWarfare.id("set_home_button");
 	public static final Identifier CLEAR_HOME_BUTTON = AncientWarfare.id("clear_home_button");
 	public static final Identifier RECALL_BUTTON = AncientWarfare.id("recall_button");
+	public static final Identifier SKIN_BUTTON = AncientWarfare.id("skin_button");
 	public static final Identifier BUTTON_PRESSED = AncientWarfare.id("button_pressed");
+
+	private static final String[] SLOTS = {"main_hand", "offhand", "helmet", "chest", "legs", "boots", "order", "upkeep_order"};
 
 	EditBox nameField;
 	List<Button> commandButtons = new ArrayList<>();
@@ -78,9 +83,27 @@ public class PlayerOwnedNpcScreen extends ExtendedScreen<NpcContainerMenu> {
 				Component.translatable("gui.ancientwarfare.npc.clear_home"),
 				(btn) -> clearHome());
 
-		addCommandButton(RECALL_BUTTON,
-				Component.translatable("gui.ancientwarfare.npc.recall"),
-				(btn) -> recall());
+		if (menu.canRecall()) {
+			addCommandButton(RECALL_BUTTON,
+					Component.translatable("gui.ancientwarfare.npc.recall"),
+					(btn) -> recall());
+		}
+
+		addCommandButton(SKIN_BUTTON,
+				Component.translatable("gui.ancientwarfare.skin"),
+				(btn) -> minecraft.setScreenAndShow(new SkinScreen(menu, this)));
+
+		int y = topPos + 96;
+		if (menu.getNpc() instanceof PlayerOwnedNpc npc && npc.isHoldingBow()) {
+			addRenderableWidget(CycleButton.onOffBuilder(menu.standsGround())
+					.withTooltip(_ -> Tooltip.create(Component.translatable("gui.ancientwarfare.npc.stands_ground.tooltip")))
+					.create(leftPos + 192, y, 100, 16, Component.translatable("gui.ancientwarfare.npc.stands_ground"), (_, standsGround) -> menu.setStandsGround(standsGround)));
+			y += 18;
+		}
+		if (minecraft.player.hasInfiniteMaterials()) {
+			addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.npc.creative"), _ -> minecraft.setScreenAndShow(new CreativeNpcScreen(menu, this)))
+					.bounds(leftPos + 192, y, 100, 16).build());
+		}
 
 		boolean isBard = switch (menu.getNpc()) {
 			case PlayerOwnedNpc npc -> npc.getRole() == NpcRole.BARD;
@@ -134,6 +157,16 @@ public class PlayerOwnedNpcScreen extends ExtendedScreen<NpcContainerMenu> {
 				seconds == 0 ? Component.translatable("gui.ancientwarfare.npc.hungry") : Component.translatable("gui.ancientwarfare.npc.food", "%d:%02d".formatted(seconds / 60, seconds % 60)));
 		for (int i = 0; i < lines.size(); i++) {
 			graphics.text(font, lines.get(i), leftPos + 172, topPos + 14 + i * 12, 0xffffffff, true);
+		}
+	}
+
+	/** What belongs in the empty slots. */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		super.extractRenderState(graphics, mouseX, mouseY, a);
+		Slot hovered = hoveredSlot;
+		if (hovered != null && !hovered.hasItem() && hovered.index < SLOTS.length && menu.getCarried().isEmpty()) {
+			graphics.setTooltipForNextFrame(Component.translatable("gui.ancientwarfare.npc.slot." + SLOTS[hovered.index]), mouseX, mouseY);
 		}
 	}
 

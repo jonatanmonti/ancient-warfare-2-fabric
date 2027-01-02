@@ -109,7 +109,12 @@ public class CommandBaton extends Item {
 		}
 
 		public Mode next() {
-			return values()[(ordinal() + 1) % values().length];
+			return next(1);
+		}
+
+		/** With a negative number of steps, one of those before it. */
+		public Mode next(int steps) {
+			return values()[Math.floorMod(ordinal() + steps, values().length)];
 		}
 
 		public Component getDescription() {

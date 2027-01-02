@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.npc.trade;
 
+import net.minecraft.network.codec.ByteBufCodecs;
+import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
 import io.github.steaf23.ancientwarfare.core.registry.AWContainerMenus;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
@@ -24,18 +26,24 @@ public class TradeMenu extends AbstractContainerMenu {
 	public static final int INVENTORY_X = 34;
 	public static final int INVENTORY_Y = 150;
 
-	public record OpeningData(List<TradeOffer> offers) {
-		public static final StreamCodec<RegistryFriendlyByteBuf, OpeningData> CODEC = TradeOffersPayload.OFFERS_CODEC.map(OpeningData::new, OpeningData::offers);
+	/** @param setup the trader when the player can change what it sells, or -1 */
+	public record OpeningData(List<TradeOffer> offers, int setup) {
+		public static final StreamCodec<RegistryFriendlyByteBuf, OpeningData> CODEC = StreamCodec.composite(
+				TradeOffersPayload.OFFERS_CODEC, OpeningData::offers,
+				ByteBufCodecs.VAR_INT, OpeningData::setup,
+				OpeningData::new);
 	}
 
 	private final Player player;
 	private final @Nullable BaseNpc trader;
 	/** What the client knows. */
 	private List<TradeOffer> offers;
+	private int setup = -1;
 
 	// Client constructor
 	public TradeMenu(int containerId, Inventory inventory, OpeningData data) {
 		this(containerId, inventory, null, data.offers());
+		setup = data.setup();
 	}
 
 	private TradeMenu(int containerId, Inventory inventory, @Nullable BaseNpc trader, List<TradeOffer> offers) {
@@ -51,7 +59,7 @@ public class TradeMenu extends AbstractContainerMenu {
 		player.openMenu(new ExtendedMenuProvider<OpeningData>() {
 			@Override
 			public OpeningData getScreenOpeningData(ServerPlayer player) {
-				return new OpeningData(offers);
+				return new OpeningData(offers, player.isCreative() && trader instanceof FactionNpc ? trader.getId() : -1);
 			}
 
 			@Override
@@ -69,6 +77,10 @@ public class TradeMenu extends AbstractContainerMenu {
 
 	public @Nullable BaseNpc getTrader() {
 		return trader;
+	}
+
+	public int getSetup() {
+		return setup;
 	}
 
 	public List<TradeOffer> getOffers() {

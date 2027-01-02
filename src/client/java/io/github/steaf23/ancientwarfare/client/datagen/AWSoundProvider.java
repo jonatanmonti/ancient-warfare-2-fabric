@@ -11,8 +11,11 @@ import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
 import net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider;
+import io.github.steaf23.ancientwarfare.npc.faction.NpcSounds;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -53,6 +56,56 @@ public class AWSoundProvider extends FabricSoundsProvider {
 		addSound(exporter, AWSounds.GIANT_TREBUCHET_LAUNCH, "vehicle/", "giant_trebuchet_launch");
 		addSound(exporter, AWSounds.VEHICLE_MOVING, "vehicle/", "vehicle_moving");
 		addStructureSounds(exporter);
+		addAllNpcSounds(exporter);
+	}
+
+	/** These are not the sounds of the original, many of those were taken from other games. */
+	private static void addAllNpcSounds(SoundExporter exporter) {
+		addNpcSounds(exporter, "human", 1f, "player.hurt", "player.death", "player.attack.strong");
+		addNpcSounds(exporter, "human_female", 1.25f, "player.hurt", "player.death", "player.attack.strong");
+		addNpcSounds(exporter, "zombie", 1f, "zombie.hurt", "zombie.death", "zombie.ambient");
+		addNpcSounds(exporter, "norska", 0.9f, "vindicator.hurt", "vindicator.death", "vindicator.celebrate");
+		addNpcSounds(exporter, "malice", 1f, "wither_skeleton.hurt", "wither_skeleton.death", "wither_skeleton.ambient");
+		addNpcSounds(exporter, "ent", 0.8f, "creaking.sway", "creaking.death", "creaking.attack");
+		addNpcSounds(exporter, "monster", 1.1f, "ravager.hurt", "ravager.death", "ravager.attack");
+		addNpcSounds(exporter, "barbarian", 1f, "vindicator.hurt", "vindicator.death", "vindicator.celebrate");
+		addNpcSounds(exporter, "giant", 0.8f, "ravager.hurt", "ravager.death", "ravager.roar");
+		addNpcSounds(exporter, "gnome", 1.5f, "villager.hurt", "villager.death", "villager.no");
+		addNpcSounds(exporter, "gremlin", 1f, "vex.hurt", "vex.death", "vex.charge");
+		addNpcSounds(exporter, "lizardman", 1.3f, "hoglin.hurt", "hoglin.death", "hoglin.angry");
+		addNpcSounds(exporter, "brigand", 1f, "pillager.hurt", "pillager.death", "pillager.ambient");
+		addNpcSounds(exporter, "hobbit", 1.3f, "villager.hurt", "villager.death", "villager.no");
+		addNpcSounds(exporter, "pirate", 0.85f, "pillager.hurt", "pillager.death", "pillager.celebrate");
+		addNpcSounds(exporter, "ishtari_mummy", 0.9f, "husk.hurt", "husk.death", "husk.ambient");
+		addNpcSounds(exporter, "ishtari_anubite", 1.2f, "polar_bear.hurt", "polar_bear.death", "polar_bear.warning");
+		addNpcSounds(exporter, "ishtari_pharoah", 0.8f, "evoker.hurt", "evoker.death", "evoker.prepare_attack");
+		addNpcSounds(exporter, "orc", 1f, "piglin_brute.hurt", "piglin_brute.death", "piglin_brute.angry");
+		addNpcSounds(exporter, "orc_uruk", 0.8f, "piglin_brute.hurt", "piglin_brute.death", "piglin_brute.angry");
+		addNpcSounds(exporter, "vampire", 1f, "illusioner.hurt", "illusioner.death", "illusioner.ambient");
+		addNpcSounds(exporter, "vampire_bride", 1.2f, "witch.hurt", "witch.death", "witch.celebrate");
+		addNpcSounds(exporter, "vampire_boss", 0.7f, "evoker.hurt", "evoker.death", "evoker.celebrate");
+		addNpcSounds(exporter, "kobold", 0.8f, "fox.hurt", "fox.death", "fox.aggro");
+		addNpcSounds(exporter, "gargoyle", 0.8f, "phantom.hurt", "phantom.death", "phantom.bite");
+		addNpcSounds(exporter, "owlbear", 0.9f, "polar_bear.hurt", "polar_bear.death", "polar_bear.warning");
+		addNpcSounds(exporter, "klown", 1.4f, "witch.hurt", "witch.death", "witch.celebrate");
+		addNpcSounds(exporter, "coven_scarecrow", 0.7f, "skeleton.hurt", "skeleton.death", "skeleton.ambient");
+		addNpcSounds(exporter, "coven_puppet", 1f, "armor_stand.hit", "armor_stand.break", "creaking.attack");
+		addNpcSounds(exporter, "coven_satyr", 0.8f, "goat.hurt", "goat.death", "goat.prepare_ram");
+		addNpcSounds(exporter, "coven_dryad", 0.9f, "allay.hurt", "allay.death", "allay.item_given");
+		addNpcSounds(exporter, "coven_familiar", 0.9f, "bat.hurt", "bat.death", "bat.takeoff");
+		addNpcSounds(exporter, "coven_witch", 1f, "witch.hurt", "witch.death", "witch.ambient");
+	}
+
+	private static void addNpcSounds(SoundExporter exporter, String set, float pitch, String hurt, String death, String attack) {
+		NpcSounds sounds = NpcSounds.get(set);
+		addNpcSound(exporter, sounds.hurt(), hurt, pitch, "hurt");
+		addNpcSound(exporter, sounds.death(), death, pitch, "death");
+		addNpcSound(exporter, sounds.attack(), attack, pitch, "attack");
+	}
+
+	private static void addNpcSound(SoundExporter exporter, SoundEvent sound, String vanilla, float pitch, String subtitle) {
+		SoundEvent event = BuiltInRegistries.SOUND_EVENT.getOptional(Identifier.withDefaultNamespace("entity." + vanilla)).orElseThrow(() -> new IllegalArgumentException(vanilla));
+		exporter.add(sound, SoundTypeBuilder.of().sound(SoundTypeBuilder.RegistrationBuilder.ofEvent(event).pitch(pitch)).subtitle("subtitles.ancientwarfare.npc." + subtitle));
 	}
 
 	private static void addBlockSound(SoundExporter exporter, SoundEvent sound, String... files) {

@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.client.npc.gui;
 
+import io.github.steaf23.ancientwarfare.npc.trade.TradeSetup;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.network.chat.MutableComponent;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import io.github.steaf23.ancientwarfare.core.util.CountedItem;
 import io.github.steaf23.ancientwarfare.npc.trade.TradeMenu;
@@ -48,13 +51,51 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
 			addItems(offer.trade().output(), leftPos + 132, y);
 			Button button = addRenderableWidget(Button.builder(Component.literal("\u2192"), _ -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, index))
 					.bounds(leftPos + 102, y, 26, 18)
-					.tooltip(Tooltip.create(Component.translatable("gui.ancientwarfare.trade." + (!offer.available() ? "sold_out" : affordable[index] ? "trade" : "too_expensive"))))
+					.tooltip(Tooltip.create(describe(offer, affordable[index])))
 					.build());
 			button.active = offer.available() && affordable[index];
+		}
+		if (menu.getSetup() >= 0) {
+			addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.trade.setup"), _ -> ClientPlayNetworking.send(new TradeSetup.Edit(menu.getSetup(), TradeSetup.Action.OPEN, "", List.of())))
+					.bounds(leftPos + TradeMenu.INVENTORY_X + 71, topPos + TradeMenu.INVENTORY_Y - 14, 90, 13).build());
 		}
 		if (pages > 1) {
 			addRenderableWidget(Button.builder(Component.literal("<"), _ -> turnPage(-1)).bounds(leftPos + 188, topPos + 3, 16, 13).build()).active = page > 0;
 			addRenderableWidget(Button.builder(Component.literal(">"), _ -> turnPage(1)).bounds(leftPos + 206, topPos + 3, 16, 13).build()).active = page < pages - 1;
+		}
+	}
+
+	private static Component describe(TradeOffer offer, boolean affordable) {
+		MutableComponent text = Component.translatable("gui.ancientwarfare.trade." + (!offer.available() ? "sold_out" : affordable ? "trade" : "too_expensive"));
+		if (offer.available() && offer.left() >= 0) {
+			text.append("\n").append(Component.translatable("gui.ancientwarfare.trade.left", offer.left()));
+		} else if (offer.refillAt() > 0) {
+			text.append("\n").append(Component.translatable("gui.ancientwarfare.trade.refills"));
+		}
+		return text;
+	}
+
+	/** How many are left, or how long it takes until there is one again. */
+	private String stock(TradeOffer offer) {
+		if (offer.available()) {
+			return offer.left() < 0 ? "" : "x" + offer.left();
+		}
+		if (offer.refillAt() <= 0) {
+			return "";
+		}
+		long seconds = Math.max(0, offer.refillAt() - minecraft.level.getGameTime()) / 20;
+		return seconds >= 3600 ? "%d:%02d:%02d".formatted(seconds / 3600, seconds / 60 % 60, seconds % 60) : "%d:%02d".formatted(seconds / 60, seconds % 60);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		super.extractRenderState(graphics, mouseX, mouseY, a);
+		for (int row = 0; row < ROWS && page * ROWS + row < shown.size(); row++) {
+			String text = stock(shown.get(page * ROWS + row));
+			graphics.text(font, text, leftPos + 115 - font.width(text) / 2, topPos + 39 + row * ROW_HEIGHT, 0xff404040, false);
+		}
+		if (shown.isEmpty()) {
+			graphics.text(font, Component.translatable("gui.ancientwarfare.trade.none"), leftPos + 8, topPos + 24, 0xff404040, false);
 		}
 	}
 

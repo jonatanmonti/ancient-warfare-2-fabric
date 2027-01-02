@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.playerowned.OrderProgress;
+import org.jetbrains.annotations.Nullable;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import io.github.steaf23.ancientwarfare.npc.order.CombatOrder;
@@ -12,36 +15,42 @@ public class PatrolGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	private static final int WAIT_TIME = 50;
 
-	private CombatOrder order = CombatOrder.EMPTY;
-	private int index;
-	private int ticksAtPoint;
+	private @Nullable CombatOrder order;
+	private final OrderProgress progress;
 
 	public PatrolGoal(PlayerOwnedNpc npc) {
 		super(npc);
+		progress = npc.orderProgress();
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.PATROL;
 	}
 
 	@Override
 	public boolean canUse() {
 		CombatOrder current = npc.getOrderStack().getOrDefault(AWComponents.COMBAT_ORDER, CombatOrder.EMPTY);
 		if (!current.equals(order)) {
+			if (order != null || progress.index >= current.positions().size()) {
+				progress.reset();
+			}
 			order = current;
-			index = 0;
-			ticksAtPoint = 0;
 		}
 		return npc.getTarget() == null && !order.positions().isEmpty() && order.positions().getFirst().dimension().equals(npc.level().dimension());
 	}
 
 	@Override
 	public void tick() {
-		BlockPos pos = order.positions().get(index).pos().above();
-		if (ticksAtPoint == 0 && !isNear(pos, 2)) {
+		BlockPos pos = order.positions().get(progress.index).pos().above();
+		if (progress.ticks == 0 && !isNear(pos, 2)) {
 			moveTo(pos);
 			return;
 		}
 		stopMoving();
-		if (++ticksAtPoint > WAIT_TIME) {
-			ticksAtPoint = 0;
-			index = (index + 1) % order.positions().size();
+		if (++progress.ticks > WAIT_TIME) {
+			progress.ticks = 0;
+			progress.index = (progress.index + 1) % order.positions().size();
 		}
 	}
 }

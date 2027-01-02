@@ -97,6 +97,7 @@ class AutomationTest {
 
 	void run() {
 		step("farms", this::testFarms);
+		step("trees", this::testTrees);
 		step("workers", this::testWorkers);
 		step("torque", this::testTorque);
 		step("warehouse", this::testWarehouse);
@@ -143,6 +144,101 @@ class AutomationTest {
 		check(false, "There is no slot for " + stack);
 	}
 
+	/** Every kind of tree, all at once and each with its own farm. Nothing of them may stay in the air, and nothing of the others may be taken. */
+	private void testTrees() {
+		record Kind(String feature, Block soil, List<Item> wood) {
+		}
+		List<Kind> kinds = List.of(
+				new Kind("oak", Blocks.GRASS_BLOCK, List.of(Items.OAK_LOG)), new Kind("fancy_oak", Blocks.GRASS_BLOCK, List.of(Items.OAK_LOG)),
+				new Kind("birch", Blocks.GRASS_BLOCK, List.of(Items.BIRCH_LOG)), new Kind("spruce", Blocks.GRASS_BLOCK, List.of(Items.SPRUCE_LOG)),
+				new Kind("mega_spruce", Blocks.GRASS_BLOCK, List.of(Items.SPRUCE_LOG)), new Kind("jungle_tree", Blocks.GRASS_BLOCK, List.of(Items.JUNGLE_LOG)),
+				new Kind("mega_jungle_tree", Blocks.GRASS_BLOCK, List.of(Items.JUNGLE_LOG)), new Kind("acacia", Blocks.GRASS_BLOCK, List.of(Items.ACACIA_LOG)),
+				new Kind("dark_oak", Blocks.GRASS_BLOCK, List.of(Items.DARK_OAK_LOG)), new Kind("cherry", Blocks.GRASS_BLOCK, List.of(Items.CHERRY_LOG)),
+				new Kind("mangrove", Blocks.GRASS_BLOCK, List.of(Items.MANGROVE_LOG)), new Kind("pale_oak", Blocks.GRASS_BLOCK, List.of(Items.PALE_OAK_LOG)),
+				new Kind("azalea_tree", Blocks.GRASS_BLOCK, List.of(Items.OAK_LOG)), new Kind("crimson_fungus_planted", Blocks.CRIMSON_NYLIUM, List.of(Items.CRIMSON_STEM)),
+				new Kind("warped_fungus_planted", Blocks.WARPED_NYLIUM, List.of(Items.WARPED_STEM)), new Kind("huge_red_mushroom", Blocks.MYCELIUM, List.of(Items.RED_MUSHROOM)),
+				new Kind("huge_brown_mushroom", Blocks.MYCELIUM, List.of(Items.BROWN_MUSHROOM)), new Kind("chorus_plant", Blocks.END_STONE, List.of(Items.CHORUS_FLOWER)));
+		// High above the rest, so that nothing else is in the way.
+		Function<Integer, BlockPos> place = i -> ground.offset(-75 + i % 6 * 30, 60, -30 + i / 6 * 30);
+		game.getServer().runCommand("gamerule random_tick_speed 0");
+		game.getServer().runCommand("forceload add %d %d %d %d".formatted(ground.getX() - 95, ground.getZ() - 50, ground.getX() + 95, ground.getZ() + 50));
+		context.waitTicks(100);
+		int[] parts = new int[kinds.size()];
+		for (int i = 0; i < kinds.size(); i++) {
+			BlockPos soil = place.apply(i);
+			Kind kind = kinds.get(i);
+			game.getServer().runOnServer(server -> {
+				for (BlockPos pos : BlockPos.betweenClosed(soil.offset(-4, -2, -4), soil.offset(4, 0, 4))) {
+					server.overworld().setBlockAndUpdate(pos, kind.soil.defaultBlockState());
+				}
+			});
+			// Some features depend on luck and refuse now and then.
+			// And a tree where the farm goes would be cut in two by it.
+			for (int attempt = 0; attempt < 60 && (parts(soil) == 0 || !game.getServer().computeOnServer(server -> server.overworld().getBlockState(soil.offset(0, 1, -2)).isAir())); attempt++) {
+				game.getServer().runOnServer(server -> BlockPos.betweenClosed(soil.offset(-14, 1, -14), soil.offset(14, 40, 14))
+						.forEach(pos -> server.overworld().setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS)));
+				game.getServer().runCommand("place feature minecraft:%s %d %d %d".formatted(kind.feature, soil.getX(), soil.getY() + 1, soil.getZ()));
+			}
+			parts[i] = parts(soil);
+			check(game.getServer().computeOnServer(server -> server.overworld().getBlockState(soil.offset(0, 1, -2)).isAir()), "There is no room for the farm of " + kind.feature);
+			check(parts[i] > 0, "There is no " + kind.feature);
+			game.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
+				BlockPos site = soil.offset(0, 1, -2);
+				level.setBlockAndUpdate(site, Blocks.AIR.defaultBlockState());
+				place(level, site, AWBlocks.TREE_FARM, soil.offset(-1, 1, -1), soil.offset(2, 1, 2));
+			});
+		}
+		game.getServer().runCommand("tp @a %d %d %d 0 45".formatted(ground.getX(), ground.getY() + 95, ground.getZ() - 60));
+		context.waitTicks(40);
+		context.takeScreenshot("trees");
+		for (int round = 0; round < 400; round++) {
+			game.getServer().runOnServer(server -> {
+				for (int i = 0; i < kinds.size(); i++) {
+					((BoundedWorksiteBlockEntity) server.overworld().getBlockEntity(place.apply(i).offset(0, 1, -2))).addEnergy(150);
+				}
+			});
+			context.waitTicks(5);
+			if (round % 20 == 0 && java.util.stream.IntStream.range(0, kinds.size()).allMatch(i -> parts(place.apply(i)) == 0)) {
+				break;
+			}
+		}
+		context.takeScreenshot("trees_later");
+		StringBuilder problems = new StringBuilder();
+		for (int i = 0; i < kinds.size(); i++) {
+			BlockPos soil = place.apply(i);
+			Kind kind = kinds.get(i);
+			String had = parts[i] + " blocks";
+			int left = parts(soil);
+			String found = game.getServer().computeOnServer(server -> contents((Container) server.overworld().getBlockEntity(soil.offset(0, 1, -2))));
+			boolean wood = game.getServer().computeOnServer(server -> kind.wood.stream().allMatch(item -> ((Container) server.overworld().getBlockEntity(soil.offset(0, 1, -2))).countItem(item) > 0));
+			String line = kind.feature + ": " + had + ", " + left + " left, " + found;
+			System.out.println("TREE " + line);
+			// Some of the warts below the cap of a fungus grow without touching anything.
+			boolean loose = kind.feature.contains("fungus") && left <= 6;
+			if (left > 0 && !loose || !wood && !kind.feature.contains("mushroom") && !kind.feature.contains("chorus")) {
+				problems.append(line).append(left > 0 ? " " + game.getServer().computeOnServer(server -> partsAt(server.overworld(), soil).limit(6).map(pos -> pos.subtract(soil) + " " + server.overworld().getBlockState(pos)).toList().toString()) : "").append('\n');
+			}
+		}
+		game.getServer().runCommand("forceload remove all");
+		game.getServer().runCommand("gamerule random_tick_speed 3");
+		check(problems.isEmpty(), "Trees:\n" + problems);
+	}
+
+	private static java.util.stream.Stream<BlockPos> partsAt(ServerLevel level, BlockPos soil) {
+		return BlockPos.betweenClosedStream(soil.offset(-14, 1, -14), soil.offset(14, 40, 14)).map(BlockPos::immutable).filter(pos -> {
+			BlockState state = level.getBlockState(pos);
+			return state.is(net.minecraft.tags.BlockTags.LOGS) || state.is(net.minecraft.tags.BlockTags.LEAVES) || state.is(net.minecraft.tags.BlockTags.WART_BLOCKS) || state.is(Blocks.SHROOMLIGHT)
+					|| state.is(Blocks.MUSHROOM_STEM) || state.is(Blocks.RED_MUSHROOM_BLOCK) || state.is(Blocks.BROWN_MUSHROOM_BLOCK) || state.is(Blocks.CHORUS_PLANT)
+					// The farm plants those on the ground again.
+					|| state.is(Blocks.CHORUS_FLOWER) && pos.getY() > soil.getY() + 1 || state.is(Blocks.MANGROVE_ROOTS);
+		});
+	}
+
+	private int parts(BlockPos soil) {
+		return game.getServer().computeOnServer(server -> (int) partsAt(server.overworld(), soil).count());
+	}
+
 	/** Hired workers do all the work here, nothing else gives energy. */
 	private void testWorkers() {
 		BlockPos crops = ground.offset(-8, 0, 2);
@@ -165,7 +261,7 @@ class AutomationTest {
 		context.takeScreenshot("workers_later");
 	}
 
-	private UUID hireFor(ServerLevel level, BlockPos site, Item tool, String job) {
+	static UUID hireFor(ServerLevel level, BlockPos site, Item tool, String job) {
 		ServerPlayer player = player(level.getServer());
 		PlayerOwnedNpc npc = NpcTest.hire(player, NpcRole.WORKER, site.offset(4, -1, -2));
 		npc.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
@@ -423,6 +519,13 @@ class AutomationTest {
 
 			at(level, small, WarehouseStorageBlockEntity.class).getFilters().set(0, new ItemStack(Items.IRON_INGOT), 1);
 			WarehouseBlockEntity warehouse = at(level, control, WarehouseBlockEntity.class);
+			check(warehouse.getMaxWidth() == 5, "The area of a warehouse without upgrades can be " + warehouse.getMaxWidth() + " wide");
+			warehouse.installUpgrade(StandardUpgrade.SIZE_MEDIUM);
+			check(warehouse.getMaxWidth() == 9, "The area of a warehouse with the medium upgrade can be " + warehouse.getMaxWidth() + " wide");
+			warehouse.installUpgrade(StandardUpgrade.SIZE_LARGE);
+			check(warehouse.getMaxWidth() == 16, "The area of a warehouse with the large upgrade can be " + warehouse.getMaxWidth() + " wide");
+			warehouse.removeUpgrade(StandardUpgrade.SIZE_LARGE);
+			warehouse.removeUpgrade(StandardUpgrade.SIZE_MEDIUM);
 			warehouse.addEnergy(150);
 			check(warehouse.insert(new ItemStack(Items.IRON_INGOT, 64)).isEmpty(), "The warehouse did not take iron");
 			check(warehouse.insert(new ItemStack(Items.OAK_PLANKS, 64)).isEmpty(), "The warehouse did not take planks");
@@ -436,8 +539,8 @@ class AutomationTest {
 			at(level, viewer, StockViewerBlockEntity.class).getFilters().set(1, new ItemStack(Items.OAK_PLANKS), 1);
 			StockLinkerBlockEntity sign = at(level, linker, StockLinkerBlockEntity.class);
 			sign.getFilters().set(0, new ItemStack(Items.IRON_INGOT), 60);
-			sign.cycleComparison(0);
-			sign.cycleComparison(0);
+			sign.cycleComparison(0, false);
+			sign.cycleComparison(0, false);
 		});
 		context.waitTicks(40);
 		look(0, 3, -2, 0, 25);

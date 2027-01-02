@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.structure.block;
 
+import net.minecraft.sounds.SoundSource;
+import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
+import net.minecraft.util.Prediction;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.core.util.CoinMetal;
@@ -207,9 +210,10 @@ public class CoinStackBlock extends Block {
 		if (!itemStack.is(AWItems.COINS)) {
 			StackSize currentSize = state.getValue(STACK_SIZE);
 			if (level instanceof ServerLevel && !player.isCreative()) {
-				player.addItem(stackWithCount(state, 8));
+				player.getInventory().placeItemBackInInventory(stackWithCount(state, 8), Prediction.SERVER_ONLY);
 			}
 
+			level.playSound(player, pos, AWSounds.COIN_STACK_INTERACT, SoundSource.PLAYERS, 0.5f, 1);
 			if (currentSize.canTake()) {
 				level.setBlockAndUpdate(pos, state.setValue(STACK_SIZE, currentSize.take()));
 				return InteractionResult.SUCCESS;
@@ -256,7 +260,7 @@ public class CoinStackBlock extends Block {
 		int amount = state.getValue(STACK_SIZE).amount;
 
 		if (amount > 64) {
-			return List.of(stackWithCount(state, 64), stackWithCount(state, amount % 64));
+			return List.of(stackWithCount(state, 64), stackWithCount(state, amount - 64));
 		}
 
 		return List.of(stackWithCount(state, amount));

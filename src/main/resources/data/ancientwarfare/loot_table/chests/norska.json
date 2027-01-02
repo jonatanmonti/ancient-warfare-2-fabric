@@ -168,17 +168,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "copper"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 12,
                 "max": 48
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "copper"
               }
             }
           ],
@@ -189,17 +189,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "silver"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 6,
                 "max": 24
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "silver"
               }
             }
           ],
@@ -210,17 +210,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "gold"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 6,
                 "max": 12
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "gold"
               }
             }
           ],

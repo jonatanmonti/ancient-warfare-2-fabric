@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 public class WardedBlockRenderState extends BlockEntityRenderState {
 	public CapturedBlockInfo capturedBlockInfo = CapturedBlockInfo.EMPTY;
 	public WardInfo wardInfo = new WardInfo(null, null);
-	public boolean showDebugLabel = false;
 
 	//? if <=1.21.11 {
 	/*public Optional<BlockState> blockModel = Optional.empty();

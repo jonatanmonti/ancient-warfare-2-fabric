@@ -57,9 +57,27 @@ class NpcTest {
 		this.ground = ground;
 	}
 
+	/** Many times the same, as who wins is partly luck. */
+	void fights() {
+		if (!SmokeTest.shouldRun("fights")) {
+			return;
+		}
+		game.getServer().runCommand("time set noon");
+		game.getServer().runCommand("tp @a %d %d %d 0 30".formatted(ground.getX(), ground.getY() + 1, ground.getZ() - 6));
+		context.waitTicks(20);
+		for (int i = 0; i < 8; i++) {
+			testCombat(Items.IRON_SWORD, "soldier");
+			testCombat(Items.BOW, "archer");
+		}
+	}
+
 	/** Returns the worker, which has an owner, a home and an order. */
 	UUID run() {
 		game.getServer().runCommand("tp @a %d %d %d 0 30".formatted(ground.getX(), ground.getY() + 1, ground.getZ() - 6));
+		// What the other tests left behind, and the monsters of the night, would join the fights.
+		game.getServer().runCommand("time set noon");
+		game.getServer().runCommand("weather clear");
+		game.getServer().runCommand("kill @e[type=!player,distance=..100,type=!ancientwarfare:player_owned_npc]");
 		context.waitTicks(20);
 		UUID worker = testWorker();
 		testScreens(worker);
@@ -174,6 +192,8 @@ class NpcTest {
 		UUID[] ids = game.getServer().computeOnServer(server -> {
 			PlayerOwnedNpc npc = hire(player(server), NpcRole.COMBAT, ground.offset(0, 0, 12));
 			npc.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(weapon));
+			// A hungry one goes to eat first, also when it is attacked, as in the original.
+			npc.upkeep().add(6000);
 			check(npc.getJobName().equals(job), "A fighter with " + weapon + " is a " + npc.getJobName());
 			Mob husk = EntityTypes.HUSK.spawn(server.overworld(), ground.offset(0, 1, 24), EntitySpawnReason.COMMAND);
 			return new UUID[]{npc.getUUID(), husk.getUUID()};
@@ -181,6 +201,7 @@ class NpcTest {
 		waitUntil(ids[0], 800, npc -> npc.level().getEntity(ids[1]) == null, "The " + job + " did not kill the husk");
 		game.getServer().runOnServer(server -> {
 			PlayerOwnedNpc npc = find(server, ids[0]);
+			System.out.println("FIGHT " + job + " has " + npc.getHealth() + " of " + npc.getMaxHealth() + " left");
 			check(npc.getAttributeBaseValue(Attributes.MAX_HEALTH) == 30 + npc.getBaseLevel(), "A fighter should have 30 health and more for its level");
 			npc.discard();
 		});

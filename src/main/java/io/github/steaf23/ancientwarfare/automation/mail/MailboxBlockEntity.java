@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.mail;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -42,7 +43,7 @@ import java.util.stream.IntStream;
 /**
  * Sends items to the mailboxes with another name, also in other dimensions, and gets the items that were sent to its own name.
  */
-public class MailboxBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, BlockEntityMenuProvider, SidedSections {
+public class MailboxBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, BlockEntityMenuProvider, OwnedBlockEntity, SidedSections {
 
 	public static final int SECTION_SIZE = 18;
 	private static final int RECEIVED = 0;

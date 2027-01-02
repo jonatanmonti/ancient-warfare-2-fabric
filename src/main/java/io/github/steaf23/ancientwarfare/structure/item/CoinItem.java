@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.structure.item;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.ChatFormatting;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlocks;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.util.CoinMetal;
@@ -42,5 +46,12 @@ public class CoinItem extends BlockItem {
 		}
 
 		return placed;
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
+		if (stack.get(AWComponents.COIN_METAL) == CoinMetal.ANCIENT) {
+			lines.accept(Component.translatable("tooltip.ancientwarfare.coins.ancient").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
+		}
 	}
 }

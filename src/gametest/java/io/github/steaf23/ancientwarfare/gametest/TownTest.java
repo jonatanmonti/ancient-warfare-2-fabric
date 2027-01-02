@@ -58,6 +58,9 @@ class TownTest {
 	}
 
 	void run() {
+		if (SmokeTest.shouldRun("towns")) {
+			testEveryTown();
+		}
 		if (!SmokeTest.shouldRun("town")) {
 			return;
 		}
@@ -141,6 +144,43 @@ class TownTest {
 		verify(context, game, town);
 	}
 
+	/** Builds one of every kind, far away from each other. */
+	private void testEveryTown() {
+		List<String> problems = new java.util.ArrayList<>();
+		int number = 0;
+		for (Map.Entry<Identifier, TownTemplate> entry : TownLibrary.all()) {
+			number++;
+			BlockPos place = ground.offset(number * 800, 0, 0);
+			game.getServer().runCommand("gamemode spectator @a");
+			Town town = game.getServer().computeOnServer(server -> {
+				Town planned = TownBuilderItem.area(entry.getKey(), place, Direction.SOUTH, entry.getValue().selection().minSize());
+				check(TownBuilder.start(server.overworld(), planned), "The town was not started");
+				return planned;
+			});
+			game.getServer().runCommand("time set noon");
+			game.getServer().runCommand("tp @a %d %d %d 0 50".formatted(town.centerX(), town.surface() + 70, town.bounds().minZ() - 10));
+			for (int i = 0; i < 120 && game.getServer().computeOnServer(_ -> TownBuilder.isWorking()); i++) {
+				context.waitTicks(20);
+			}
+			if (game.getServer().computeOnServer(_ -> TownBuilder.isWorking())) {
+				problems.add(entry.getKey() + " was not finished");
+			}
+			context.runOnClient(client -> client.options.renderDistance().set(12));
+			context.waitTicks(200);
+			context.takeScreenshot("towns_" + entry.getKey().getPath());
+			try {
+				verify(context, game, town);
+			} catch (AssertionError | RuntimeException e) {
+				problems.add(entry.getKey() + ": " + e.getMessage());
+			}
+			game.getServer().runCommand("kill @e[type=!player]");
+			check(game.getServer().computeOnServer(server -> player(server).isAlive()), "The player died in " + entry.getKey());
+		}
+		problems.forEach(problem -> System.out.println("[town] PROBLEM " + problem));
+		System.out.println("[town] TOWNS " + number + " built, " + problems.size() + " problems");
+		check(number == KINDS && problems.isEmpty(), "Towns: " + problems);
+	}
+
 	private static void look(ClientGameTestContext context, TestSingleplayerContext game, Town town, String name) {
 		BoundingBox box = town.bounds();
 		BlockPos center = town.center();
@@ -201,6 +241,12 @@ class TownTest {
 		for (TownPlanner.Area area : TownPlanner.roads(town, template)) {
 			for (int x = area.minX(); x <= area.maxX(); x++) {
 				for (int z = area.minZ(); z <= area.maxZ(); z++) {
+					int roadX = x;
+					int roadZ = z;
+					// The gates stand on the main streets.
+					if (buildings.stream().anyMatch(building -> building.bounds().isInside(roadX, building.bounds().minY(), roadZ))) {
+						continue;
+					}
 					allRoad++;
 					road += roadBlocks.contains(level.getBlockState(new BlockPos(x, town.surface(), z)).getBlock()) ? 1 : 0;
 				}
@@ -228,7 +274,7 @@ class TownTest {
 		String biome = level.getBiome(town.center()).getRegisteredName();
 		String result = town + " with " + buildings.size() + " buildings has " + right + " of " + all + " blocks, " + road + " of " + allRoad + " road, " + people + " people, " + floating + " floating, biome " + biome + ", safe " + safe;
 		check(right > all * 0.9, "The buildings are not complete: " + result);
-		check(road > allRoad * 0.85, "The roads are not complete: " + result);
+		check(allRoad > 0 && road > allRoad * 0.99, "The roads are not complete: " + result);
 		check(floating < 5, "Something floats over the town: " + result);
 		check(people > 0, "Nobody lives there: " + result);
 		check(!template.selection().peaceful() || safe, "Monsters appear: " + result);

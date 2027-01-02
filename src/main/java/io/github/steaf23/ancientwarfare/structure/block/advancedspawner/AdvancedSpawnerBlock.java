@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.item.ItemStack;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.util.SimpleEntityBlock;
 import net.minecraft.core.BlockPos;
@@ -51,6 +54,15 @@ public class AdvancedSpawnerBlock extends SimpleEntityBlock {
 		}
 
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+		ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
+		if (level.getBlockEntity(pos) instanceof AdvancedSpawnerBlockEntity spawner) {
+			stack.set(AWComponents.SPAWNER_SETTINGS, spawner.logic().remaining());
+		}
+		return stack;
 	}
 
 	@Override

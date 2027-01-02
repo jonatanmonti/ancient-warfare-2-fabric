@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.vehicle;
 
+import io.github.steaf23.ancientwarfare.core.item.DescribedItem;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.core.util.Ownership;
@@ -69,10 +71,10 @@ public final class VehicleItems {
 			UPGRADES.put(upgrade, AWItems.registerItem(upgrade.itemName(), properties -> new UpgradeItem(upgrade, properties), new Item.Properties().stacksTo(1)));
 		}
 		for (String name : MATERIAL_NAMES) {
-			MATERIALS.put(name, AWItems.registerItem(name, new Item.Properties()));
+			MATERIALS.put(name, AWItems.registerItem(name, properties -> new DescribedItem(properties, "tooltip.ancientwarfare.vehicle.component"), new Item.Properties()));
 		}
 		for (String name : AMMO_MATERIAL_NAMES) {
-			MATERIALS.put(name, AWItems.registerItem(name, new Item.Properties()));
+			MATERIALS.put(name, AWItems.registerItem(name, properties -> new DescribedItem(properties, "tooltip.ancientwarfare.vehicle.ammo_material"), new Item.Properties()));
 		}
 	}
 
@@ -138,7 +140,9 @@ public final class VehicleItems {
 				}
 				vehicle.setOwner(Ownership.of(player));
 				if (!player.hasInfiniteMaterials()) {
-					vehicle.startSetup();
+					if (AWConfig.vehicleSetupTime) {
+						vehicle.startSetup();
+					}
 				}
 				serverLevel.addFreshEntity(vehicle);
 				stack.consume(1, player);
@@ -194,6 +198,7 @@ public final class VehicleItems {
 
 		@Override
 		public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
+			ammo.description().ifPresent(line -> lines.accept(line.withStyle(ChatFormatting.GRAY)));
 			lines.accept(tooltip("ammo_weight", ammo.weight));
 			lines.accept(tooltip("ammo_damage", Math.round(ammo.projectile().damage)));
 			lines.accept(tooltip(ammo.isFor(VehicleType.Weapon.CATAPULT) ? "for_catapult" : ammo.isFor(VehicleType.Weapon.BALLISTA) ? "for_ballista" : ammo.isFor(VehicleType.Weapon.CANNON) ? "for_cannon" : "for_hwacha"));
@@ -226,6 +231,7 @@ public final class VehicleItems {
 		@Override
 		public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 			lines.accept(tooltip(upgrade.itemName().replace("vehicle_", "")));
+			lines.accept(tooltip("upgrade"));
 		}
 	}
 }

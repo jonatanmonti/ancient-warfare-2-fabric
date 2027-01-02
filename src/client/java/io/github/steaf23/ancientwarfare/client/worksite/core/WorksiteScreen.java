@@ -37,9 +37,12 @@ public class WorksiteScreen extends ExtendedScreen<WorksiteMenu> {
 	}
 
 	private void addButton(String name, Supplier<Screen> screen) {
-		addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.worksite." + name), _ -> minecraft.setScreenAndShow(screen.get()))
-				.bounds(nextButtonX, topPos + menu.getHeight(), 54, BUTTON_HEIGHT).build());
-		nextButtonX += 55;
+		Component text = Component.translatable("gui.ancientwarfare.worksite." + name);
+		// As wide as its text, so that the three fit next to each other in every language.
+		int width = Math.max(30, font.width(text) + 8);
+		addRenderableWidget(Button.builder(text, _ -> minecraft.setScreenAndShow(screen.get()))
+				.bounds(nextButtonX, topPos + menu.getHeight(), width, BUTTON_HEIGHT).build());
+		nextButtonX += width + 1;
 	}
 
 	@Override

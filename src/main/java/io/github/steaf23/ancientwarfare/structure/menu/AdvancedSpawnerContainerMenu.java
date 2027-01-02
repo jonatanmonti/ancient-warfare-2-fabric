@@ -31,7 +31,7 @@ public class AdvancedSpawnerContainerMenu extends ExtendedContainerMenu {
 	// Server constructor
 	public AdvancedSpawnerContainerMenu(int syncId, Inventory playerInventory, AdvancedSpawnerBlockEntity be) {
 		super(AWContainerMenus.ADVANCED_SPAWNER, syncId, playerInventory);
-		this.settingsBuilder = AdvancedSpawnerSettings.builderOf(be.logic().settings());
+		this.settingsBuilder = AdvancedSpawnerSettings.builderOf(be.logic().remaining());
 		this.spawnerBlockEntity = be;
 	}
 

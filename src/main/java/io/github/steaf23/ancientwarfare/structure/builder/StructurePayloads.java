@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.structure.builder;
 
+import io.github.steaf23.ancientwarfare.structure.loot.LootSettings;
+import net.minecraft.resources.ResourceKey;
 import io.github.steaf23.ancientwarfare.structure.town.TownBuilderItem;
 import io.github.steaf23.ancientwarfare.structure.town.TownTemplate;
 import io.github.steaf23.ancientwarfare.structure.town.TownLibrary;
@@ -120,6 +122,30 @@ public final class StructurePayloads {
 		}
 	}
 
+	/** Shows the settings of the item that places loot. */
+	public record OpenLootPlacer(List<Identifier> tables) implements CustomPacketPayload {
+		public static final Type<OpenLootPlacer> ID = new Type<>(AncientWarfare.id("open_loot_placer"));
+		public static final StreamCodec<ByteBuf, OpenLootPlacer> CODEC = Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()).map(OpenLootPlacer::new, OpenLootPlacer::tables);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return ID;
+		}
+	}
+
+	public record SaveLootPlacer(LootSettings settings, Identifier container) implements CustomPacketPayload {
+		public static final Type<SaveLootPlacer> ID = new Type<>(AncientWarfare.id("save_loot_placer"));
+		public static final StreamCodec<ByteBuf, SaveLootPlacer> CODEC = StreamCodec.composite(
+				ByteBufCodecs.fromCodec(LootSettings.CODEC), SaveLootPlacer::settings,
+				Identifier.STREAM_CODEC, SaveLootPlacer::container,
+				SaveLootPlacer::new);
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return ID;
+		}
+	}
+
 	/** What a drafting station does right now. */
 	public record DraftingStatus(int containerId, String name, boolean started, int total, List<BuildMaterials.Material> missing) implements CustomPacketPayload {
 		public static final Type<DraftingStatus> ID = new Type<>(AncientWarfare.id("drafting_status"));
@@ -142,6 +168,9 @@ public final class StructurePayloads {
 		PayloadTypeRegistry.clientboundPlay().register(StructureList.ID, StructureList.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(OpenScanner.ID, OpenScanner.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(DraftingStatus.ID, DraftingStatus.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(OpenLootPlacer.ID, OpenLootPlacer.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(SaveLootPlacer.ID, SaveLootPlacer.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(SaveLootPlacer.ID, (payload, context) -> LootPlacerItem.save(context.player(), payload.settings(), payload.container()));
 		PayloadTypeRegistry.serverboundPlay().register(RequestList.ID, RequestList.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Choose.ID, Choose.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SaveScan.ID, SaveScan.CODEC);
@@ -199,10 +228,9 @@ public final class StructurePayloads {
 	}
 
 	/** Every loot table, for the item that places loot. */
-	public static void sendLootTables(ServerPlayer player) {
-		ServerPlayNetworking.send(player, new StructureList(player.level().getServer().reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE).listElementIds()
-				.filter(key -> !key.identifier().getPath().startsWith("blocks/") && !key.identifier().getPath().startsWith("entities/"))
-				.map(key -> new Entry(key.identifier(), key.identifier().toString())).toList()));
+	public static void openLootPlacer(ServerPlayer player) {
+		ServerPlayNetworking.send(player, new OpenLootPlacer(player.level().getServer().reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE).listElementIds()
+				.map(ResourceKey::identifier).filter(id -> !id.getPath().startsWith("blocks/") && !id.getPath().startsWith("entities/")).toList()));
 	}
 
 	static void sendList(ServerPlayer player, boolean onlySurvival) {
@@ -219,11 +247,6 @@ public final class StructurePayloads {
 		TownTemplate town = TownLibrary.get(id);
 		if (town != null && player.isCreative() && held.is(AWItems.TOWN_BUILDER)) {
 			held.set(AWComponents.TOWN_PLAN, new TownBuilderItem.Plan(id, town.name(), town.selection().maxSize()));
-			return;
-		}
-		ItemStack looting = player.getMainHandItem().is(AWItems.LOOT_PLACER) ? player.getMainHandItem() : player.getOffhandItem();
-		if (player.isCreative() && looting.is(AWItems.LOOT_PLACER)) {
-			LootPlacerItem.choose(looting, id);
 			return;
 		}
 		StructureHeader header = StructureLibrary.header(id);

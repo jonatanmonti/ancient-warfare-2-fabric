@@ -2,7 +2,6 @@ package io.github.steaf23.ancientwarfare.automation.warehouse;
 
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.MenuHelper;
-import io.github.steaf23.ancientwarfare.core.menu.sync.DataApplier;
 import io.github.steaf23.ancientwarfare.core.registry.AWContainerMenus;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -35,11 +34,6 @@ public class WarehouseInterfaceMenu extends FilterMenu {
 		}
 		addStandardInventorySlots(playerInv, 8, 96);
 		addFilterSlots(SIZE, 8, 29, 18, 0);
-	}
-
-	@Override
-	public @Nullable DataApplier<?, ?> getDataApplier(String key) {
-		return null;
 	}
 
 	@Override

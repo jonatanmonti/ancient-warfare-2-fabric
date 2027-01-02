@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 
 /**
  * Heals everyone who is not an enemy, players and npcs first.
@@ -16,16 +18,22 @@ import java.util.function.BooleanSupplier;
 public class HealGoal extends NpcGoal<BaseNpc> {
 
 	private static final int DELAY = 20;
-	private static final float AMOUNT = 0.5f;
 
 	private final BooleanSupplier isMedic;
+	private final DoubleSupplier amount;
 	private int searchDelay;
 	private int healDelay;
 	private @Nullable LivingEntity patient;
 
-	public HealGoal(BaseNpc npc, BooleanSupplier isMedic) {
+	public HealGoal(BaseNpc npc, BooleanSupplier isMedic, DoubleSupplier amount) {
 		super(npc);
 		this.isMedic = isMedic;
+		this.amount = amount;
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.WORK;
 	}
 
 	@Override
@@ -62,7 +70,7 @@ public class HealGoal extends NpcGoal<BaseNpc> {
 		if (--healDelay <= 0) {
 			healDelay = DELAY;
 			npc.swingForAttack(InteractionHand.MAIN_HAND);
-			patient.heal(AMOUNT);
+			patient.heal((float) amount.getAsDouble());
 		}
 	}
 }

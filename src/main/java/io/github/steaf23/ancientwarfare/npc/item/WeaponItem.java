@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.npc.item;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,6 +36,12 @@ public class WeaponItem extends Item {
 	public WeaponItem(Properties properties, Effect effect) {
 		super(properties);
 		this.effect = effect;
+	}
+
+	/** A weapon that throws its targets away already can't do it better. */
+	@Override
+	public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+		return !(effect == Effect.KNOCKBACK && enchantment.is(Enchantments.KNOCKBACK)) && super.canBeEnchantedWith(stack, enchantment, context);
 	}
 
 	@Override

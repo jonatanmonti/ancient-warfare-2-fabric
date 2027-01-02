@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.BedBlock;
@@ -16,21 +17,35 @@ public class HomeGoal extends NpcGoal<PlayerOwnedNpc> {
 	private static final int BED_SEARCH_TIME = 40;
 
 	private final double maxDistance;
-	private final double maxDistanceAtNight;
+	private final double leash;
 	private int bedDelay;
 	private @Nullable BlockPos bed;
 	private boolean arrived;
 
-	public HomeGoal(PlayerOwnedNpc npc, double maxDistance, double maxDistanceAtNight) {
+	/**
+	 * @param maxDistance how far away it goes during the day
+	 * @param leash how close it comes back then
+	 */
+	public HomeGoal(PlayerOwnedNpc npc, double maxDistance, double leash) {
 		super(npc);
 		this.maxDistance = maxDistance;
-		this.maxDistanceAtNight = maxDistanceAtNight;
+		this.leash = leash;
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.HOME;
+	}
+
+	@Override
+	public int getTaskMask() {
+		return super.getTaskMask() | (npc.shouldSleep() ? NpcTask.SLEEP.mask() : 0) | (npc.isWaitingForRain() ? NpcTask.RAIN.mask() : 0);
 	}
 
 	@Override
 	public boolean canUse() {
 		BlockPos home = npc.getHome().getPosition();
-		return home != null && (npc.shouldBeAtHome() || !isNear(home, npc.shouldSleep() ? maxDistanceAtNight : maxDistance));
+		return home != null && (npc.shouldBeAtHome() || !isNear(home, maxDistance));
 	}
 
 	@Override
@@ -61,7 +76,7 @@ public class HomeGoal extends NpcGoal<PlayerOwnedNpc> {
 			return;
 		}
 		if (!arrived) {
-			if (isNear(home, ACTION_RANGE)) {
+			if (isNear(home, npc.shouldBeAtHome() ? ACTION_RANGE : leash)) {
 				arrived = true;
 				stopMoving();
 			} else {

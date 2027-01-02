@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.gate;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.serialization.Codec;
 import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
 import net.minecraft.sounds.SoundEvent;
@@ -7,25 +8,26 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.StringRepresentable;
 
 public enum GateType implements StringRepresentable {
-	VERTICAL_WOODEN("vertical_wooden", Motion.RISE, true),
-	VERTICAL_IRON("vertical_iron", Motion.RISE, false),
-	SINGLE_WOOD("single_wood", Motion.SLIDE, true),
-	SINGLE_IRON("single_iron", Motion.SLIDE, false),
-	DOUBLE_WOOD("double_wood", Motion.SPLIT, true),
-	DOUBLE_IRON("double_iron", Motion.SPLIT, false),
-	DRAWBRIDGE("drawbridge", Motion.ROTATE, true);
+	VERTICAL_WOODEN("vertical_wooden", Motion.RISE, true, AWConfig.gateVerticalWoodenHealth),
+	VERTICAL_IRON("vertical_iron", Motion.RISE, false, AWConfig.gateVerticalIronHealth),
+	SINGLE_WOOD("single_wood", Motion.SLIDE, true, AWConfig.gateSingleWoodHealth),
+	SINGLE_IRON("single_iron", Motion.SLIDE, false, AWConfig.gateSingleIronHealth),
+	DOUBLE_WOOD("double_wood", Motion.SPLIT, true, AWConfig.gateDoubleWoodHealth),
+	DOUBLE_IRON("double_iron", Motion.SPLIT, false, AWConfig.gateDoubleIronHealth),
+	DRAWBRIDGE("drawbridge", Motion.ROTATE, true, AWConfig.drawbridgeHealth);
 
 	public static final Codec<GateType> CODEC = StringRepresentable.fromEnum(GateType::values);
-	public static final int MAX_HEALTH = 80;
 
 	private final String id;
 	private final Motion motion;
 	private final boolean wooden;
+	private final int maxHealth;
 
-	GateType(String id, Motion motion, boolean wooden) {
+	GateType(String id, Motion motion, boolean wooden, int maxHealth) {
 		this.id = id;
 		this.motion = motion;
 		this.wooden = wooden;
+		this.maxHealth = maxHealth;
 	}
 
 	/** How it gets out of the way. */
@@ -36,6 +38,10 @@ public enum GateType implements StringRepresentable {
 	@Override
 	public String getSerializedName() {
 		return id;
+	}
+
+	public int maxHealth() {
+		return maxHealth;
 	}
 
 	public Motion motion() {

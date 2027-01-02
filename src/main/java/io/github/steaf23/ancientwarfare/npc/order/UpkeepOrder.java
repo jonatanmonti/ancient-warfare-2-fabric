@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.npc.order;
 
+import io.github.steaf23.ancientwarfare.npc.block.entity.TownHallBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.BlockPos;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.upkeep.NpcUpkeep;
@@ -34,10 +38,15 @@ public record UpkeepOrder(Optional<GlobalPos> pos, Direction side, int amount) i
 
 	@Override
 	public @Nullable UpkeepOrder with(Level level, GlobalPos newPos, Direction newSide) {
-		if (!(level.getBlockEntity(newPos.pos()) instanceof Container)) {
+		if (!canEatAt(level, newPos.pos())) {
 			return null;
 		}
 		return new UpkeepOrder(Optional.of(newPos), Direction.DOWN, NpcUpkeep.DEFAULT_AMOUNT);
+	}
+
+	public static boolean canEatAt(Level level, BlockPos pos) {
+		BlockEntity blockEntity = level.getBlockEntity(pos);
+		return AWConfig.npcEatsOnlyAtTownHalls ? blockEntity instanceof TownHallBlockEntity : blockEntity instanceof Container;
 	}
 
 	@Override

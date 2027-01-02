@@ -1,5 +1,10 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import io.github.steaf23.ancientwarfare.npc.faction.Faction;
+import io.github.steaf23.ancientwarfare.core.registry.AWResources;
+import io.github.steaf23.ancientwarfare.npc.faction.FactionReputation;
+import io.github.steaf23.ancientwarfare.npc.faction.FactionNpcData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,8 +24,10 @@ import java.util.Set;
 
 public class AdvancedSpawnerLogic {
 
+	private static final int MIN_DELAY = 10;
+	private static final int TOO_BRIGHT = 8;
+
 	public int ticksUntilNextAttempt;
-	public String factionName= "";
 
 	public boolean powered = false;
 
@@ -49,18 +56,31 @@ public class AdvancedSpawnerLogic {
 		return settings;
 	}
 
+	/** The settings with what is left to spawn. */
+	public AdvancedSpawnerSettings remaining() {
+		return AdvancedSpawnerSettings.builderOf(settings).groups(groupsToSpawn.stream().map(SpawnerSpawnGroup::save).toList()).build();
+	}
+
 	void update(ServerLevel world, BlockPos pos, BlockState state) {
 		if (!settings.redstoneSensitive()) {
-			updateNormally(world, pos, state);
+			updateNormally(world, pos);
 		} else {
-			updateRedstoneAware(world, pos, state);
+			boolean wasPowered = powered;
+			powered = world.hasNeighborSignal(pos);
+			if (settings.redstonePulse()) {
+				if (!wasPowered && powered) {
+					trySpawnEntities(world, pos);
+				}
+			} else if (powered) {
+				updateNormally(world, pos);
+			}
 		}
 		if (groupsToSpawn.isEmpty()) {
 			world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 		}
 	}
 
-	void updateNormally(ServerLevel level, BlockPos pos, BlockState state) {
+	private void updateNormally(ServerLevel level, BlockPos pos) {
 		if (ticksUntilNextAttempt > 0) {
 			ticksUntilNextAttempt--;
 		}
@@ -70,117 +90,82 @@ public class AdvancedSpawnerLogic {
 		}
 	}
 
-	int getNewSpawnDelay(ServerLevel level) {
-		int delayRange = settings.maxDelayTicks() - settings.minDelayTicks();
-		return settings.minDelayTicks() + (delayRange <= 0 ? 0 : level.getRandom().nextInt(delayRange));
+	private int getNewSpawnDelay(ServerLevel level) {
+		int shortest = Math.max(MIN_DELAY, settings.minDelayTicks());
+		int delayRange = settings.maxDelayTicks() - shortest;
+		return shortest + (delayRange <= 0 ? 0 : level.getRandom().nextInt(delayRange));
 	}
 
-	void updateRedstoneAware(ServerLevel world, BlockPos pos, BlockState state) {
-		boolean wasPowered = powered;
-		powered = world.hasNeighborSignal(pos);
-
-		boolean shouldTrigger = !wasPowered && powered;
-		if (settings.redstoneSensitive() && !shouldTrigger) {
+	private void trySpawnEntities(ServerLevel world, BlockPos pos) {
+		if (groupsToSpawn.isEmpty() || !canSpawnEntities(world, pos)) {
 			return;
 		}
-
-		updateNormally(world, pos, state);
-	}
-
-	void trySpawnEntities(ServerLevel world, BlockPos pos) {
-		if (!canSpawnEntities(world, pos)) {
-			return;
-		}
-
-		int totalWeight = 0;
-		for (SpawnerSpawnGroup group : this.groupsToSpawn)//count total weights
-		{
-			totalWeight += group.getWeight();
-		}
-		int rand = totalWeight == 0 ? 0 : world.getRandom().nextInt(totalWeight);//select an object
-		int check = 0;
-		SpawnerSpawnGroup toSpawn = null;
-		int index = 0;
-		for (SpawnerSpawnGroup group : this.groupsToSpawn)//iterate to find selected object
-		{
-			check += group.getWeight();
-			if (rand < check)//object found, break
-			{
+		int totalWeight = groupsToSpawn.stream().mapToInt(SpawnerSpawnGroup::getWeight).sum();
+		int chosen = world.getRandom().nextInt(totalWeight);
+		SpawnerSpawnGroup toSpawn = groupsToSpawn.getLast();
+		for (SpawnerSpawnGroup group : groupsToSpawn) {
+			chosen -= group.getWeight();
+			if (chosen < 0) {
 				toSpawn = group;
 				break;
 			}
-			index++;
 		}
-
-		if (toSpawn != null) {
-			toSpawn.spawnEntities(world, pos, index, settings.spawnYOffset(), settings.spawnRange());
-			if (toSpawn.shouldRemove()) {
-				groupsToSpawn.remove(toSpawn);
-			}
+		toSpawn.spawnEntities(world, pos.above(settings.spawnYOffset()), settings.spawnRange(), settings.isOneShot() ? new SpawnerRespawn(pos, settings) : null);
+		if (toSpawn.shouldRemove()) {
+			groupsToSpawn.remove(toSpawn);
 		}
+		// How many are left has to be known the next time that the world is opened.
+		world.blockEntityChanged(pos);
 	}
 
 	private boolean canSpawnEntities(ServerLevel world, BlockPos spawnerPos) {
-		if (settings.lightSensitive() && world.getMaxLocalRawBrightness(spawnerPos) <= 0) {
+		if (settings.lightSensitive() && world.getMaxLocalRawBrightness(spawnerPos) >= TOO_BRIGHT) {
 			return false;
 		}
-
-		if (!checkPlayerConditions(world, spawnerPos)) {
-			return false;
-		}
-
-		if (!checkNearbyMobs(world, spawnerPos)) {
-			return false;
-		}
-
-		return true;
+		return checkPlayerConditions(world, spawnerPos) && checkNearbyMobs(world, spawnerPos);
 	}
 
 	/**
-	 * @return true when any survival player in the world is within range of the given position
+	 * @return true when there is a player to fight near the given position. The guards of a faction don't keep coming for its friends.
 	 */
 	private boolean checkPlayerConditions(ServerLevel world, BlockPos pos) {
-		Collection<Player> nearbyPlayers = getPlayersWithinRange(world, pos);
-		if (nearbyPlayers.isEmpty()) {
+		if (settings.playerRange() <= 0) {
 			return false;
 		}
-
-		// TODO: re-add faction check!
-		for (Player player : nearbyPlayers) {
-			if ((settings.debugMode() || (!player.isCreative() && !player.isSpectator()))) {
+		AABB area = new AABB(pos).inflate(settings.playerRange());
+		for (ServerPlayer player : world.players()) {
+			if (player.getBoundingBox().intersects(area) && (settings.debugMode() || !player.isCreative() && !player.isSpectator()) && !isFriend(world, player)) {
 				return true;
 			}
 		}
 		return false;
 	}
 
-	private Collection<Player> getPlayersWithinRange(ServerLevel world, BlockPos pos) {
-		Set<Player> players = new HashSet<>();
-		for (Player player : world.players()) {
-			if (pos.closerThan(player.blockPosition(), settings.playerRange())) {
-				players.add(player);
-			}
+	private boolean isFriend(ServerLevel world, ServerPlayer player) {
+		if (settings.isOneShot()) {
+			return false;
 		}
-
-		return players;
+		FactionNpcData npc = settings.onlyNpc().map(AWResources::npc).orElse(null);
+		Faction faction = npc == null || npc.faction() == null ? null : AWResources.faction(npc.faction().identifier());
+		return faction != null && FactionReputation.getWithTeam(world.getServer(), player.getUUID(), faction) >= 0;
 	}
 
 	private boolean checkNearbyMobs(ServerLevel world, BlockPos pos) {
-		if (settings.maximumAllowedNearbyEntities() >= 0 && settings.mobRange() >= 0) {
-			int count = world.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(settings.mobRange()), (e) -> true).size();
-			// AncientWarfareStructure.LOG.debug("skipping spawning because of too many nearby entities");
-			return count <= settings.maximumAllowedNearbyEntities();
+		if (settings.maximumAllowedNearbyEntities() <= 0 || settings.mobRange() <= 0) {
+			return true;
 		}
-		return false;
+		return world.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(settings.mobRange())).size() < settings.maximumAllowedNearbyEntities();
 	}
 
 	public void readData(ValueInput reader) {
 		setSettings(reader.read("settings", AdvancedSpawnerSettings.CODEC).orElse(AdvancedSpawnerSettings.builder().build()));
 		ticksUntilNextAttempt = reader.getIntOr("ticks_until_next_attempt", ticksUntilNextAttempt);
+		powered = reader.getBooleanOr("powered", false);
 	}
 
 	public void writeData(ValueOutput writer) {
-		writer.store("settings", AdvancedSpawnerSettings.CODEC, settings);
+		writer.store("settings", AdvancedSpawnerSettings.CODEC, remaining());
+		writer.putBoolean("powered", powered);
 		writer.putInt("ticks_until_next_attempt", ticksUntilNextAttempt);
 	}
 

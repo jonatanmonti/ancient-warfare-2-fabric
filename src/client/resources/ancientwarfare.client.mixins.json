@@ -4,7 +4,8 @@
   "package": "io.github.steaf23.ancientwarfare.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "HumanoidMobRendererMixin"
+    "HumanoidMobRendererMixin",
+    "MouseHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

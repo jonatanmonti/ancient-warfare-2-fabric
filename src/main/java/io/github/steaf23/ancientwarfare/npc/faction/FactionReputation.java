@@ -43,12 +43,20 @@ public class FactionReputation extends SavedData {
 
 	/** Without looking at the team of the player. */
 	public int get(UUID player, Faction faction) {
+		if (!faction.reputationCanChange()) {
+			return faction.defaultReputation();
+		}
 		return players.getOrDefault(player, Map.of()).getOrDefault(faction.id(), faction.defaultReputation());
 	}
 
-	public void set(UUID player, Faction faction, int reputation) {
+	/** Returns false when the faction never changes its mind. */
+	public boolean set(UUID player, Faction faction, int reputation) {
+		if (!faction.reputationCanChange()) {
+			return false;
+		}
 		players.computeIfAbsent(player, _ -> new HashMap<>()).put(faction.id(), reputation);
 		setDirty();
+		return true;
 	}
 
 	/** Changes the reputation of a player after they did something, by as much as the faction cares about it. */

@@ -13,8 +13,6 @@ import java.util.Map;
  */
 public class NpcLevels {
 
-	public static final int MAX_LEVEL = 10;
-
 	private record Entry(int xp, int level) {
 		private static final Entry NONE = new Entry(0, 0);
 		private static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -37,19 +35,19 @@ public class NpcLevels {
 	}
 
 	/** Returns whether a level was gained. */
-	public boolean add(String type, int amount) {
+	public boolean add(String type, int amount, int maxLevel) {
 		Entry oldBase = base;
 		Entry old = types.getOrDefault(type, Entry.NONE);
-		Entry updated = gain(old, amount, 1);
+		Entry updated = gain(old, amount, 1, maxLevel);
 		types.put(type, updated);
-		base = gain(base, amount, 0);
+		base = gain(base, amount, 0, maxLevel);
 		return updated.level != old.level || base.level != oldBase.level;
 	}
 
-	private static Entry gain(Entry entry, int amount, int offset) {
+	private static Entry gain(Entry entry, int amount, int offset, int maxLevel) {
 		int xp = entry.xp + amount;
 		int level = entry.level;
-		while (level < MAX_LEVEL && xp >= xpToLevel(level + offset)) {
+		while (level < maxLevel && xp >= xpToLevel(level + offset)) {
 			xp -= xpToLevel(level + offset);
 			level++;
 		}

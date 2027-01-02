@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ImplementedContainer;
@@ -41,7 +42,6 @@ import java.util.Optional;
 public class StirlingGeneratorBlockEntity extends SingleCellBlockEntity implements ImplementedContainer, BlockEntityMenuProvider {
 
 	public static final int MAX_ENERGY = 1600;
-	private static final double OUTPUT = 1;
 
 	private final NonNullList<ItemStack> fuel = NonNullList.withSize(1, ItemStack.EMPTY);
 	private int burnTime = 0;
@@ -59,7 +59,7 @@ public class StirlingGeneratorBlockEntity extends SingleCellBlockEntity implemen
 	protected void update(ServerLevel level) {
 		if (burnTime > 0) {
 			burnTime--;
-			cell.setEnergy(cell.getEnergy() + OUTPUT);
+			cell.setEnergy(cell.getEnergy() + AWConfig.stirlingOutput);
 			setChanged();
 		} else if (cell.getRoom() >= 1 && isFuel(getItem(0))) {
 			ItemStack stack = getItem(0);

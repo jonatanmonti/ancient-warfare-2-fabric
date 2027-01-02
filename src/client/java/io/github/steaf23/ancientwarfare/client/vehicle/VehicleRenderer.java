@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.vehicle;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
@@ -24,6 +25,7 @@ import java.util.Map;
 public class VehicleRenderer extends EntityRenderer<WarVehicle, VehicleRenderer.State> {
 	private static final float GIANT_SCALE = 2.5f;
 	private static final float HURT_TICKS = 20;
+	private static final double NAME_DISTANCE = 64;
 
 	private final Map<VehicleType, VehicleModel> models = new EnumMap<>(VehicleType.class);
 
@@ -36,6 +38,7 @@ public class VehicleRenderer extends EntityRenderer<WarVehicle, VehicleRenderer.
 		float wheels;
 		double speed;
 		boolean isRidden;
+		boolean isHidden;
 		float angle;
 		float string;
 		float crank;
@@ -84,6 +87,8 @@ public class VehicleRenderer extends EntityRenderer<WarVehicle, VehicleRenderer.
 		state.wheels = vehicle.wheels(partialTick);
 		state.speed = vehicle.visibleSpeed();
 		state.isRidden = vehicle.isVehicle();
+		Minecraft minecraft = Minecraft.getInstance();
+		state.isHidden = !AWConfig.renderOwnVehicle && minecraft.options.getCameraType().isFirstPerson() && minecraft.player != null && vehicle.hasPassenger(minecraft.player);
 		state.angle = vehicle.weapon().angle(partialTick);
 		state.string = vehicle.weapon().string(partialTick);
 		state.crank = vehicle.weapon().crank(partialTick);
@@ -93,11 +98,14 @@ public class VehicleRenderer extends EntityRenderer<WarVehicle, VehicleRenderer.
 
 	@Override
 	protected boolean shouldShowName(WarVehicle vehicle, double distance) {
-		return entityRenderDispatcher.crosshairPickEntity == vehicle && !vehicle.hasPassenger(Minecraft.getInstance().player);
+		return AWConfig.renderVehicleNames && distance < NAME_DISTANCE * NAME_DISTANCE && !vehicle.hasPassenger(Minecraft.getInstance().player);
 	}
 
 	@Override
 	protected Component getNameTag(WarVehicle vehicle) {
+		if (!AWConfig.renderVehicleHealth) {
+			return vehicle.getName();
+		}
 		return Component.translatable("gui.ancientwarfare.vehicle.name", vehicle.getName(), Math.round(vehicle.getHealth()), Math.round(vehicle.stats().maxHealth()));
 	}
 
@@ -110,6 +118,9 @@ public class VehicleRenderer extends EntityRenderer<WarVehicle, VehicleRenderer.
 	@Override
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		super.submit(state, pose, collector, camera);
+		if (state.isHidden) {
+			return;
+		}
 		pose.pushPose();
 		pose.rotateDegrees(Axis.YP, 180 - state.yRot);
 		float scale = state.type == VehicleType.TREBUCHET_GIANT ? GIANT_SCALE : 1;

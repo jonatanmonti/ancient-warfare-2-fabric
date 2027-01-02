@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.structure.protection;
 
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
 import io.github.steaf23.ancientwarfare.core.util.Ownership;
@@ -38,10 +42,16 @@ public class ProtectionFlagBlockEntity extends FactionBannerBlockEntity {
 		return owner == null || !Ownership.isFriend(owner, player);
 	}
 
-	/** The colors of the faction are gone once it was claimed. */
+	/** It still belongs to whoever claimed it. */
 	@Override
-	public @Nullable ResourceKey<Faction> getFactionKey() {
-		return owner == null ? super.getFactionKey() : null;
+	public ItemStack getItem() {
+		ItemStack stack = super.getItem();
+		if (owner != null) {
+			CompoundTag data = new CompoundTag();
+			data.store("owner", NameAndId.CODEC, owner);
+			stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(getType(), data));
+		}
+		return stack;
 	}
 
 	void claim(ServerLevel level, ServerPlayer player) {

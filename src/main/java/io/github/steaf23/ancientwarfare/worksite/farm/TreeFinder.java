@@ -23,7 +23,7 @@ import java.util.function.Predicate;
 class TreeFinder {
 
 	/** How far a tree can reach from where the search started. */
-	private static final int MAX_DISTANCE = 16;
+	private static final int MAX_DISTANCE = 15;
 	/** Logs this close to the trunk are part of it, instead of being a branch. */
 	private static final int TRUNK_DISTANCE = 1;
 
@@ -46,7 +46,16 @@ class TreeFinder {
 		if (trunk.is(Blocks.OAK_LOG) || trunk.is(Blocks.BIRCH_LOG)) {
 			return 3;
 		}
+		if (trunk.is(Blocks.ACACIA_LOG) || trunk.is(Blocks.DARK_OAK_LOG)) {
+			return 4;
+		}
 		return trunk.is(Blocks.JUNGLE_LOG) ? 6 : 5;
+	}
+
+	/** The trees that the original knew are only searched upwards. Others have leaves, roots or caps that hang down, for those it looked in all directions. */
+	private static boolean hangsDown(BlockState trunk) {
+		return !(trunk.is(Blocks.OAK_LOG) || trunk.is(Blocks.BIRCH_LOG) || trunk.is(Blocks.SPRUCE_LOG) || trunk.is(Blocks.JUNGLE_LOG) || trunk.is(Blocks.ACACIA_LOG) || trunk.is(Blocks.DARK_OAK_LOG)
+				|| trunk.is(Blocks.CHORUS_PLANT) || trunk.is(Blocks.CHORUS_FLOWER));
 	}
 
 	/** Trees of another kind can stand close by, so only leaves that belong to the wood count, as far as that can be known. */
@@ -74,6 +83,7 @@ class TreeFinder {
 		boolean chorus = first.is(Blocks.CHORUS_PLANT) || first.is(Blocks.CHORUS_FLOWER);
 		Predicate<BlockState> isOwnLeaf = getLeafTest(first);
 		int leafDistance = getLeafDistance(first);
+		boolean hangsDown = hangsDown(first);
 		int minX = start.getX();
 		int maxX = start.getX();
 		int minZ = start.getZ();
@@ -83,7 +93,10 @@ class TreeFinder {
 		tree.trunks.add(start);
 		while (!open.isEmpty()) {
 			BlockPos current = open.remove();
-			for (BlockPos next : BlockPos.betweenClosed(current.offset(-1, 0, -1), current.offset(1, 1, 1))) {
+			// Azaleas have the wood of an oak.
+			BlockState here = level.getBlockState(current);
+			int down = hangsDown || here.is(Blocks.AZALEA_LEAVES) || here.is(Blocks.FLOWERING_AZALEA_LEAVES) ? -1 : 0;
+			for (BlockPos next : BlockPos.betweenClosed(current.offset(-1, down, -1), current.offset(1, 1, 1))) {
 				BlockPos pos = next.immutable();
 				if (!seen.add(pos) || Math.abs(pos.getX() - start.getX()) > MAX_DISTANCE || Math.abs(pos.getZ() - start.getZ()) > MAX_DISTANCE || !level.isLoaded(pos)) {
 					continue;

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.warehouse;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
@@ -30,7 +31,7 @@ import java.util.Arrays;
 /**
  * Shows how many of a few kinds of items there are in the warehouse that it hangs in, or on.
  */
-public class StockViewerBlockEntity extends WarehousePartBlockEntity implements BlockEntityMenuProvider, FilterHolder {
+public class StockViewerBlockEntity extends WarehousePartBlockEntity implements BlockEntityMenuProvider, FilterHolder, OwnedBlockEntity {
 
 	public static final int FILTER_COUNT = 4;
 	private static final int UPDATE_TIME = 10;
@@ -50,6 +51,11 @@ public class StockViewerBlockEntity extends WarehousePartBlockEntity implements 
 	public boolean fitsIn(BoundedArea area) {
 		// On the outside of a wall is good too.
 		return super.fitsIn(new BoundedArea(area.min().offset(-1, 0, -1), area.max().offset(1, 0, 1)));
+	}
+
+	@Override
+	public boolean isLocked() {
+		return true;
 	}
 
 	public int getCount(int filter) {

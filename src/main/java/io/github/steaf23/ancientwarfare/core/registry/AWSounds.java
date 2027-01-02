@@ -55,7 +55,7 @@ public class AWSounds {
 
 	public static final SoundType URN = new SoundType(1.0f, 1.0f, URN_BREAK, SoundEvents.DECORATED_POT_STEP, SoundEvents.DECORATED_POT_PLACE, SoundEvents.DECORATED_POT_HIT, SoundEvents.DECORATED_POT_FALL);
 
-	private static SoundEvent registerSound(String id) {
+	public static SoundEvent registerSound(String id) {
 		Identifier identifier = AncientWarfare.id(id);
 		return Registry.register(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
 	}

@@ -6,6 +6,10 @@
   "mixins": [
     "BlockStateBaseMixin",
     "ItemStackMixin",
+    "LootTableHolderMixin",
+    "LootTableMixin",
+    "MobAccessor",
+    "NearestAttackableTargetGoalAccessor",
     "ServerGamePacketListenerImplMixin",
     "SpawnPlacementsMixin",
     "TreeFeatureMixin"

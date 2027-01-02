@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.vehicle;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
@@ -128,7 +129,7 @@ public enum VehicleType implements StringRepresentable {
 		upgradeSlots = builder.upgradeSlots;
 		storageSlots = builder.storageSlots;
 		maxAmmoWeight = builder.maxAmmoWeight;
-		health = builder.health;
+		health = AWConfig.number(AWConfig.vehicleHealth, getSerializedName(), builder.health);
 		floats = builder.floats;
 	}
 

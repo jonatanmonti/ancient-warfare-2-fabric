@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
+import io.github.steaf23.ancientwarfare.structure.block.factionbanner.FactionBannerItem;
+import io.github.steaf23.ancientwarfare.core.item.DescribedItem;
+import net.minecraft.world.food.FoodProperties;
 import io.github.steaf23.ancientwarfare.core.manual.ManualItem;
 import io.github.steaf23.ancientwarfare.structure.item.ConstructionToolItem;
 import io.github.steaf23.ancientwarfare.structure.item.LootPlacerItem;
@@ -136,8 +139,8 @@ public class AWItems {
 	public static final OrderItem<UpkeepOrder> UPKEEP_ORDER = registerItem("upkeep_order", p -> new OrderItem<>(p, AWComponents.UPKEEP_ORDER, UpkeepOrder.EMPTY), new Item.Properties().stacksTo(1));
 	public static final OrderItem<RoutingOrder> ROUTING_ORDER = registerItem("routing_order", p -> new OrderItem<>(p, AWComponents.ROUTING_ORDER, RoutingOrder.EMPTY), new Item.Properties().stacksTo(1));
 	public static final OrderItem<TradeOrder> TRADE_ORDER = registerItem("trade_order", p -> new OrderItem<>(p, AWComponents.TRADE_ORDER, TradeOrder.EMPTY), new Item.Properties().stacksTo(1));
-	/** An ingredient of every npc. */
-	public static final Item FOOD_BUNDLE = registerItem("food_bundle", new Item.Properties());
+	/** An ingredient of every npc, and a whole meal. */
+	public static final Item FOOD_BUNDLE = registerItem("food_bundle", new Item.Properties().food(new FoodProperties.Builder().nutrition(15).saturationModifier(1).build()));
 
 	/** Weapons of every material, in the order of WEAPON_MATERIALS. */
 	public static final List<Item> SPEARS = registerWeapons("spear", 2, -3, 4.2f);
@@ -148,7 +151,7 @@ public class AWItems {
 	public static final Item ICE_SPEAR = registerItem("ice_spear", p -> new WeaponItem(p, WeaponItem.Effect.FREEZE), weaponProperties(ToolMaterial.DIAMOND, 2, -3, 4.2f).rarity(Rarity.RARE));
 	public static final Item GIANT_CLUB = registerItem("giant_club", p -> new WeaponItem(p, WeaponItem.Effect.KNOCKBACK), weaponProperties(ToolMaterial.DIAMOND, 3.5f, -3.6f, 4.2f)
 			.component(DataComponents.WEAPON, new Weapon(1, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS)));
-	public static final Item MACUAHUITL = registerItem("macuahuitl", new Item.Properties().sword(ToolMaterial.IRON, 3, -2.4f).durability(ToolMaterial.IRON.durability() - 100).repairable(Items.OBSIDIAN).rarity(Rarity.EPIC));
+	public static final Item MACUAHUITL = registerItem("macuahuitl", p -> new DescribedItem(p, "tooltip.ancientwarfare.macuahuitl"), new Item.Properties().sword(ToolMaterial.IRON, 3, -2.4f).durability(ToolMaterial.IRON.durability() - 100).repairable(Items.OBSIDIAN).rarity(Rarity.EPIC));
 	public static final Item SICKLE = registerItem("sickle", new Item.Properties().sword(ToolMaterial.IRON, 0, -2.3f));
 	public static final Item PITCHFORK = registerItem("pitchfork", new Item.Properties().sword(ToolMaterial.IRON, 0, -2.3f));
 	public static final Item SCYTHE = registerItem("scythe", p -> new WeaponItem.Scythe(p, WeaponItem.Effect.NONE), new Item.Properties().sword(ToolMaterial.IRON, 0, -2.3f));
@@ -187,13 +190,14 @@ public class AWItems {
 	public static final Item DRUM = registerItem("drum", p -> new InstrumentItem(p, SoundEvents.NOTE_BLOCK_BASEDRUM), new Item.Properties().stacksTo(1));
 	public static final List<Item> INSTRUMENTS = List.of(LUTE, FLUTE, HARP, DRUM);
 
+	// Neither had anything for dispensers in the original: they come out as items. An npc without an owner is of no use.
 	public static final NpcSpawnerItem NPC_SPAWNER = registerItemNoCreativeTab("npc_spawner", NpcSpawnerItem::new,
 			new Item.Properties()
-					.spawnEgg(AWEntities.PLAYER_NPC));
+					.stacksTo(16).spawnEgg(AWEntities.PLAYER_NPC));
 
 	public static final SpawnEggItem FACTION_NPC_SPAWNER = AWItems.registerItemNoCreativeTab("faction_npc_spawner", SpawnEggItem::new,
 			new Item.Properties()
-					.spawnEgg(AWEntities.FACTION_NPC));
+					.stacksTo(16).spawnEgg(AWEntities.FACTION_NPC));
 
 	public static final WardSealItem WARD_SEAL = AWItems.registerItem("ward_seal", WardSealItem::new, new Item.Properties());
 
@@ -210,10 +214,10 @@ public class AWItems {
 	public static final Item STRUCTURE_BUILDER_BLOCK = AWItems.registerItemNoCreativeTab("structure_builder_block", properties -> new StructureBuilderBlock.Placeable(AWBlocks.STRUCTURE_BUILDER, properties),
 			new Item.Properties().stacksTo(1).useBlockDescriptionPrefix());
 
-	public static final Item PROTECTION_FLAG = AWItems.registerItem("protection_flag", properties -> new BlockItem(AWBlocks.PROTECTION_FLAG, properties),
+	public static final Item PROTECTION_FLAG = AWItems.registerItemNoCreativeTab("protection_flag", properties -> new FactionBannerItem.Flag(AWBlocks.PROTECTION_FLAG, properties),
 			new Item.Properties().useBlockDescriptionPrefix().component(AWComponents.FACTION_ITEM, Factions.NEUTRAL_KEY));
 
-	public static final Item FACTION_BANNER = AWItems.registerItemNoCreativeTab("faction_banner", properties -> new StandingAndWallBlockItem(AWBlocks.FACTION_BANNER, AWBlocks.FACTION_WALL_BANNER, Direction.DOWN, properties),
+	public static final Item FACTION_BANNER = AWItems.registerItemNoCreativeTab("faction_banner", properties -> new FactionBannerItem(AWBlocks.FACTION_BANNER, AWBlocks.FACTION_WALL_BANNER, properties),
 			new Item.Properties()
 					.component(AWComponents.FACTION_ITEM, Factions.NEUTRAL_KEY));
 
@@ -229,6 +233,9 @@ public class AWItems {
 	public static final Item TOWN_HALL_KEY_DUMMY = AWItems.registerItem("town_hall_key", UnobtainableItem::new, new Item.Properties());
 
 	public static void initialize() {
+		// They come out as items, as in the original. An npc without an owner is of no use.
+		net.minecraft.world.level.block.DispenserBlock.registerBehavior(NPC_SPAWNER, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior());
+		net.minecraft.world.level.block.DispenserBlock.registerBehavior(FACTION_NPC_SPAWNER, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior());
 		VehicleItems.initialize();
 		CreativeTabManager.initialize();
 		CreativeTabManager.addItemsToModTab(group -> {
@@ -245,12 +252,12 @@ public class AWItems {
 			stack4.set(AWComponents.COIN_METAL, CoinMetal.ANCIENT);
 			group.addItem(stack4);
 
-			for (Identifier factionId : AWResources.factionIds()) {
-				ItemStack banner = new ItemStack(FACTION_BANNER, 1);
-				Faction faction = AWResources.faction(factionId);
-				banner.set(AWComponents.FACTION_ITEM, ResourceKey.create(Factions.FACTION_REGISTRY_KEY, factionId));
-				banner.set(DataComponents.ITEM_NAME, Component.translatable("item.ancientwarfare.faction_banner", Component.translatable(faction.getDescription())));
-				group.addItem(banner);
+			for (Item item : List.of(FACTION_BANNER, PROTECTION_FLAG)) {
+				for (Identifier factionId : AWResources.factionIds()) {
+					ItemStack banner = new ItemStack(item);
+					banner.set(AWComponents.FACTION_ITEM, ResourceKey.create(Factions.FACTION_REGISTRY_KEY, factionId));
+					group.addItem(banner);
+				}
 			}
 		});
 
@@ -264,6 +271,12 @@ public class AWItems {
 		CreativeTabManager.addItemsToModTab(group -> {
 			for (NpcRole role : NpcRole.values()) {
 				group.addItem(NpcSpawnerItem.forRole(role));
+			}
+			for (Item tool : List.of(Items.IRON_PICKAXE, Items.IRON_HOE, Items.IRON_AXE, IRON_QUILL, IRON_HAMMER)) {
+				group.addItem(NpcSpawnerItem.holding(NpcRole.WORKER, tool));
+			}
+			for (Item tool : List.of(IRON_COMMAND_BATON, Items.IRON_SWORD, Items.BOW, Items.IRON_AXE, IRON_HAMMER)) {
+				group.addItem(NpcSpawnerItem.holding(NpcRole.COMBAT, tool));
 			}
 		});
 		CreativeTabManager.addItemsToModTab(group -> {
@@ -290,8 +303,8 @@ public class AWItems {
 	private static Item.Properties weaponProperties(ToolMaterial material, float attackDamage, float attackSpeed, float reach) {
 		return new Item.Properties()
 				.sword(material, attackDamage, attackSpeed)
-				// Npcs measure from the edge of their hitbox and not from their eyes, so they need less.
-				.component(DataComponents.ATTACK_RANGE, new AttackRange(0, reach, 0, reach + 2, 0, 0.4f));
+				// Npcs reach one block less, measured from the edge of their hitbox.
+				.component(DataComponents.ATTACK_RANGE, new AttackRange(0, reach, 0, reach + 2, 0, (reach - 1) / reach));
 	}
 
 	private static Item registerShield(String name, ToolMaterial material, int durability) {

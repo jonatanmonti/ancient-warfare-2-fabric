@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.block.entity.TownHallBlockEntity;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import net.minecraft.core.BlockPos;
@@ -27,6 +28,11 @@ public class ResurrectGoal extends NpcGoal<PlayerOwnedNpc> {
 	private @Nullable TownHallBlockEntity getTownHall() {
 		BlockPos pos = npc.getTownHallPos();
 		return pos != null && npc.level().isLoaded(pos) && npc.level().getBlockEntity(pos) instanceof TownHallBlockEntity townHall ? townHall : null;
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.WORK;
 	}
 
 	@Override
