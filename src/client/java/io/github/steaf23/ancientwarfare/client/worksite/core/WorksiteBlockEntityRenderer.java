@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.worksite.core;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.steaf23.ancientwarfare.worksite.core.BoundedWorksiteBlockEntity;
 import io.github.steaf23.ancientwarfare.client.core.render.RenderHelper;
@@ -29,7 +30,7 @@ public class WorksiteBlockEntityRenderer implements BlockEntityRenderer<BoundedW
 	@Override
 	public void extractRenderState(BoundedWorksiteBlockEntity blockEntity, WorksiteRenderState blockEntityRenderState, float f, Vec3 vec3, ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay) {
 		BlockEntityRenderer.super.extractRenderState(blockEntity, blockEntityRenderState, f, vec3, crumblingOverlay);
-		blockEntityRenderState.bounds = blockEntity.getBounds();
+		blockEntityRenderState.bounds = AWConfig.renderWorkBounds ? blockEntity.getBounds() : null;
 	}
 
 	@Override

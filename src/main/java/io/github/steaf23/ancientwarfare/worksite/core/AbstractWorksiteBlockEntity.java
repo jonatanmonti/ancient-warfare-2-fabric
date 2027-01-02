@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.worksite.core;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
 import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.automation.torque.TorqueTile;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
@@ -44,7 +45,7 @@ import java.util.function.BooleanSupplier;
 /**
  * A block that does its job on its own, as long as something gives it energy: npcs, players, or torque.
  */
-public abstract class AbstractWorksiteBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider, UpgradableWorksite, Workable, TorqueTile, WorldlyContainer {
+public abstract class AbstractWorksiteBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider, UpgradableWorksite, OwnedBlockEntity, Workable, TorqueTile, WorldlyContainer {
 
 	public static final double MAX_ENERGY = Workable.ENERGY_PER_USE * 3;
 	private static final double MAX_INPUT = 32;
@@ -114,6 +115,11 @@ public abstract class AbstractWorksiteBlockEntity extends BaseContainerBlockEnti
 	@Override
 	public boolean hasWork() {
 		return energy < MAX_ENERGY && level != null && !level.hasNeighborSignal(getBlockPos());
+	}
+
+	@Override
+	public boolean isLocked() {
+		return true;
 	}
 
 	@Override

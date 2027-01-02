@@ -1,7 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.warehouse;
 
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
-import io.github.steaf23.ancientwarfare.core.menu.sync.DataApplier;
 import io.github.steaf23.ancientwarfare.core.registry.AWContainerMenus;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,19 +35,14 @@ public class StockSignMenu extends FilterMenu {
 		return sign;
 	}
 
-	/** The button with the number of a filter changes how it is compared. */
+	/** The button with the number of a filter changes how it is compared, those after the last filter go the other way. */
 	@Override
 	public boolean clickMenuButton(Player player, int id) {
-		if (sign instanceof StockLinkerBlockEntity linker && id >= 0 && id < StockViewerBlockEntity.FILTER_COUNT) {
-			linker.cycleComparison(id);
+		if (sign instanceof StockLinkerBlockEntity linker && id >= 0 && id < 2 * StockViewerBlockEntity.FILTER_COUNT) {
+			linker.cycleComparison(id % StockViewerBlockEntity.FILTER_COUNT, id >= StockViewerBlockEntity.FILTER_COUNT);
 			return true;
 		}
 		return false;
-	}
-
-	@Override
-	public @Nullable DataApplier<?, ?> getDataApplier(String key) {
-		return null;
 	}
 
 	@Override

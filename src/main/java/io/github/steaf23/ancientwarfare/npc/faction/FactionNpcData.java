@@ -1,5 +1,8 @@
 package io.github.steaf23.ancientwarfare.npc.faction;
 
+import io.github.steaf23.ancientwarfare.core.registry.AWResources;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
@@ -40,14 +43,20 @@ public record FactionNpcData(
 		Map<Identifier, Double> defaultAttributes,
 		int experienceDropped,
 		boolean canSwim,
-		boolean canBreakDoors,
 		boolean canOpenDoors,
 		@NotNull NpcEquipment equipment,
 		@NotNull Identifier lootTable,
 		boolean enabled,
 		Set<Identifier> spells,
 		Optional<TypedEntityData<EntityType<?>>> mount,
+		NpcSize size,
 		AdditionalAttributes additional) {
+
+	/** The kind of npc that a spawner item places. */
+	public static @Nullable FactionNpcData fromItem(ItemStack stack) {
+		TypedEntityData<?> data = stack.get(DataComponents.ENTITY_DATA);
+		return data == null ? null : AWResources.npc(data.copyTagWithoutId().read("npc_data", Identifier.CODEC).orElse(null));
+	}
 
 	public static final Codec<FactionNpcData> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Identifier.CODEC.fieldOf("id").forGetter(FactionNpcData::id),
@@ -61,8 +70,6 @@ public record FactionNpcData(
 					.forGetter(FactionNpcData::experienceDropped),
 			Codec.BOOL.fieldOf("can_swim")
 					.forGetter(FactionNpcData::canSwim),
-			Codec.BOOL.fieldOf("can_break_boors")
-					.forGetter(FactionNpcData::canBreakDoors),
 			Codec.BOOL.fieldOf("can_open_doors")
 					.forGetter(FactionNpcData::canOpenDoors),
 			NpcEquipment.CODEC.fieldOf("equipment")
@@ -75,6 +82,8 @@ public record FactionNpcData(
 					.forGetter(FactionNpcData::spells),
 			TypedEntityData.codec(EntityType.CODEC).optionalFieldOf("mount")
 					.forGetter(FactionNpcData::mount),
+			NpcSize.CODEC.optionalFieldOf("size", NpcSize.DEFAULT)
+					.forGetter(FactionNpcData::size),
 			AdditionalAttributes.CODEC.fieldOf("additional_attributes")
 					.forGetter(FactionNpcData::additional)
 	).apply(i, FactionNpcData::new));
@@ -85,12 +94,13 @@ public record FactionNpcData(
 			AWEntities.NPC_SUBTYPE_SOLDIER,
 			new HashMap<>(),
 			0,
-			false, false, false,
+			false, false,
 			new NpcEquipmentEmpty(), Identifier.withDefaultNamespace("empty"),
 			true,
 			Set.of(),
 			Optional.empty(),
-			new AdditionalAttributes(false, false, 0.0, AncientWarfare.id("player"))
+			NpcSize.DEFAULT,
+			new AdditionalAttributes(false, false, 0.0, NpcSounds.NONE)
 	);
 
 	public String getDescription() {

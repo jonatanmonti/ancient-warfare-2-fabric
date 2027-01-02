@@ -5,7 +5,6 @@ import io.github.steaf23.ancientwarfare.worksite.core.ActiveWorksiteBlock;
 import io.github.steaf23.ancientwarfare.client.automation.render.MachineItemRenderer;
 import io.github.steaf23.ancientwarfare.automation.torque.TorqueTier;
 import java.util.Map;
-import io.github.steaf23.ancientwarfare.npc.entity.playerowned.NpcRole;
 import com.google.gson.JsonObject;
 import com.mojang.math.Quadrant;
 import io.github.steaf23.ancientwarfare.client.datagen.faction.FactionTintSource;
@@ -64,7 +63,8 @@ public class AWModelProvider extends FabricModelProvider {
 		blockModels.registerSimpleFlatItemModel(AWBlocks.INVALID_CONVERSION);
 		blockModels.createTrivialBlock(AWBlocks.ADVANCED_SPAWNER, TexturedModel.CUBE_INNER_FACES);
 		blockModels.createTrivialBlock(AWBlocks.TOWN_HALL, TexturedModel.CUBE_BOTTOM_TOP);
-		blockModels.createNonTemplateModelBlock(AWBlocks.WARDED_BLOCK);
+		// What it hides is drawn instead of it.
+		blockModels.createAirLikeBlock(AWBlocks.WARDED_BLOCK, new Material(Identifier.withDefaultNamespace("block/oak_planks")));
 		blockModels.createCoinStack();
 		for (Block worksite : List.of(AWBlocks.ANIMAL_FARM, AWBlocks.CROP_FARM, AWBlocks.TREE_FARM, AWBlocks.FRUIT_FARM, AWBlocks.FISH_FARM, AWBlocks.QUARRY)) {
 			blockModels.createRotatableWorksite(worksite);
@@ -329,20 +329,20 @@ public class AWModelProvider extends FabricModelProvider {
 		}
 
 		public void generatePlayerNpcSpawner() {
-			List<SelectItemModel.SwitchCase<NpcRole>> cases = new ArrayList<>();
-			for (NpcRole role : NpcRole.values()) {
-				String icon = switch (role) {
-					case WORKER -> "miner";
-					case COMBAT -> "soldier";
-					default -> role.getSerializedName();
-				};
-				cases.add(new SelectItemModel.SwitchCase<>(List.of(role), createSpawnerModel(AWItems.NPC_SPAWNER, "_" + role.getSerializedName(), icon, 0xffffffff)));
-			}
-			this.itemModelOutput.accept(AWItems.NPC_SPAWNER, ItemModelUtils.select(new NpcRoleSelectProperty(), cases.getFirst().model(), cases));
+			generateSpawner(AWItems.NPC_SPAWNER, 0xffffffff, "miner", "farmer", "lumberjack", "researcher", "craftsman", "soldier", "commander", "archer", "medic", "engineer",
+					"courier", "trader", "priest", "bard", "siege_engineer");
 		}
 
 		public void generateFactionNpcSpawner() {
-			this.itemModelOutput.accept(AWItems.FACTION_NPC_SPAWNER, createSpawnerModel(AWItems.FACTION_NPC_SPAWNER, "", "soldier", 0xffed3832));
+			generateSpawner(AWItems.FACTION_NPC_SPAWNER, 0xffef5757, "soldier", "archer", "commander", "priest", "trader", "civilian_male", "civilian_female", "bard", "siege_engineer", "spellcaster");
+		}
+
+		private void generateSpawner(Item item, int topColor, String... icons) {
+			List<SelectItemModel.SwitchCase<String>> cases = new ArrayList<>();
+			for (String icon : icons) {
+				cases.add(new SelectItemModel.SwitchCase<>(List.of(icon), createSpawnerModel(item, "_" + icon, icon, topColor)));
+			}
+			this.itemModelOutput.accept(item, ItemModelUtils.select(new NpcIconSelectProperty(), cases.getFirst().model(), cases));
 		}
 
 		private ItemModel.Unbaked createSpawnerModel(Item item, String suffix, String icon, int topColor) {

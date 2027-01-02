@@ -86,6 +86,10 @@ public class ScreenHelper {
 		graphics.text(font, text, xStart, yStart, color, dropShadow);
 	}
 
+	public static Component inventoryText(Component text) {
+		return text.copy().withStyle(INVENTORY_STYLE);
+	}
+
 	public static Component inventoryText(String text) {
 		return Component.literal(text).withStyle(INVENTORY_STYLE);
 	}

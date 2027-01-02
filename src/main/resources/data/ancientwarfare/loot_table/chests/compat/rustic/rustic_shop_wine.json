@@ -13,14 +13,6 @@
           "name": "minecraft:potion",
           "modifier": [
             {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            },
-            {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_name": {
@@ -51,6 +43,14 @@
                   ]
                 }
               }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ],
           "weight": 4
@@ -60,18 +60,10 @@
           "name": "minecraft:potion",
           "modifier": [
             {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            },
-            {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_name": {
-                  "text": "Ros\u00e9 Wine",
+                  "text": "Rosé Wine",
                   "italic": false
                 },
                 "minecraft:potion_contents": {
@@ -92,6 +84,14 @@
                   ]
                 }
               }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ],
           "weight": 4
@@ -100,14 +100,6 @@
           "type": "minecraft:item",
           "name": "minecraft:potion",
           "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            },
             {
               "type": "minecraft:set_components",
               "components": {
@@ -139,6 +131,14 @@
                   ]
                 }
               }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ],
           "weight": 4
@@ -147,14 +147,6 @@
           "type": "minecraft:item",
           "name": "minecraft:potion",
           "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            },
             {
               "type": "minecraft:set_components",
               "components": {
@@ -186,6 +178,14 @@
                   ]
                 }
               }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ],
           "weight": 4
@@ -194,10 +194,6 @@
           "type": "minecraft:item",
           "name": "minecraft:potion",
           "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            },
             {
               "type": "minecraft:set_components",
               "components": {
@@ -250,6 +246,10 @@
                   ]
                 }
               }
+            },
+            {
+              "type": "minecraft:set_count",
+              "count": 1
             }
           ]
         }
@@ -267,17 +267,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "copper"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "copper"
               }
             }
           ],
@@ -288,17 +288,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "silver"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "silver"
               }
             }
           ],

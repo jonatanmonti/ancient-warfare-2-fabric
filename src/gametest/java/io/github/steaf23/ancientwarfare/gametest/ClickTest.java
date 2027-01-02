@@ -24,8 +24,8 @@ import static io.github.steaf23.ancientwarfare.gametest.SmokeTest.player;
 /** Every screen of the mod and every key, with the mouse and the keyboard. */
 class ClickTest {
 	private static final List<String> BLOCKS = List.of("research_station", "engineering_station", "auto_crafting", "crop_farm", "animal_farm", "tree_farm", "fruit_farm", "fish_farm", "quarry", "stirling_generator",
-			"warehouse_control", "small_warehouse_storage", "warehouse_interface", "warehouse_crafting", "warehouse_stock_viewer", "warehouse_stock_linker", "mailbox", "chunk_loader_deluxe", "town_hall", "drafting_station", "sound_block", "statue", "advanced_spawner");
-	private static final List<String> ITEMS = List.of("manual", "research_book", "small_backpack", "work_order", "upkeep_order", "combat_order", "routing_order", "trade_order", "town_builder", "structure_builder", "large_backpack", "spawner_placer", "loot_placer");
+			"warehouse_control", "small_warehouse_storage", "warehouse_interface", "warehouse_crafting", "warehouse_stock_viewer", "warehouse_stock_linker", "mailbox", "chunk_loader_deluxe", "town_hall", "drafting_station", "sound_block", "statue", "stake", "advanced_spawner");
+	private static final List<String> ITEMS = List.of("manual", "research_book", "small_backpack", "work_order", "upkeep_order", "combat_order", "routing_order", "trade_order", "town_builder", "structure_builder", "large_backpack", "loot_placer");
 
 	private final ClientGameTestContext context;
 	private final TestSingleplayerContext game;
@@ -61,6 +61,7 @@ class ClickTest {
 			}
 			System.out.println("CLICK PROBLEMS " + clicks.problems.size());
 			clicks.problems.forEach(problem -> System.out.println("CLICK - " + problem));
+			SmokeTest.check(clicks.problems.isEmpty(), "Clicks: " + clicks.problems);
 		}
 	}
 
@@ -124,12 +125,14 @@ class ClickTest {
 	/** They are in the list of the options, can be changed there, and are not used by the game. */
 	private void testKeyList() {
 		List<KeyMapping> ours = context.computeOnClient(client -> Arrays.stream(client.options.keyMappings).filter(key -> key.getName().contains("ancientwarfare")).toList());
-		check(ours.size() == 9, "The mod has " + ours.size() + " keys in the options");
+		check(ours.size() == 10, "The mod has " + ours.size() + " keys in the options");
 		context.runOnClient(client -> {
 			for (KeyMapping key : ours) {
 				List<String> same = Arrays.stream(client.options.keyMappings).filter(other -> other != key && !other.getName().contains("key.debug") && other.getDefaultKey().equals(key.getDefaultKey())).map(KeyMapping::getName).toList();
 				System.out.println("KEY " + key.getName() + " " + key.getDefaultKey().getName() + " also " + same);
-				check(same.isEmpty(), key.getName() + " has the key of " + same);
+				// The game tells every mod that has the key. Its own names have no mod in them, like key.jump and key.hotbar.1.
+				List<String> game = same.stream().filter(name -> !name.contains("flansmod") && !name.contains("tconstruct") && !name.contains("mantle")).toList();
+				check(game.isEmpty(), key.getName() + " has the key of " + game);
 			}
 		});
 		context.setScreen(() -> new KeyBindsScreen(null, net.minecraft.client.Minecraft.getInstance().options));

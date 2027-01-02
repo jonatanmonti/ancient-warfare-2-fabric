@@ -250,7 +250,7 @@ class EditorTest {
 			useOn(player, loot, chest.below());
 			check(level.getBlockEntity(chest) instanceof RandomizableContainer container && container.getLootTable() != null, "The chest has no loot");
 			player.setItemInHand(InteractionHand.MAIN_HAND, loot);
-			StructurePayloads.sendLootTables(player);
+			StructurePayloads.openLootPlacer(player);
 		});
 		context.waitTicks(10);
 		context.takeScreenshot("editor_loot");

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.vehicle;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.client.core.render.RenderHelper;
 import io.github.steaf23.ancientwarfare.vehicle.Ammo;
 import io.github.steaf23.ancientwarfare.vehicle.Ballistics;
@@ -30,7 +31,7 @@ public final class VehicleOverlay {
 	public static void draw(LevelSubmitContext context) {
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
-		if (player == null || !(player.getVehicle() instanceof WarVehicle vehicle)) {
+		if (!AWConfig.renderVehiclePath || player == null || !(player.getVehicle() instanceof WarVehicle vehicle)) {
 			return;
 		}
 		float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);

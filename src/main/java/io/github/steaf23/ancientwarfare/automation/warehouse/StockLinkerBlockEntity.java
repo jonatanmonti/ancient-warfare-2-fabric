@@ -88,8 +88,8 @@ public class StockLinkerBlockEntity extends StockViewerBlockEntity {
 		return comparisons[filter];
 	}
 
-	public void cycleComparison(int filter) {
-		comparisons[filter] = Comparison.values()[(comparisons[filter].ordinal() + 1) % Comparison.values().length];
+	public void cycleComparison(int filter, boolean back) {
+		comparisons[filter] = Comparison.values()[Math.floorMod(comparisons[filter].ordinal() + (back ? -1 : 1), Comparison.values().length)];
 		onFiltersChanged();
 	}
 

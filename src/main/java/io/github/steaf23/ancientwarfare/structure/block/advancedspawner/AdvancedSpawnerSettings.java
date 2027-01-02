@@ -1,5 +1,11 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import net.minecraft.nbt.NbtAccounter;
+import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
+import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.network.chat.Component;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -19,6 +25,7 @@ public record AdvancedSpawnerSettings(
 		boolean debugMode,
 		boolean transparent,
 		boolean redstoneSensitive,
+		boolean redstonePulse,
 		boolean lightSensitive,
 		int playerRange,
 		int mobRange,
@@ -31,6 +38,23 @@ public record AdvancedSpawnerSettings(
 		List<SpawnGroup> groups
 ) {
 
+	/** What only ever makes one creature. When that one disappears because nobody is near, the spawner comes back. */
+	public boolean isOneShot() {
+		if (groups.size() != 1 || groups.getFirst().entries.size() != 1) {
+			return false;
+		}
+		SpawnEntry entry = groups.getFirst().entries.getFirst();
+		return entry.min == 1 && entry.max == 1 && entry.total == 1;
+	}
+
+	/** The npc that the faction of the spawner is known by, if it makes a single kind of them. */
+	public Optional<Identifier> onlyNpc() {
+		if (groups.size() != 1 || groups.getFirst().entries.size() != 1) {
+			return Optional.empty();
+		}
+		return groups.getFirst().entries.getFirst().npc();
+	}
+
 	public static Builder builder() {
 		return new Builder();
 	}
@@ -40,6 +64,7 @@ public record AdvancedSpawnerSettings(
 				.debugMode(settings.debugMode)
 				.transparent(settings.transparent)
 				.redstoneSensitive(settings.redstoneSensitive)
+				.redstonePulse(settings.redstonePulse)
 				.lightSensitive(settings.lightSensitive)
 				.playerRange(settings.playerRange)
 				.mobRange(settings.mobRange)
@@ -57,6 +82,8 @@ public record AdvancedSpawnerSettings(
 		boolean debugMode = false;
 		boolean transparent = false;
 		boolean redstoneSensitive = false;
+		/** Once every time that it is powered, instead of all the time that it is. */
+		boolean redstonePulse = false;
 		boolean lightSensitive = false;
 		int playerRange = 8;
 		int mobRange = 1;
@@ -74,6 +101,7 @@ public record AdvancedSpawnerSettings(
 					debugMode,
 					transparent,
 					redstoneSensitive,
+					redstonePulse,
 					lightSensitive,
 					playerRange,
 					mobRange,
@@ -98,6 +126,11 @@ public record AdvancedSpawnerSettings(
 
 		public Builder redstoneSensitive(boolean redstoneSensitive) {
 			this.redstoneSensitive = redstoneSensitive;
+			return this;
+		}
+
+		public Builder redstonePulse(boolean redstonePulse) {
+			this.redstonePulse = redstonePulse;
 			return this;
 		}
 
@@ -193,7 +226,7 @@ public record AdvancedSpawnerSettings(
 			SpawnGroup group = groups.get(groupIndex);
 			List<SpawnEntry> entriesCopy = new ArrayList<>(group.entries);
 			SpawnEntry entry = entriesCopy.remove(entryIndex);
-			entriesCopy.add(new SpawnEntry(entry.min, entry.max, entry.total, entity, entityData));
+			entriesCopy.add(entryIndex, new SpawnEntry(entry.min, entry.max, entry.total, entity, entityData));
 			groupEntries(groupIndex, entriesCopy);
 			return this;
 		}
@@ -202,7 +235,7 @@ public record AdvancedSpawnerSettings(
 			SpawnGroup group = groups.get(groupIndex);
 			List<SpawnEntry> entriesCopy = new ArrayList<>(group.entries);
 			SpawnEntry entry = entriesCopy.remove(entryIndex);
-			entriesCopy.add(new SpawnEntry(min, entry.max, entry.total, entry.entity, entry.entityData));
+			entriesCopy.add(entryIndex, new SpawnEntry(min, entry.max, entry.total, entry.entity, entry.entityData));
 			groupEntries(groupIndex, entriesCopy);
 			return this;
 		}
@@ -211,7 +244,7 @@ public record AdvancedSpawnerSettings(
 			SpawnGroup group = groups.get(groupIndex);
 			List<SpawnEntry> entriesCopy = new ArrayList<>(group.entries);
 			SpawnEntry entry = entriesCopy.remove(entryIndex);
-			entriesCopy.add(new SpawnEntry(entry.min, max, entry.total, entry.entity, entry.entityData));
+			entriesCopy.add(entryIndex, new SpawnEntry(entry.min, max, entry.total, entry.entity, entry.entityData));
 			groupEntries(groupIndex, entriesCopy);
 			return this;
 		}
@@ -220,7 +253,7 @@ public record AdvancedSpawnerSettings(
 			SpawnGroup group = groups.get(groupIndex);
 			List<SpawnEntry> entriesCopy = new ArrayList<>(group.entries);
 			SpawnEntry entry = entriesCopy.remove(entryIndex);
-			entriesCopy.add(new SpawnEntry(entry.min, entry.max, total, entry.entity, entry.entityData));
+			entriesCopy.add(entryIndex, new SpawnEntry(entry.min, entry.max, total, entry.entity, entry.entityData));
 			groupEntries(groupIndex, entriesCopy);
 			return this;
 		}
@@ -246,6 +279,7 @@ public record AdvancedSpawnerSettings(
 			Codec.BOOL.fieldOf("debug_mode").forGetter(AdvancedSpawnerSettings::debugMode),
 			Codec.BOOL.fieldOf("transparent").forGetter(AdvancedSpawnerSettings::transparent),
 			Codec.BOOL.fieldOf("redstone_sensitive").forGetter(AdvancedSpawnerSettings::redstoneSensitive),
+			Codec.BOOL.optionalFieldOf("redstone_pulse", false).forGetter(AdvancedSpawnerSettings::redstonePulse),
 			Codec.BOOL.fieldOf("light_sensitive").forGetter(AdvancedSpawnerSettings::lightSensitive),
 
 			Codec.INT.fieldOf("player_range").forGetter(AdvancedSpawnerSettings::playerRange),
@@ -259,22 +293,7 @@ public record AdvancedSpawnerSettings(
 			SpawnGroup.CODEC.listOf().fieldOf("groups").forGetter(AdvancedSpawnerSettings::groups)
 	).apply(i, AdvancedSpawnerSettings::new));
 
-	public static final StreamCodec<ByteBuf, AdvancedSpawnerSettings> STREAM_CODEC = StreamCodec.composite(
-			ByteBufCodecs.BOOL, AdvancedSpawnerSettings::debugMode,
-			ByteBufCodecs.BOOL, AdvancedSpawnerSettings::transparent,
-			ByteBufCodecs.BOOL, AdvancedSpawnerSettings::redstoneSensitive,
-			ByteBufCodecs.BOOL, AdvancedSpawnerSettings::lightSensitive,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::playerRange,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::mobRange,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::spawnRange,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::minDelayTicks,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::maxDelayTicks,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::maximumAllowedNearbyEntities,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::xpToDrop,
-			ByteBufCodecs.INT, AdvancedSpawnerSettings::spawnYOffset,
-			ByteBufCodecs.collection(i -> new ArrayList<SpawnGroup>(), SpawnGroup.STREAM_CODEC), AdvancedSpawnerSettings::groups,
-			AdvancedSpawnerSettings::new
-	);
+	public static final StreamCodec<ByteBuf, AdvancedSpawnerSettings> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
 	public record SpawnGroup(int weight, List<SpawnEntry> entries) {
 
@@ -283,17 +302,22 @@ public record AdvancedSpawnerSettings(
 				SpawnEntry.CODEC.listOf().fieldOf("entries").forGetter(SpawnGroup::entries)
 		).apply(i, SpawnGroup::new));
 
-		public static final StreamCodec<ByteBuf, SpawnGroup> STREAM_CODEC = StreamCodec.composite(
-				ByteBufCodecs.INT, SpawnGroup::weight,
-				ByteBufCodecs.collection(ArrayList::new, SpawnEntry.STREAM_CODEC), SpawnGroup::entries,
-				SpawnGroup::new
-		);
 	}
 
 	public record SpawnEntry(int min, int max, int total, Identifier entity, CompoundTag entityData) {
 
 		public SpawnEntry(int min, int max, int total, Identifier entity, Optional<CompoundTag> entityData) {
 			this(min, max, total, entity, entityData.orElse(new CompoundTag()));
+		}
+
+		/** Which npc of a faction it is. */
+		public Optional<Identifier> npc() {
+			return entityData.getString("npc_data").map(Identifier::tryParse);
+		}
+
+		public Component displayName() {
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(entity);
+			return type == AWEntities.FACTION_NPC ? Component.translatable(FactionNpc.getNpcDescriptionIdFromData(entityData)) : type.getDescription();
 		}
 
 		public static SpawnEntry standard() {
@@ -308,13 +332,5 @@ public record AdvancedSpawnerSettings(
 				CompoundTag.CODEC.optionalFieldOf("entityData").forGetter(entry -> Optional.of(entry.entityData))
 		).apply(i, SpawnEntry::new));
 
-		public static final StreamCodec<ByteBuf, SpawnEntry> STREAM_CODEC = StreamCodec.composite(
-				ByteBufCodecs.INT, SpawnEntry::min,
-				ByteBufCodecs.INT, SpawnEntry::max,
-				ByteBufCodecs.INT, SpawnEntry::total,
-				Identifier.STREAM_CODEC, SpawnEntry::entity,
-				ByteBufCodecs.COMPOUND_TAG, SpawnEntry::entityData,
-				SpawnEntry::new
-		);
 	}
 }

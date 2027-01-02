@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +17,6 @@ import org.jspecify.annotations.NonNull;
 public class WaterwheelGeneratorBlockEntity extends SingleCellBlockEntity {
 
 	private static final int CHECK_TIME = 20;
-	private static final double OUTPUT = 1;
 	private static final int WHEEL_SPEED = 6;
 
 	private enum Content {
@@ -52,7 +52,7 @@ public class WaterwheelGeneratorBlockEntity extends SingleCellBlockEntity {
 			}
 		}
 		if (hasWheel) {
-			cell.setEnergy(cell.getEnergy() + OUTPUT);
+			cell.setEnergy(cell.getEnergy() + AWConfig.waterwheelOutput);
 		}
 	}
 

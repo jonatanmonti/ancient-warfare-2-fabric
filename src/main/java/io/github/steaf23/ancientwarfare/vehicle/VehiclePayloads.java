@@ -98,7 +98,7 @@ public final class VehiclePayloads {
 			case LIST_AMMO -> {
 				Map<Integer, Integer> counts = new HashMap<>();
 				for (Ammo ammo : Ammo.all()) {
-					if (ammo.isFor(vehicle.vehicleType().weapon)) {
+					if (ammo.isFor(vehicle.vehicleType())) {
 						counts.put(ammo.index(), vehicle.count(ammo));
 					}
 				}

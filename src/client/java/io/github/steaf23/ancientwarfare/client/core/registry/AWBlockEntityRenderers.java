@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.core.registry;
 
+import io.github.steaf23.ancientwarfare.client.structure.editor.StakeRenderer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -60,6 +61,7 @@ public class AWBlockEntityRenderers {
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.COFFIN, _ -> new CoffinRenderer());
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.FACTION_BANNER, FactionBannerRenderer::new);
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.PROTECTION_FLAG, ProtectionFlagRenderer::new);
+		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.STAKE, StakeRenderer::new);
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.STATUE, StatueRenderer::new);
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.SCANNER, _ -> new ScannerRenderer());
 		BlockEntityRenderers.register(RENDERERS, AWBlockEntities.STRUCTURE_BUILDER, _ -> new StructureBuilderRenderer());

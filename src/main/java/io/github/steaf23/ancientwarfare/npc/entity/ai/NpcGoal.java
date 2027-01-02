@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import org.jetbrains.annotations.Nullable;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,6 +24,16 @@ public abstract class NpcGoal<T extends BaseNpc> extends Goal {
 	protected NpcGoal(T npc) {
 		this.npc = npc;
 		setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+	}
+
+	/** What to show above the npc while it does this, or null when that is nothing special. */
+	public @Nullable NpcTask getTask() {
+		return null;
+	}
+
+	/** All that it does at once, as the bits of {@link NpcTask}. */
+	public int getTaskMask() {
+		return getTask() == null ? 0 : getTask().mask();
 	}
 
 	@Override
@@ -49,6 +61,10 @@ public abstract class NpcGoal<T extends BaseNpc> extends Goal {
 
 	/** Has to be called every tick while the npc should walk there. */
 	protected final void moveTo(Vec3 pos) {
+		moveTo(pos, 1.0);
+	}
+
+	protected final void moveTo(Vec3 pos, double speed) {
 		if (--pathDelay > 0) {
 			return;
 		}
@@ -61,7 +77,7 @@ public abstract class NpcGoal<T extends BaseNpc> extends Goal {
 		} else {
 			pathDelay = distance > 32 ? 40 : distance > 16 ? 20 : 10;
 		}
-		npc.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.0);
+		npc.getNavigation().moveTo(pos.x, pos.y, pos.z, speed);
 	}
 
 	protected final void stopMoving() {

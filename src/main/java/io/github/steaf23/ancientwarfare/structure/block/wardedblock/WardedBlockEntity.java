@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.structure.block.wardedblock;
 
+import java.util.Optional;
+import io.github.steaf23.ancientwarfare.structure.loot.RolledLoot;
 import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.structure.loot.LootSettings;
 import net.minecraft.server.level.ServerLevel;
@@ -63,6 +65,12 @@ public class WardedBlockEntity extends BlockEntity {
 
 	public CapturedBlockInfo getBlockToRestore() {
 		return blockToRestore;
+	}
+
+	/** The trap together with the loot of what is hidden. */
+	public LootSettings settings() {
+		RolledLoot loot = blockToRestore.capturedBlockEntityData().getString("LootTable").map(Identifier::tryParse).map(RolledLoot::of).orElse(null);
+		return new LootSettings(Optional.ofNullable(loot).map(RolledLoot::table), loot == null ? 1 : loot.rolls(), trap.entity(), trap.entityData(), trap.effects(), trap.message());
 	}
 
 	public WardInfo getWard() {

@@ -1,11 +1,12 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-import java.util.function.BooleanSupplier;
+import java.util.function.IntSupplier;
 import java.util.function.Predicate;
 
 /**
@@ -14,16 +15,16 @@ import java.util.function.Predicate;
 public class CommanderGoal extends Goal {
 
 	private static final int DELAY = 40;
-	private static final double RANGE = 30;
 
 	private final BaseNpc npc;
-	private final BooleanSupplier isCommander;
+	/** How strong its soldiers get, 0 when it is not a commander. */
+	private final IntSupplier commander;
 	private final Predicate<BaseNpc> canCommand;
 	private int delay;
 
-	public CommanderGoal(BaseNpc npc, BooleanSupplier isCommander, Predicate<BaseNpc> canCommand) {
+	public CommanderGoal(BaseNpc npc, IntSupplier commander, Predicate<BaseNpc> canCommand) {
 		this.npc = npc;
-		this.isCommander = isCommander;
+		this.commander = commander;
 		this.canCommand = canCommand;
 	}
 
@@ -33,7 +34,7 @@ public class CommanderGoal extends Goal {
 			return false;
 		}
 		delay = reducedTickDelay(DELAY);
-		return isCommander.getAsBoolean();
+		return commander.getAsInt() > 0;
 	}
 
 	@Override
@@ -43,8 +44,9 @@ public class CommanderGoal extends Goal {
 
 	@Override
 	public void start() {
-		for (BaseNpc other : npc.level().getEntitiesOfClass(BaseNpc.class, npc.getBoundingBox().inflate(RANGE, RANGE / 2, RANGE), e -> e != npc && canCommand.test(e))) {
-			other.addEffect(new MobEffectInstance(MobEffects.STRENGTH, DELAY + 20), npc);
+		double range = npc.getAttributeValue(Attributes.FOLLOW_RANGE);
+		for (BaseNpc other : npc.level().getEntitiesOfClass(BaseNpc.class, npc.getBoundingBox().inflate(range, range / 2, range), e -> e != npc && canCommand.test(e))) {
+			other.addEffect(new MobEffectInstance(MobEffects.STRENGTH, DELAY + 20, commander.getAsInt() - 1), npc);
 		}
 	}
 }

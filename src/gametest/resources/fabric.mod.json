@@ -6,6 +6,7 @@
   "license": "GPL-3.0",
   "environment": "client",
   "entrypoints": {
+    "preLaunch": [ "io.github.steaf23.ancientwarfare.gametest.ConfigFile" ],
     "fabric-client-gametest": [
       "io.github.steaf23.ancientwarfare.gametest.SmokeTest",
       "io.github.steaf23.ancientwarfare.gametest.DedicatedServerTest"

@@ -1,5 +1,14 @@
 package io.github.steaf23.ancientwarfare.npc.entity.playerowned;
 
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.level.portal.TeleportTransition;
+import io.github.steaf23.ancientwarfare.npc.faction.NpcSounds;
+import io.github.steaf23.ancientwarfare.npc.entity.ai.DistressGoal;
+import io.github.steaf23.ancientwarfare.npc.entity.ai.AlarmGoal;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcSkin;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.core.util.EntityHelper;
@@ -14,6 +23,7 @@ import io.github.steaf23.ancientwarfare.npc.entity.ai.CommanderGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.EatGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.FleeGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.FollowGoal;
+import io.github.steaf23.ancientwarfare.npc.entity.ai.FenceGateGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.HealGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.HomeGoal;
 import io.github.steaf23.ancientwarfare.npc.entity.ai.HungryGoal;
@@ -100,15 +110,18 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	public static final int ORDER_SLOT = 0;
 	public static final int UPKEEP_ORDER_SLOT = 1;
 
-	private static final int XP_PER_HIT = 1;
-	private static final int XP_PER_KILL = 5;
-	private static final int XP_PER_TRADE = 1;
 	/** How much better an npc gets at something with every level. */
 	private static final double BONUS_PER_LEVEL = 0.05;
 
 	private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(PlayerOwnedNpc.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> FOLLOWING = SynchedEntityData.defineId(PlayerOwnedNpc.class, EntityDataSerializers.BOOLEAN);
 
+	/** The id and the name of the owner, or nothing. */
+	private static final EntityDataAccessor<String> OWNER = SynchedEntityData.defineId(PlayerOwnedNpc.class, EntityDataSerializers.STRING);
+	private static final String[] LOST_AT_DEATH = {"equipment", "drop_chances", "Health", "DeathTime", "HurtTime"};
+	private static final String[] ORDERS = {"order", "upkeep_order"};
+
+	private final OrderProgress orderProgress = new OrderProgress();
 	private final NpcUpkeep upkeep = new NpcUpkeep(new UpkeepValueProvider.FoodProvider());
 	private final NpcLevels levels = new NpcLevels();
 	private @Nullable NpcCommand command;
@@ -117,6 +130,10 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	private @Nullable BlockPos upkeepPos;
 	private @Nullable BlockPos townHallPos;
 	private boolean waitsForRain;
+	private boolean isAlarmed;
+	private boolean standsGround;
+	private boolean keepsOrders;
+	private @Nullable PlayerOwnedNpc distressedNpc;
 
 	public PlayerOwnedNpc(EntityType<? extends PathfinderMob> entityType, Level world) {
 		super(entityType, world);
@@ -131,6 +148,16 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		super.defineSynchedData(entityData);
 		entityData.define(ROLE, NpcRole.WORKER.ordinal());
 		entityData.define(FOLLOWING, false);
+		entityData.define(OWNER, "");
+	}
+
+	@Override
+	public void onSyncedDataUpdated(EntityDataAccessor<?> data) {
+		super.onSyncedDataUpdated(data);
+		if (OWNER.equals(data) && level().isClientSide()) {
+			String[] parts = entityData.get(OWNER).split(";", 2);
+			owner = parts.length < 2 ? null : new NameAndId(UUID.fromString(parts[0]), parts[1]);
+		}
 	}
 
 	// Role and levels
@@ -142,13 +169,17 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	public void setRole(NpcRole role) {
 		entityData.set(ROLE, role.ordinal());
 		updateGoals();
-		updateAttributes();
+		updateBaseAttributes();
 	}
 
 	/** What the npc does with the item in its main hand, or an empty string when it can't do anything with it. */
 	public String getSubtype() {
-		return switch (getRole()) {
-			case WORKER -> switch (getWorkType()) {
+		return getSubtype(getRole(), getMainHandItem());
+	}
+
+	public static String getSubtype(NpcRole role, ItemStack stack) {
+		return switch (role) {
+			case WORKER -> switch (getWorkType(role, stack)) {
 				case CRAFTING -> "craftsman";
 				case FARMING -> "farmer";
 				case FORESTRY -> "lumberjack";
@@ -157,12 +188,11 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 				case null -> "";
 			};
 			case COMBAT -> {
-				ItemStack stack = getMainHandItem();
 				if (stack.is(ItemTags.AXES)) {
 					yield "medic";
 				} else if (stack.getItem() instanceof HammerItem) {
 					yield "engineer";
-				} else if (isHoldingBow()) {
+				} else if (stack.getItem() instanceof BowItem) {
 					yield "archer";
 				} else if (stack.getItem() instanceof CommandBaton) {
 					yield "commander";
@@ -173,6 +203,17 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		};
 	}
 
+	/** What an npc of a role is called while it holds an item. */
+	public static Component describe(NpcRole role, ItemStack stack) {
+		String subtype = getSubtype(role, stack);
+		return Component.translatable(subtype.isEmpty() ? "item.ancientwarfare.npc_spawner." + role.getSerializedName() : "npc.ancientwarfare." + subtype);
+	}
+
+	@Override
+	protected Component getTypeName() {
+		return describe(getRole(), getMainHandItem());
+	}
+
 	/** The name of the subtype, or of the role when it has none. */
 	public String getJobName() {
 		String subtype = getSubtype();
@@ -181,8 +222,11 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 
 	/** What kind of site this npc can work at. */
 	public @Nullable Workable.WorkType getWorkType() {
-		ItemStack stack = getMainHandItem();
-		if (getRole() != NpcRole.WORKER) {
+		return getWorkType(getRole(), getMainHandItem());
+	}
+
+	private static @Nullable Workable.WorkType getWorkType(NpcRole role, ItemStack stack) {
+		if (role != NpcRole.WORKER) {
 			return null;
 		} else if (stack.is(ItemTags.HOES)) {
 			return Workable.WorkType.FARMING;
@@ -212,21 +256,27 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	}
 
 	public void addExperience(int amount) {
-		if (levels.add(getJobName(), amount)) {
-			updateAttributes();
+		if (levels.add(getJobName(), amount, getMaxLevel())) {
+			updateBaseAttributes();
 		}
 	}
 
-	private void updateAttributes() {
+	private int getMaxLevel() {
+		return getRole().fights() ? AWConfig.npcCombatMaxLevel : AWConfig.npcWorkerMaxLevel;
+	}
+
+	@Override
+	protected void updateBaseAttributes() {
 		getAttribute(Attributes.MAX_HEALTH).setBaseValue((getRole() == NpcRole.COMBAT ? 30 : 20) + getBaseLevel());
-		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1 + getLevel() * BONUS_PER_LEVEL);
+		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1 + getLevel() * AWConfig.npcDamagePerLevel);
+		super.updateBaseAttributes();
 	}
 
 	@Override
 	public void onEquipItem(EquipmentSlot slot, ItemStack oldStack, ItemStack stack) {
 		super.onEquipItem(slot, oldStack, stack);
 		if (slot == EquipmentSlot.MAINHAND) {
-			updateAttributes();
+			updateBaseAttributes();
 		}
 	}
 
@@ -249,19 +299,22 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(0, new OpenDoorGoal(this, true));
+		goalSelector.addGoal(0, new FenceGateGoal(this));
 		goalSelector.addGoal(1, new CommandGoal(this));
 		if (fights) {
 			goalSelector.addGoal(2, new EatGoal(this));
 			goalSelector.addGoal(3, new HungryGoal(this));
 			goalSelector.addGoal(3, new BlockGoal(this));
-			goalSelector.addGoal(4, new NpcBowGoal(this));
+			goalSelector.addGoal(4, new NpcBowGoal(this, () -> isPassenger() ? AWConfig.archerRange / 2 : AWConfig.archerRange, 35));
 			goalSelector.addGoal(4, new NpcMeleeGoal(this));
 			goalSelector.addGoal(5, new FollowGoal(this));
-			goalSelector.addGoal(8, new HealGoal(this, () -> getSubtype().equals("medic")));
+			goalSelector.addGoal(6, new AlarmGoal(this));
+			goalSelector.addGoal(8, new DistressGoal(this));
+			goalSelector.addGoal(8, new HealGoal(this, () -> getSubtype().equals("medic"), () -> 0.5));
 			goalSelector.addGoal(9, new PatrolGoal(this));
 			goalSelector.addGoal(10, new HomeGoal(this, 50, 20));
 
-			goalSelector.addGoal(0, new CommanderGoal(this, () -> getSubtype().equals("commander"), this::isFriendOf));
+			goalSelector.addGoal(0, new CommanderGoal(this, () -> getSubtype().equals("commander") ? 1 : 0, this::isFriendOf));
 			addTargetGoals();
 		} else if (getRole() == NpcRole.SIEGE_ENGINEER) {
 			goalSelector.addGoal(2, new EatGoal(this));
@@ -269,11 +322,13 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 			goalSelector.addGoal(4, new SiegeGoal(this, () -> true));
 			goalSelector.addGoal(5, new FollowGoal(this));
 			goalSelector.addGoal(6, new FleeGoal(this));
+			goalSelector.addGoal(6, new AlarmGoal(this));
 			goalSelector.addGoal(8, new HomeGoal(this, 50, 20));
 			addTargetGoals();
 		} else {
 			goalSelector.addGoal(2, new FollowGoal(this));
 			goalSelector.addGoal(3, new FleeGoal(this));
+			goalSelector.addGoal(3, new AlarmGoal(this));
 			goalSelector.addGoal(4, new EatGoal(this));
 			goalSelector.addGoal(5, new HungryGoal(this));
 			if (getRole() == NpcRole.WORKER) {
@@ -302,6 +357,12 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		}
 	}
 
+	/** Not while it has nothing to eat. */
+	@Override
+	protected boolean healsByItself() {
+		return !upkeep.isHungry();
+	}
+
 	@Override
 	public boolean removeWhenFarAway(double distance) {
 		return false;
@@ -328,6 +389,37 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		return waitsForRain || shouldSleep();
 	}
 
+	public boolean isWaitingForRain() {
+		return waitsForRain;
+	}
+
+	public OrderProgress orderProgress() {
+		return orderProgress;
+	}
+
+	/** Whether there is an alarm at its town hall. */
+	public boolean isAlarmed() {
+		return isAlarmed;
+	}
+
+	/** The friend that called for help. */
+	public @Nullable PlayerOwnedNpc getDistressedNpc() {
+		return distressedNpc;
+	}
+
+	public void respondToDistress(@Nullable PlayerOwnedNpc npc) {
+		distressedNpc = npc;
+	}
+
+	@Override
+	public boolean standsGround() {
+		return standsGround;
+	}
+
+	public void setStandsGround(boolean standsGround) {
+		this.standsGround = standsGround;
+	}
+
 	// Commands
 
 	public void handlePlayerCommand(NpcCommand command) {
@@ -339,7 +431,11 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 			}
 			case SET_HOME -> getHome().set(command.pos().orElseThrow().above());
 			case CLEAR_HOME -> getHome().clear();
-			case SET_UPKEEP -> upkeepPos = command.pos().orElseThrow();
+			case SET_UPKEEP -> {
+				if (UpkeepOrder.canEatAt(level(), command.pos().orElseThrow())) {
+					upkeepPos = command.pos().orElseThrow();
+				}
+			}
 			case CLEAR_UPKEEP -> upkeepPos = null;
 			case CLEAR_COMMAND -> this.command = null;
 			case MOVE, ATTACK_AREA, GUARD -> {
@@ -367,6 +463,7 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		return entityData.get(FOLLOWING);
 	}
 
+	@Override
 	public @Nullable Player getFollowedPlayer() {
 		return followedPlayer == null ? null : level().getPlayerByUUID(followedPlayer);
 	}
@@ -412,12 +509,36 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		return townHallPos;
 	}
 
+	/** Its town hall, when that is loaded, still exists and has an owner that it listens to. */
+	private @Nullable TownHallBlockEntity getTownHall() {
+		if (townHallPos == null || !level().isLoaded(townHallPos)) {
+			return null;
+		}
+		if (level().getBlockEntity(townHallPos) instanceof TownHallBlockEntity townHall && obeys(townHall.getOwner())) {
+			return townHall;
+		}
+		townHallPos = null;
+		return null;
+	}
+
 	/** Called every now and then by the town halls that are close enough. The npc belongs to the closest one. */
 	public void onTownHallNearby(BlockPos pos) {
-		boolean exists = townHallPos != null && (!level().isLoaded(townHallPos) || level().getBlockEntity(townHallPos) instanceof TownHallBlockEntity);
-		if (!exists || townHallPos.distSqr(blockPosition()) > pos.distSqr(blockPosition())) {
+		getTownHall();
+		if (townHallPos == null || townHallPos.distSqr(blockPosition()) > pos.distSqr(blockPosition())) {
 			townHallPos = pos;
 		}
+		TownHallBlockEntity townHall = getTownHall();
+		isAlarmed = townHall != null && townHall.isAlarmActive();
+	}
+
+	@Override
+	public @Nullable Entity teleport(TeleportTransition transition) {
+		if (transition.newLevel() != level()) {
+			townHallPos = null;
+			upkeepPos = null;
+			isAlarmed = false;
+		}
+		return super.teleport(transition);
 	}
 
 	// Trading
@@ -442,12 +563,17 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	}
 
 	@Override
+	protected @Nullable Component whyNoTrades() {
+		return getBackpack() == null ? Component.translatable("gui.ancientwarfare.trade.no_backpack") : super.whyNoTrades();
+	}
+
+	@Override
 	public boolean trade(Player player, int index) {
 		BackpackContainer backpack = getBackpack();
 		if (backpack == null || !getOffers().get(index).trade().perform(player, SidedContainer.of(backpack))) {
 			return false;
 		}
-		addExperience(XP_PER_TRADE);
+		addExperience(AWConfig.npcXpPerTrade);
 		return true;
 	}
 
@@ -458,7 +584,25 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	}
 
 	public void setOwner(Player player) {
-		owner = player.nameAndId();
+		setOwner(player.nameAndId());
+	}
+
+	public void setOwner(@Nullable NameAndId owner) {
+		this.owner = owner;
+		entityData.set(OWNER, owner == null ? "" : owner.id() + ";" + owner.name());
+	}
+
+	public String getOwnerName() {
+		return owner == null ? "" : owner.name();
+	}
+
+	/** Whether it belongs to that player or to somebody on the same team. Those without an owner listen to everyone, and so do town halls without one. */
+	public boolean obeys(@Nullable NameAndId other) {
+		if (owner == null || other == null || owner.id().equals(other.id())) {
+			return true;
+		}
+		PlayerTeam team = getTeam();
+		return team != null && team.isAlliedTo(level().getScoreboard().getPlayersTeam(other.name()));
 	}
 
 	@Override
@@ -492,12 +636,13 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 
 	@Override
 	public boolean isHostileTowards(Entity entity) {
-		return switch (entity) {
+		// Everyone is a customer.
+		return getRole() != NpcRole.TRADER && switch (entity) {
 			case Player _ -> owner != null && !isFriendOf(entity);
 			case PlayerOwnedNpc npc -> npc.getRole() != NpcRole.TRADER && owner != null && npc.owner != null && !isFriendOf(npc);
 			case FactionNpc npc -> npc.isHostileTowards(this);
 			// Fighting these does more harm than leaving them alone.
-			case Creeper _ -> false;
+			case Creeper _, Enderman _, Warden _ -> false;
 			default -> entity instanceof Enemy;
 		};
 	}
@@ -509,9 +654,18 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 
 	// Fighting
 
+	private boolean hasFemaleVoice() {
+		return getSkin().type() != NpcSkin.Type.DEFAULT && getSkin().slim();
+	}
+
+	@Override
+	public NpcSounds getSounds() {
+		return hasFemaleVoice() ? NpcSounds.get("human_female") : super.getSounds();
+	}
+
 	@Override
 	protected float getArrowInaccuracy() {
-		return (float) (3.0 - 3.0 * Math.sqrt((double) getBaseLevel() / NpcLevels.MAX_LEVEL));
+		return (float) (3.0 - 3.0 * Math.sqrt((double) getBaseLevel() / AWConfig.npcCombatMaxLevel));
 	}
 
 	@Override
@@ -526,36 +680,47 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	public boolean doHurtTarget(ServerLevel level, Entity target) {
 		boolean hit = super.doHurtTarget(level, target);
 		if (hit) {
-			addExperience(XP_PER_HIT);
+			addExperience(AWConfig.npcXpPerAttack);
 		}
 		return hit;
 	}
 
 	@Override
 	public boolean killedEntity(ServerLevel level, LivingEntity entity, DamageSource source) {
-		addExperience(XP_PER_KILL);
+		addExperience(AWConfig.npcXpPerKill);
 		return super.killedEntity(level, entity, source);
 	}
 
 	@Override
 	public boolean wantsToPickUp(ServerLevel level, ItemStack stack) {
 		EquipmentSlot slot = getEquipmentSlotForItem(stack);
-		return (slot.isArmor() || stack.has(DataComponents.WEAPON)) && getItemBySlot(slot).isEmpty() && super.wantsToPickUp(level, stack);
+		boolean fits = getItemBySlot(slot).isEmpty() || slot == EquipmentSlot.MAINHAND && getMainHandItem().is(stack.getItem());
+		return (slot.isArmor() || stack.has(DataComponents.WEAPON)) && fits && super.wantsToPickUp(level, stack);
 	}
 
 	@Override
 	public void die(DamageSource source) {
 		Component message = source.getLocalizedDeathMessage(this);
 		boolean wasDead = dead;
+		TownHallBlockEntity townHall = level().isClientSide() ? null : getTownHall();
+		keepsOrders = townHall != null && AWConfig.npcKeepsOrdersOnDeath;
 		super.die(source);
-		if (!wasDead && dead && townHallPos != null && level().isLoaded(townHallPos) && level().getBlockEntity(townHallPos) instanceof TownHallBlockEntity townHall) {
-			// It dropped everything it had already.
-			CompoundTag data = saveForItem();
-			for (String key : new String[]{"equipment", "order", "upkeep_order", "drop_chances", "Health", "DeathTime", "HurtTime"}) {
+		if (wasDead || !dead || townHall == null) {
+			return;
+		}
+		// It dropped everything else that it had already.
+		CompoundTag data = saveForItem();
+		for (String key : LOST_AT_DEATH) {
+			data.remove(key);
+		}
+		if (keepsOrders) {
+			getItems().clearContent();
+		} else {
+			for (String key : ORDERS) {
 				data.remove(key);
 			}
-			townHall.addDeath(new TownHallBlockEntity.Death(message, data));
 		}
+		townHall.addDeath(new TownHallBlockEntity.Death(getName(), getTypeName(), message, blockPosition(), false, data));
 	}
 
 	/** Puts a dead npc back in the world, weak and without anything. It works for the owner of the priest from now on. */
@@ -565,7 +730,7 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 			return false;
 		}
 		TypedEntityData.of(npc.getType(), data).loadInto(npc);
-		npc.owner = priest.owner;
+		npc.setOwner(priest.owner);
 		npc.townHallPos = priest.townHallPos;
 		npc.setHealth(npc.getMaxHealth() / 2);
 		npc.snapTo(priest.getX(), priest.getY(), priest.getZ(), priest.getYRot(), 0);
@@ -575,6 +740,9 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
 		super.dropCustomDeathLoot(level, source, killedByPlayer);
+		if (keepsOrders) {
+			return;
+		}
 		for (ItemStack stack : getItems().removeAllItems()) {
 			spawnAtLocation(level, stack);
 		}
@@ -587,7 +755,9 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		super.readAdditionalSaveData(values);
 		upkeep.read(values);
 		levels.read(values);
-		owner = values.read("owner", NameAndId.CODEC).orElse(null);
+		setOwner(values.read("owner", NameAndId.CODEC).orElse(null));
+		standsGround = values.getBooleanOr("stands_ground", false);
+		orderProgress.read(values);
 		followedPlayer = values.read("followed_player", UUIDUtil.CODEC).orElse(null);
 		entityData.set(FOLLOWING, followedPlayer != null);
 		upkeepPos = values.read("upkeep_pos", BlockPos.CODEC).orElse(null);
@@ -600,9 +770,14 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 
 	@Override
 	protected void addAdditionalSaveData(ValueOutput values) {
+		if (!getHome().exists()) {
+			getHome().set(townHallPos != null ? townHallPos : blockPosition());
+		}
 		super.addAdditionalSaveData(values);
 		upkeep.write(values);
 		levels.write(values);
+		orderProgress.write(values);
+		values.putBoolean("stands_ground", standsGround);
 		values.store("role", NpcRole.CODEC, getRole());
 		values.storeNullable("owner", NameAndId.CODEC, owner);
 		values.storeNullable("followed_player", UUIDUtil.CODEC, followedPlayer);
@@ -623,7 +798,7 @@ public class PlayerOwnedNpc extends BaseNpc implements TraceableEntity {
 		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level().registryAccess());
 		addAdditionalSaveData(output);
 		// These only make sense where it was picked up.
-		for (String key : new String[]{"followed_player", "upkeep_pos", "town_hall", "command", "home", "leash"}) {
+		for (String key : new String[]{"followed_player", "upkeep_pos", "town_hall", "command", "home", "leash", "order_index", "order_ticks", "order_restock_point"}) {
 			output.discard(key);
 		}
 		return output.buildResult();

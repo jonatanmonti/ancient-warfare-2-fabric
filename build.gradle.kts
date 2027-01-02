@@ -97,6 +97,8 @@ fabricApi {
         modId = "ancientwarfare-gametest"
         enableGameTests = false
         enableClientGameTests = true
+        // The second game of the test with two players.
+        if (System.getenv("AW_JOIN") != null) username = "Second"
         // The dedicated server test only runs for people who accepted the EULA themselves.
         eula = rootProject.file("run/eula.txt").let { it.exists() && it.readLines().contains("eula=true") }
     }
@@ -200,6 +202,8 @@ if (sc.current.parsed >= "26.3") {
     tasks.register<net.fabricmc.loom.task.prod.ClientProductionRunTask>("runProductionTest") {
         // -Pwithout only starts the game with the libraries, to see if a problem comes from the mod.
         if (project.hasProperty("without")) mods.setFrom(configurations.named("productionRuntimeMods")) else mods.from(gametestJar)
+        // -PextraMods=folder adds the jars of other mods.
+        findProperty("extraMods")?.let { mods.from(fileTree(it) { include("*.jar") }) }
         jvmArgs.add("-Dfabric.client.gametest")
         runDir = layout.buildDirectory.dir("run/production")
     }

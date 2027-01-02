@@ -48,6 +48,7 @@ public class LegacyBiomes {
 			case "frozen_ocean" -> new String[]{"frozen_ocean", "deep_frozen_ocean"};
 			case "river" -> new String[]{"river"};
 			case "frozen_river" -> new String[]{"frozen_river"};
+			case "hell" -> new String[]{"nether_wastes", "crimson_forest", "warped_forest", "soul_sand_valley", "basalt_deltas"};
 			default -> new String[0];
 		};
 		return java.util.Arrays.stream(names).map(Identifier::withDefaultNamespace).toList();

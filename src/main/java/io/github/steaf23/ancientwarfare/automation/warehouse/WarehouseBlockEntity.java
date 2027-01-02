@@ -30,7 +30,6 @@ import java.util.Map;
  */
 public class WarehouseBlockEntity extends BoundedWorksiteBlockEntity implements ItemSource {
 
-	private static final int MAX_WIDTH = 16;
 	private static final int HEIGHT = 4;
 	private static final int SEARCH_TIME = 20;
 	private static final double ACTION_COST = 0.25;
@@ -65,7 +64,7 @@ public class WarehouseBlockEntity extends BoundedWorksiteBlockEntity implements 
 
 	@Override
 	public int getMaxWidth() {
-		return hasUpgrade(StandardUpgrade.SIZE_LARGE) ? MAX_WIDTH * 4 : hasUpgrade(StandardUpgrade.SIZE_MEDIUM) ? MAX_WIDTH * 2 : MAX_WIDTH;
+		return hasUpgrade(StandardUpgrade.SIZE_LARGE) ? 16 : hasUpgrade(StandardUpgrade.SIZE_MEDIUM) ? 9 : 5;
 	}
 
 	@Override

@@ -51,7 +51,7 @@ public class AWSounds {
 	public static final ResourceKey<BlockSoundSet> COIN_STACK_BLOCK = ResourceKey.create(Registries.BLOCK_SOUND_SET, AncientWarfare.id("coin_stack"));
 	public static final ResourceKey<BlockSoundSet> URN = ResourceKey.create(Registries.BLOCK_SOUND_SET, AncientWarfare.id("urn"));
 
-	private static SoundEvent registerSound(String id) {
+	public static SoundEvent registerSound(String id) {
 		Identifier identifier = AncientWarfare.id(id);
 		return Registry.register(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
 	}

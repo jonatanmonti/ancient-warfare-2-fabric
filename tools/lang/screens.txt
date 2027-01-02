@@ -1,0 +1,654 @@
+# The end of a key = Spanish = Portuguese. ~ is ancientwarfare.
+[command.~.]
+faction.changed=La reputación de %s con %s ahora es %s=A reputação de %s com %s agora é %s
+faction.changed_all=La reputación de %s con todas las facciones que cambian de opinión ahora es %s=A reputação de %s com todas as facções que mudam de opinião agora é %s
+faction.fixed=Lo que %s piensa de los jugadores no cambia nunca=O que %s pensa dos jogadores nunca muda
+faction.player=Reputación de %s:=Reputação de %s:
+faction.unknown=No hay ninguna facción llamada %s=Não há nenhuma facção chamada %s
+faction.value=%s: %s=%s: %s
+research.added=%s ahora conoce %s=%s agora conhece %s
+research.cleared=%s ya no sabe nada=%s não sabe mais nada
+research.filled=%s ahora lo sabe todo=%s agora sabe tudo
+research.removed=%s ya no conoce %s=%s não conhece mais %s
+research.unknown=No hay ninguna investigación llamada %s=Não há nenhuma pesquisa chamada %s
+structure.built=%s se construyó en %s=%s foi construída em %s
+structure.deleted=%s se borró=%s foi apagada
+structure.exporting=%s de %s estructuras guardadas=%s de %s estruturas salvas
+structure.here=Esto es %s=Isto é %s
+structure.nearest=La estructura conocida más cercana es %s, en %s=A estrutura conhecida mais próxima é %s, em %s
+structure.no_scanner=No hay ningún escáner de %s en el terreno cargado=Não há nenhum escâner de %s no terreno carregado
+structure.none=Aquí no hay ninguna estructura=Não há nenhuma estrutura aqui
+structure.not_exported=No se pudo guardar %s=Não foi possível salvar %s
+structure.not_ready=Hace falta en la mano un escáner de estructuras con dos esquinas, el lugar de enfrente y un nombre=É preciso ter na mão um escâner de estruturas com dois cantos, o lugar da frente e um nome
+structure.not_scanned=%s no se escaneó en este mundo=%s não foi escaneada neste mundo
+structure.scanners=Guardando otra vez las estructuras de %s escáneres=Salvando de novo as estruturas de %s escâneres
+structure.unknown=No hay ninguna estructura %s=Não há nenhuma estrutura %s
+[death.attack.~.]
+battering_ram=%s murió por un ariete=%s foi morto por um aríete
+battering_ram.player=%s murió por el ariete de %s=%s foi morto pelo aríete de %s
+vehicle_explosive_missile=%s voló en pedazos por un arma de asedio=%s foi explodido por uma arma de cerco
+vehicle_explosive_missile.player=%s voló en pedazos por un arma de asedio de %s=%s foi explodido por uma arma de cerco de %s
+vehicle_flame_missile=%s ardió por un arma de asedio=%s foi queimado por uma arma de cerco
+vehicle_flame_missile.player=%s ardió por un arma de asedio de %s=%s foi queimado por uma arma de cerco de %s
+vehicle_missile=%s murió por un arma de asedio=%s foi atingido por uma arma de cerco
+vehicle_missile.player=%s murió por un arma de asedio de %s=%s foi atingido por uma arma de cerco de %s
+[entity.~.]
+faction_npc=Personaje de facción=NPC de Facção
+player_owned_npc=Personaje propio=NPC Próprio
+vehicle=Vehículo=Veículo
+vehicle_missile=Proyectil=Projétil
+[gui.~.]
+auto_crafting.ingredients=Ingredientes=Ingredientes
+backpack.size=Espacios: %s=Espaços: %s
+baton.attack=Atacar=Atacar
+baton.clear=Borrar la orden=Limpar a ordem
+baton.clear_home=Borrar el hogar=Limpar o lar
+baton.clear_upkeep=Borrar el punto de abastecimiento=Limpar o ponto de abastecimento
+baton.command=Pulsar %s para darles la orden=Pressione %s para dar a ordem
+baton.commanding=Al mando de (%s):=No comando de (%s):
+baton.mode=Orden: %s=Ordem: %s
+baton.move=Moverse o vigilar=Mover ou vigiar
+baton.select=Usar en los personajes propios para seleccionarlos=Use nos seus NPCs para selecioná-los
+baton.set_home=Fijar el hogar=Definir o lar
+baton.set_upkeep=Fijar el punto de abastecimiento=Definir o ponto de abastecimento
+baton.switch_mode=Agacharse y usar en el aire, o agacharse y girar la rueda del mouse, para cambiar de orden=Agache e use no ar, ou agache e gire a roda do mouse, para trocar a ordem
+baton.target=Objetivo:=Alvo:
+chunk_loader.help=Clic en los chunks que deben quedar cargados=Clique nos chunks que devem ficar carregados
+construction.box=Paredes entre las esquinas=Paredes entre os cantos
+construction.lake=Llenar un pozo=Encher um buraco
+construction.layer=Reemplazar una capa=Substituir uma camada
+construction.solid=Llenar entre las esquinas=Encher entre os cantos
+crafting.other_recipe=Receta %s de %s con estos objetos=Receita %s de %s com estes itens
+direction.down=Abajo=Baixo
+direction.east=Este=Leste
+direction.north=Norte=Norte
+direction.south=Sur=Sul
+direction.up=Arriba=Cima
+direction.west=Oeste=Oeste
+drafting.choose=Elegir=Escolher
+drafting.missing=Faltan %s=Faltam %s
+drafting.needed=Todavía falta=Ainda falta
+drafting.progress=%s de %s usados=%s de %s usados
+drafting.start=Empezar=Começar
+drafting.stop=Parar=Parar
+energy=Energía: %s / %s=Energia: %s / %s
+gate.owner=Dueño=Dono
+gate.repack=Guardar portón=Guardar portão
+hammer.rotate_mode=Modo: girar bloques=Modo: girar blocos
+hammer.switch_mode=Agacharse y usar en el aire para cambiar de modo=Agache e use no ar para trocar de modo
+hammer.work_mode=Modo: trabajar=Modo: trabalhar
+loot.clear=Quitar=Remover
+loot.container=Colocar esto:=Colocar isto:
+loot.effect.add=Agregar efecto=Adicionar efeito
+loot.effect.level=Nivel=Nível
+loot.effect.seconds=Segundos=Segundos
+loot.effect.select=Elegir el efecto=Escolher o efeito
+loot.effects=Poción arrojadiza=Poção arremessável
+loot.entity=Criatura: %s=Criatura: %s
+loot.entity.select=Elegir la criatura=Escolher a criatura
+loot.message=Mensaje=Mensagem
+loot.none=nada=nada
+loot.page.loot=Botín=Saque
+loot.page.trap=Trampa=Armadilha
+loot.rolls=Cuántas veces=Quantas vezes
+loot.select=Elegir el botín=Escolher o saque
+loot.table=Botín: %s=Saque: %s
+mailbox.add=Agregar=Adicionar
+mailbox.delete=Borrar=Apagar
+mailbox.name=Este buzón=Esta caixa
+mailbox.new_name=Nombre nuevo=Nome novo
+mailbox.private=Privado=Privado
+mailbox.private.tooltip=Los nombres privados son solo para uno. Los públicos los puede usar cualquiera=Nomes privados são só seus. Os públicos podem ser usados por todos
+mailbox.public=Público=Público
+mailbox.target=Enviar a=Enviar para
+npc.armor_override=Armadura (-1: normal)=Armadura (-1: padrão)
+npc.can_move=Puede moverse=Pode se mover
+npc.creative=Modo creativo=Modo criativo
+npc.damage_override=Daño de ataque (-1: normal)=Dano de ataque (-1: padrão)
+npc.follow=Seguir o dejar de seguir. También sirve agacharse y usar al personaje=Seguir ou parar de seguir. Também funciona agachar e usar o NPC
+npc.food=Comida: %s=Comida: %s
+npc.health=Vida: %s / %s=Vida: %s / %s
+npc.health_override=Vida máxima (-1: normal)=Vida máxima (-1: padrão)
+npc.hungry=Con hambre=Com fome
+npc.level=Nivel: %s (total %s)=Nível: %s (total %s)
+npc.recall=Guardar al personaje en el inventario=Guardar o NPC no inventário
+npc.slot.boots=Botas=Botas
+npc.slot.chest=Peto=Peitoral
+npc.slot.helmet=Casco=Capacete
+npc.slot.legs=Grebas=Calças
+npc.slot.main_hand=Arma o herramienta=Arma ou ferramenta
+npc.slot.offhand=Escudo u otro objeto=Escudo ou outro item
+npc.slot.order=Órdenes=Ordens
+npc.slot.upkeep_order=Orden de abastecimiento=Ordem de abastecimento
+npc.stands_ground=Mantener posición=Manter posição
+npc.stands_ground.tooltip=Dispara a los enemigos, pero no los persigue=Atira nos inimigos, mas não os persegue
+options.filter=Filtro: =Filtro: 
+options.none=Ninguna criatura como: "%s"=Nenhuma criatura como: "%s"
+options.title=Elegir criatura=Escolher criatura
+order.add_inventory=Usar en un cofre para agregarlo=Use em um baú para adicioná-lo
+order.add_position=Usar en un bloque para agregarlo=Use em um bloco para adicioná-lo
+order.add_trade=Agregar trato=Nova troca
+order.choose_side=Agregar a este lado los objetos que se elijan=Adicionar a este lado os itens escolhidos
+order.components=Si un objeto con otro nombre o encantamiento cuenta como el mismo=Se um item com outro nome ou encantamento conta como o mesmo
+order.components.checked=Mismos datos=Mesmos dados
+order.components.ignored=Ignorar datos=Ignorar dados
+order.damage=Si un objeto gastado cuenta como el mismo=Se um item gasto conta como o mesmo
+order.damage.checked=Mismo desgaste=Mesmo desgaste
+order.damage.ignored=Ignorar desgaste=Ignorar desgaste
+order.input=Da=Dá
+order.items=Elegir los objetos=Escolher os itens
+order.items.help=Clic izquierdo: +1, clic derecho: -1=Clique esquerdo: +1, clique direito: -1
+order.less_time=Un minuto menos=Um minuto a menos
+order.minutes=%s min=%s min
+order.more_time=Un minuto más=Um minuto a mais
+order.move_down=Bajar=Descer
+order.move_up=Subir=Subir
+order.open=Usar en el aire para editar=Use no ar para editar
+order.output=Recibe=Recebe
+order.point_count=Puntos: %s=Pontos: %s
+order.position_added=Agregado a la orden=Adicionado à ordem
+order.position_refused=Esto no se puede agregar a la orden=Isto não pode ser adicionado à ordem
+order.priority=Cuándo va el personaje a otra obra=Quando o NPC vai para outra obra
+order.priority.route=Ruta=Rota
+order.priority.site_need=Más necesaria=Mais necessária
+order.priority.timed=Por tiempo=Por tempo
+order.restock=Reponer=Repor
+order.restock.tooltip=De dónde saca el comerciante sus mercancías y dónde deja las ganancias. Usar la orden en un cofre para agregarlo=De onde o comerciante tira suas mercadorias e onde deixa os ganhos. Use a ordem em um baú para adicioná-lo
+order.shift=Cuándo trabaja el personaje=Quando o NPC trabalha
+order.shift.day=Turno de día=Turno do dia
+order.shift.night=Turno de noche=Turno da noite
+order.side=Lado del que se saca=Lado de onde tirar
+order.stops=Paradas=Paradas
+order.stops.tooltip=Dónde espera el comerciante a los clientes. Usar la orden en el suelo para agregar un lugar=Onde o comerciante espera os clientes. Use a ordem no chão para adicionar um lugar
+order.toggle_restock=Reponer después de esta parada=Repor depois desta parada
+order.trades=Tratos=Trocas
+order.trades.tooltip=Lo que vende el comerciante=O que o comerciante vende
+order.upkeep_amount=Comida que toma=Comida que pega
+quill.work=Usar en una mesa de investigación para acelerarla=Use em uma mesa de pesquisa para acelerá-la
+research.added_progress=La nota ayudó con la investigación actual=A nota ajudou na pesquisa atual
+research.adjacent=Al lado: %s=Ao lado: %s
+research.book_bound=El libro ya tiene el nombre escrito=O livro já tem o nome escrito
+research.current_goal=Meta: %s=Meta: %s
+research.in_queue=En investigación=Em pesquisa
+research.info=Abrir=Abrir
+research.input=Entrada=Entrada
+research.inventory_direction=Dónde está el inventario, visto desde la mesa=Onde está o inventário, visto da mesa
+research.inventory_side=De qué lado del inventario se saca=De qual lado do inventário tirar
+research.known=Conocida=Conhecida
+research.known_count=Investigaciones conocidas: %s de %s=Pesquisas conhecidas: %s de %s
+research.learnable_research=Se puede aprender=Pode ser aprendido
+research.learned=¡Aprendiste %s con la nota de investigación!=Você aprendeu %s com a nota de pesquisa!
+research.needed=Hace falta=Necessário
+research.no_research=Ninguna=Nenhuma
+research.no_researcher=Sin investigador=Sem pesquisador
+research.progress=Progreso=Progresso
+research.queued_research=En la lista=Na fila
+research.research_needed=Investigación necesaria:=Pesquisa necessária:
+research.research_queue=Investigaciones=Fila de pesquisa
+research.researcher=Investigador: %s=Pesquisador: %s
+research.resources_needed=Materiales necesarios:=Materiais necessários:
+research.select=Elegir un tema en la página izquierda para leer sobre él.=Escolha um assunto na página esquerda para ler sobre ele.
+research.time=Tiempo de investigación: %s segundos=Tempo de pesquisa: %s segundos
+research.unknown=Desconocida=Desconhecida
+research.use_adjacent_inventory=Tomar también materiales del inventario de al lado=Pegar também materiais do inventário ao lado
+research.use_to_bind=Usar para escribir el nombre propio=Use para escrever o seu nome
+research.use_to_learn=Usar para aprender, o para ayudar con la investigación actual=Use para aprender, ou para ajudar na pesquisa atual
+research.use_to_view=Usar para leer=Use para ler
+route.deposit_all_except=Poner excepto=Pôr exceto
+route.deposit_all_except.tooltip=Intenta PONER TODOS los objetos EXCEPTO los marcados EN el inventario de destino. No importan las cantidades: sigue hasta que el destino se llene o al mensajero no le quede nada.=Tenta PÔR TODOS os itens EXCETO os marcados NO inventário de destino. As quantidades não importam: continua até o destino encher ou o mensageiro não ter mais nada.
+route.deposit_all_of=Poner todo=Pôr tudo
+route.deposit_all_of.tooltip=Intenta PONER TODOS los marcados EN el inventario de destino. No importan las cantidades: sigue hasta que el destino se llene o al mensajero no le quede ninguno.=Tenta PÔR TODOS os marcados NO inventário de destino. As quantidades não importam: continua até o destino encher ou o mensageiro não ter mais nenhum.
+route.deposit_exact=Poner exacto=Pôr exato
+route.deposit_exact.tooltip=Intenta PONER la cantidad EXACTA EN el inventario de destino. Si el mensajero no tiene EXACTAMENTE esa cantidad, o no cabe COMPLETA, no pone nada.=Tenta PÔR a quantidade EXATA NO inventário de destino. Se o mensageiro não tiver EXATAMENTE essa quantidade, ou ela não couber INTEIRA, não põe nada.
+route.deposit_ratio=Poner parte=Pôr parte
+route.deposit_ratio.tooltip=Intenta PONER una parte de los marcados EN el inventario de destino. La cantidad del filtro es la parte: 2 es la mitad, 3 es un tercio, etc.=Tenta PÔR uma parte dos marcados NO inventário de destino. A quantidade do filtro é a parte: 2 é a metade, 3 é um terço, etc.
+route.fill_courier_to=Tomar hasta=Pegar até
+route.fill_courier_to.tooltip=Intenta TOMAR estas cantidades DEL inventario de destino. El mensajero no toma nada si ya lleva esa cantidad (o más) en la mochila.=Tenta PEGAR estas quantidades DO inventário de destino. O mensageiro não pega nada se já leva essa quantidade (ou mais) na mochila.
+route.fill_minimum=Llenar mínimo=Encher mínimo
+route.fill_minimum.tooltip=Intenta LLENAR el inventario de destino CON un MÍNIMO de estas cantidades. Igual que 'Llenar hasta', pero solo pone algo si el destino queda con AL MENOS esa cantidad. Se comprueba POR CADA PILA.=Tenta ENCHER o inventário de destino COM um MÍNIMO destas quantidades. Igual a 'Encher até', mas só põe algo se o destino ficar com PELO MENOS essa quantidade. É verificado POR PILHA.
+route.fill_target_to=Llenar hasta=Encher até
+route.fill_target_to.tooltip=Intenta LLENAR el inventario de destino HASTA estas cantidades. El mensajero no deja nada si el inventario ya tiene esas cantidades (o más).=Tenta ENCHER o inventário de destino ATÉ estas quantidades. O mensageiro não deixa nada se o inventário já tem essas quantidades (ou mais).
+route.take_minimum=Tomar mínimo=Pegar mínimo
+route.take_minimum.tooltip=Intenta TOMAR un MÍNIMO de estas cantidades DEL inventario de destino. Igual que 'Tomar hasta', pero solo toma algo si el mensajero queda con AL MENOS esa cantidad. Se comprueba POR CADA PILA.=Tenta PEGAR um MÍNIMO destas quantidades DO inventário de destino. Igual a 'Pegar até', mas só pega algo se o mensageiro ficar com PELO MENOS essa quantidade. É verificado POR PILHA.
+route.withdraw_all_except=Tomar excepto=Pegar exceto
+route.withdraw_all_except.tooltip=Intenta TOMAR TODOS los objetos EXCEPTO los marcados DEL inventario de destino. No importan las cantidades: sigue hasta llenar la mochila o hasta que no quede nada.=Tenta PEGAR TODOS os itens EXCETO os marcados DO inventário de destino. As quantidades não importam: continua até encher a mochila ou não restar nada.
+route.withdraw_all_of=Tomar todo=Pegar tudo
+route.withdraw_all_of.tooltip=Intenta TOMAR TODOS los marcados DEL inventario de destino. No importan las cantidades: sigue hasta llenar la mochila o hasta que no quede ninguno.=Tenta PEGAR TODOS os marcados DO inventário de destino. As quantidades não importam: continua até encher a mochila ou não restar nenhum.
+route.withdraw_exact=Tomar exacto=Pegar exato
+route.withdraw_exact.tooltip=Intenta TOMAR la cantidad EXACTA DEL inventario de destino. Si no hay EXACTAMENTE esa cantidad, o el mensajero no puede llevarla COMPLETA, no toma nada.=Tenta PEGAR a quantidade EXATA DO inventário de destino. Se não houver EXATAMENTE essa quantidade, ou o mensageiro não puder levá-la INTEIRA, não pega nada.
+route.withdraw_ratio=Tomar parte=Pegar parte
+route.withdraw_ratio.tooltip=Intenta TOMAR una parte de los marcados DEL inventario de destino. La cantidad del filtro es la parte: 2 es la mitad, 3 es un tercio, etc.=Tenta PEGAR uma parte dos marcados DO inventário de destino. A quantidade do filtro é a parte: 2 é a metade, 3 é um terço, etc.
+scanner=Guardar estructura=Salvar estrutura
+scanner.adapts=Se adapta al bioma=Adapta-se ao bioma
+scanner.biome=Bioma del terreno=Bioma do terreno
+scanner.biome.tooltip=El terreno de la estructura pasa a ser de este bioma, por ejemplo minecraft:desert. Vacío no cambia nada.=O terreno da estrutura passa a ser deste bioma, por exemplo minecraft:desert. Vazio não muda nada.
+scanner.blacklist=Todos menos los marcados=Todos menos os marcados
+scanner.border=Borde=Borda
+scanner.cluster=Valor=Valor
+scanner.fill=Relleno=Aterro
+scanner.keep=Dejar=Manter
+scanner.keeps_terrain=Deja el terreno=Mantém o terreno
+scanner.leveling=Nivelado=Nivelamento
+scanner.max_height=Más alto=Mais alto
+scanner.max_water_depth=Agua máx.=Água máx.
+scanner.min_height=Más bajo=Mais baixo
+scanner.min_water_depth=Agua mín.=Água mín.
+scanner.name=Nombre=Nome
+scanner.not_ready=Primero hay que marcar la estructura con el escáner=Primeiro marque a estrutura com o escâner
+scanner.page.biomes=Biomas=Biomas
+scanner.page.dimensions=Dimensiones=Dimensões
+scanner.page.general=General=Geral
+scanner.page.terrain=Terreno=Terreno
+scanner.peaceful=Sin monstruos=Sem monstros
+scanner.restore=Restaurar=Restaurar
+scanner.save=Guardar=Salvar
+scanner.shows_box=Mostrar la caja=Mostrar a caixa
+scanner.spacing=Distancia=Distância
+scanner.survival=En mesa de planos=Na mesa de projetos
+scanner.territory=Territorio=Território
+scanner.type=Lugar=Lugar
+scanner.type.ground=Suelo=Chão
+scanner.type.harbor=Puerto=Porto
+scanner.type.island=Isla=Ilha
+scanner.type.sky=Cielo=Céu
+scanner.type.underground=Subterráneo=Subterrâneo
+scanner.type.underwater=Submarino=Submarino
+scanner.type.water=Agua=Água
+scanner.unique=Una sola vez=Só uma vez
+scanner.weight=Peso=Peso
+scanner.whitelist=Solo los marcados=Só os marcados
+scanner.world_gen=En el mundo=No mundo
+side.bottom=Abajo=Baixo
+side.front=Frente=Frente
+side.left=Izquierda=Esquerda
+side.rear=Atrás=Atrás
+side.right=Derecha=Direita
+side.top=Arriba=Cima
+skin=Apariencia=Aparência
+skin.choose_texture=Elegir un aspecto=Escolher uma skin
+skin.choose_type=Elegir un tipo de personaje=Escolher um tipo de NPC
+skin.default=Normal=Padrão
+skin.npc=Otro personaje=Outro NPC
+skin.of_player=Aspecto de %s=Skin de %s
+skin.player=Aspecto de un jugador=Skin de um jogador
+skin.player_name=Nombre del jugador=Nome do jogador
+skin.random=Aspecto al azar=Skin aleatória
+skin.slim=Brazos finos=Braços finos
+songs=Canciones=Músicas
+songs.only_for_players=Solo con jugadores cerca=Só com jogadores por perto
+songs.pause=Pausa: %s s=Pausa: %s s
+songs.random=Orden al azar=Ordem aleatória
+sound_block=Sonidos=Sons
+sound_block.add=Agregar=Novo
+sound_block.change=Cambiar=Mudar
+sound_block.choose=Elegir un sonido=Escolher um som
+sound_block.in_range=Con jugadores cerca=Com alguém perto
+sound_block.loop=Todo el tiempo=O tempo todo
+sound_block.max_delay=Pausa máx. (s)=Pausa máx. (s)
+sound_block.min_delay=Pausa mín. (s)=Pausa mín. (s)
+sound_block.mode=Suena=Toca
+sound_block.on_entry=Al acercarse un jugador=Quando um jogador chega perto
+sound_block.play=Oír=Ouvir
+sound_block.player_range=Jugadores a=Jogadores a
+sound_block.repetitions=Repeticiones=Repetições
+sound_block.sound_range=Se oye a=Ouve-se a
+sound_block.stops_when_claimed=Termina al reclamarlo=Termina ao reivindicar
+sound_block.time=Hora=Hora
+sound_block.time.any=Cualquiera=Qualquer
+sound_block.time.day=Día=Dia
+sound_block.time.night=Noche=Noite
+sound_block.volume=Volumen=Volume
+spawner.add_group=Agregar grupo=Adicionar grupo
+spawner.advanced_spawner=Generador avanzado=Gerador avançado
+spawner.click_to_change=Clic para cambiar=Clique para mudar
+spawner.data=Datos de la criatura=Dados da criatura
+spawner.data.hint=Se escribe como en los comandos, por ejemplo {CustomName:"Bob"}=Escreva como nos comandos, por exemplo {CustomName:"Bob"}
+spawner.data.invalid=Esto no es válido=Isto não é válido
+spawner.data.tooltip=Cambiar los datos de la criatura=Mudar os dados da criatura
+spawner.debug=Prueba=Teste
+spawner.debug.tooltip=Genera criaturas aunque el jugador esté en modo creativo.=Gera criaturas mesmo com o jogador no modo criativo.
+spawner.group_weight=Peso del grupo=Peso do grupo
+spawner.light_sensitive=Sensible a la luz=Sensível à luz
+spawner.light_sensitive.tooltip=No genera monstruos si hay luz alrededor.=Não gera monstros se houver luz ao redor.
+spawner.max=Máx=Máx
+spawner.max_nearby_creatures=Criaturas cercanas=Criaturas próximas
+spawner.max_nearby_creatures.tooltip=El generador espera mientras haya esta cantidad de criaturas cerca. 0: sin límite.=O gerador espera enquanto houver esta quantidade de criaturas por perto. 0: sem limite.
+spawner.maximum_delay=Espera máxima=Espera máxima
+spawner.maximum_delay.tooltip=Lo que más puede tardar en generar otra vez (en ticks del juego).=O máximo que pode demorar para gerar de novo (em ticks do jogo).
+spawner.min=Mín=Mín
+spawner.minimum_delay=Espera mínima=Espera mínima
+spawner.minimum_delay.tooltip=Lo que menos puede tardar en generar otra vez (en ticks del juego).=O mínimo que pode demorar para gerar de novo (em ticks do jogo).
+spawner.range_of_nearby_creatures=Distancia de cercanía=Distância de proximidade
+spawner.range_of_nearby_creatures.tooltip=Hasta qué distancia del generador cuenta una criatura como cercana.=Até que distância do gerador uma criatura conta como próxima.
+spawner.react_to_redstone=Responde a redstone=Reage a redstone
+spawner.react_to_redstone.tooltip=Solo genera criaturas con señal de redstone.=Só gera criaturas com sinal de redstone.
+spawner.redstone_pulse=Pulso de redstone=Pulso de redstone
+spawner.redstone_pulse.tooltip=Genera criaturas una vez por cada señal, y no todo el tiempo que dura. Solo si responde a redstone.=Gera criaturas uma vez por sinal, e não o tempo todo que ele dura. Só se reage a redstone.
+spawner.req_player_range=Alcance del jugador=Alcance do jogador
+spawner.req_player_range.tooltip=Tiene que haber un jugador a esta distancia para que funcione.=É preciso haver um jogador a esta distância para funcionar.
+spawner.settings=Ajustes=Configurações
+spawner.spawn_groups=Grupos=Grupos
+spawner.spawn_range=Alcance=Alcance
+spawner.spawn_range.tooltip=Hasta qué distancia del generador pueden aparecer las criaturas.=Até que distância do gerador as criaturas podem aparecer.
+spawner.total=Total=Total
+spawner.total.tooltip=Cuántas genera hasta terminar. 0: sin límite.=Quantas gera até terminar. 0: sem limite.
+spawner.transparent=Transparente=Transparente
+spawner.transparent.tooltip=Hace invisible el generador.=Deixa o gerador invisível.
+spawner.type=Tipo=Tipo
+spawner.vertical_spawn_offset=Altura=Altura
+spawner.vertical_spawn_offset.tooltip=Para que las criaturas aparezcan más arriba o más abajo del generador.=Para que as criaturas apareçam acima ou abaixo do gerador.
+spawner.xp_to_drop=Experiencia=Experiência
+spawner.xp_to_drop.tooltip=Puntos de experiencia que suelta al romperse.=Pontos de experiência que solta ao ser quebrado.
+stake.burns=Arde=Queima
+stake.entity_on_fire=Criatura en llamas=Criatura em chamas
+stake.show_entity=Mostrar criatura=Mostrar criatura
+statue.everything=Todo=Tudo
+statue.model=Criatura=Criatura
+statue.offset_x=Mover X=Mover X
+statue.offset_y=Mover Y=Mover Y
+statue.offset_z=Mover Z=Mover Z
+statue.part=Parte=Parte
+statue.reset=Reiniciar=Reiniciar
+statue.rotation_x=Girar X=Girar X
+statue.rotation_y=Girar Y=Girar Y
+statue.rotation_z=Girar Z=Girar Z
+statue.scale=Tamaño=Tamanho
+structure.select=Elegir una estructura=Escolher uma estrutura
+torque.status=Guardado | Entra | Sale | Pérdida :: %s | %s | %s | %s=Guardado | Entra | Sai | Perda :: %s | %s | %s | %s
+town.select=Elegir un pueblo=Escolher uma cidade
+town_hall.clear_deaths=Vaciar la lista=Limpar a lista
+town_hall.death.can_be_resurrected=Un sacerdote lo puede resucitar=Um sacerdote pode ressuscitá-lo
+town_hall.death.name=%s (%s)=%s (%s)
+town_hall.death.position=En %s, %s, %s=Em %s, %s, %s
+town_hall.death.resurrected=Resucitado=Ressuscitado
+town_hall.death_list=Personajes caídos=NPCs caídos
+town_hall.deaths=Muertos: %s=Mortos: %s
+town_hall.name=Nombre del pueblo=Nome da cidade
+town_hall.not_yours=Este ayuntamiento es de otra persona=Esta prefeitura é de outra pessoa
+town_hall.range=Alcance=Alcance
+trade.left=Quedan %s=Restam %s
+trade.list_name=Nombre de la lista=Nome da lista
+trade.max=Tratos hasta agotarse=Trocas até esgotar
+trade.new=Trato nuevo=Troca nova
+trade.no_backpack=A este comerciante le falta una mochila=Falta uma mochila para este comerciante
+trade.none=Este comerciante no tiene tratos=Este comerciante não tem trocas
+trade.only_faction=Solo para esta facción=Só para esta facção
+trade.refill=Ticks hasta uno más (-1: nunca)=Ticks até mais um (-1: nunca)
+trade.refills=Habrá más después del tiempo de abajo=Haverá mais depois do tempo abaixo
+trade.save_list=Guardar lista=Salvar lista
+trade.setup=Ajustar tratos=Ajustar trocas
+trade.sold_out=Agotado=Esgotado
+trade.too_expensive=No alcanza=Não é suficiente
+trade.trade=Comerciar=Trocar
+trade.use_list=Usar una lista=Usar uma lista
+vehicle.accuracy=Precisión: %s%%=Precisão: %s%%
+vehicle.aim_keys=Se apunta con las teclas=Mira com as teclas
+vehicle.aim_mouse=Se apunta con el mouse=Mira com o mouse
+vehicle.ammo=Munición=Munição
+vehicle.armor=Protección: %s%%, explosiones %s%%, fuego %s%%=Proteção: %s%%, explosões %s%%, fogo %s%%
+vehicle.armor_slots=Blindaje=Blindagem
+vehicle.health=Vida: %s/%s=Vida: %s/%s
+vehicle.max_power=Velocidad de tiro: %s m/s=Velocidade do tiro: %s m/s
+vehicle.max_range=Alcance: %s m=Alcance: %s m
+vehicle.max_speed=Velocidad máxima: %s m/s=Velocidade máxima: %s m/s
+vehicle.name=%s (%s/%s)=%s (%s/%s)
+vehicle.no_ammo=Sin munición=Sem munição
+vehicle.pack=Juntar=Juntar
+vehicle.pack.tooltip=Lo vuelve a convertir en objeto y suelta lo que hay adentro=Transforma-o de novo em item e solta o que há dentro
+vehicle.pitch=Inclinación: %s°=Inclinação: %s°
+vehicle.pitch_limits=Inclinación: %s° a %s°=Inclinação: %s° a %s°
+vehicle.power=Potencia: %s m/s=Potência: %s m/s
+vehicle.reload=Recarga: %s s=Recarga: %s s
+vehicle.select_ammo=Elegir munición=Escolher munição
+vehicle.speed=Velocidad: %s m/s=Velocidade: %s m/s
+vehicle.stats=Datos=Dados
+vehicle.storage=Carga (filas %s-%s de %s)=Carga (linhas %s-%s de %s)
+vehicle.turret_limit=Torreta: %s° a cada lado=Torre: %s° para cada lado
+vehicle.upgrades=Mejoras=Melhorias
+vehicle.weight=Peso: %s kg=Peso: %s kg
+warehouse.contents=Contenido=Conteúdo
+warehouse.filters=Solo:=Só:
+warehouse.requested=Objetos que debe haber aquí=Itens para manter aqui
+warehouse.search=Buscar=Buscar
+warehouse.sort.damage=Desgaste=Desgaste
+warehouse.sort.quantity=Cantidad=Quantidade
+warehouse.sort_order=Sentido del orden=Sentido da ordem
+warehouse.sort_type=Ordenar por=Ordenar por
+warehouse.storage=Almacenado: %s / %s=Armazenado: %s / %s
+warehouse.stored=Guardado: %s=Guardado: %s
+warehouse.type_amount=Escribir un número para fijar la cantidad=Digite um número para definir a quantidade
+worksite.bounds=Terreno=Terreno
+worksite.max_size=Hasta %s de ancho=Até %s de largura
+worksite.section.food=Comida=Comida
+worksite.section.none=Nada=Nada
+worksite.section.output=Salida=Saída
+worksite.section.plants=Plantas=Plantas
+worksite.section.received=Recibido=Recebido
+worksite.section.supplies=Provisiones=Suprimentos
+worksite.section.to_send=Para enviar=Para enviar
+worksite.section.tools=Herramientas=Ferramentas
+worksite.setting.harvest_fish=Pescar peces=Pescar peixes
+worksite.setting.harvest_ink=Sacar tinta=Coletar tinta
+worksite.setting.max_chickens=Máx. de gallinas=Máx. de galinhas
+worksite.setting.max_cows=Máx. de vacas=Máx. de vacas
+worksite.setting.max_pigs=Máx. de cerdos=Máx. de porcos
+worksite.setting.max_sheep=Máx. de ovejas=Máx. de ovelhas
+worksite.settings=Ajustes=Opções
+worksite.sides=Lados=Lados
+[itemGroup.]
+ancient_warfare=Ancient Warfare=Ancient Warfare
+ancient_warfare_factions=Facciones de Ancient Warfare=Facções de Ancient Warfare
+[key.~.]
+command=Orden del bastón, ajustes de un generador=Ordem do bastão, configurações de um gerador
+vehicle.aim_down=Apuntar más abajo=Mirar mais baixo
+vehicle.aim_up=Apuntar más arriba=Mirar mais alto
+vehicle.mouse_aim=Apuntar con el mouse o con teclas=Mirar com o mouse ou com teclas
+vehicle.next_ammo=Munición siguiente=Próxima munição
+vehicle.previous_ammo=Munición anterior=Munição anterior
+vehicle.turret_left=Girar la torreta a la izquierda=Girar a torre para a esquerda
+vehicle.turret_right=Girar la torreta a la derecha=Girar a torre para a direita
+work_bounds=Mostrar u ocultar zonas de trabajo=Mostrar ou ocultar áreas de trabalho
+[key.category.~.]
+vehicle=Vehículos de Ancient Warfare=Veículos de Ancient Warfare
+[message.~.]
+construction.block=Ahora rellena con %s=Agora preenche com %s
+construction.filled=%s bloques cambiados=%s blocos alterados
+construction.ready=Usar una vez más para rellenar=Use mais uma vez para preencher
+construction.second_corner=Primera esquina marcada, ahora falta la opuesta=Primeiro canto marcado, agora marque o oposto
+flag.conquered=Conquistaste %s=Você conquistou %s
+flag.defended=Miembros de la facción %s todavía defienden este lugar=Membros da facção %s ainda defendem este lugar
+flag.hostile=Todavía hay un enemigo en %s=Ainda há um inimigo em %s
+flag.not_claimed=Primero hay que reclamar la bandera de este lugar=Primeiro reivindique a bandeira deste lugar
+flag.not_loaded=Una parte de este lugar está demasiado lejos=Uma parte deste lugar está longe demais
+flag.owner=Este lugar es de %s=Este lugar é de %s
+flag.spawner=Todavía hay un generador de enemigos en %s=Ainda há um gerador de inimigos em %s
+gate.exists=Ya hay un portón=Já existe um portão
+gate.invalid_corner=El portón tiene que ser plano y tener al menos ese ancho=O portão tem que ser plano e ter pelo menos essa largura
+gate.not_clear=Hay bloques en el camino=Há blocos no caminho
+gate.not_yours=Este portón es de otra persona=Este portão é de outra pessoa
+gate.second_corner=Las dos esquinas están marcadas, usar otra vez para construir el portón=Os dois cantos estão marcados, use de novo para construir o portão
+gate.too_far=Las esquinas están demasiado lejos=Os cantos estão longe demais
+invalid_conversion=Por qué no se pudo convertir este bloque:=Por que este bloco não pôde ser convertido:
+loot_placer.copied=Botín copiado=Saque copiado
+loot_placer.empty=Primero hay que elegir el botín=Primeiro escolha o saque
+loot_placer.filled=El botín ya está adentro=O saque já está lá dentro
+scanner.exists=Ya hay una estructura llamada %s=Já existe uma estrutura chamada %s
+scanner.failed=No se pudo guardar la estructura=Não foi possível salvar a estrutura
+scanner.key=Ahora usar en el suelo frente a la estructura, mirando hacia ella=Agora use no chão em frente à estrutura, olhando para ela
+scanner.ready=Usar una vez más para guardar la estructura=Use mais uma vez para salvar a estrutura
+scanner.saved=%s guardada como %s=%s salva como %s
+scanner.too_big=Es demasiado grande=É grande demais
+spawner_placer.empty=Primero hay que usarlo en una criatura=Primeiro use em uma criatura
+spawner_placer.taken=%s ya está adentro=%s já está lá dentro
+structure.building=Construyendo: %s%% (vuelta %s de %s)=Construindo: %s%% (etapa %s de %s)
+structure.clearing=Despejando el lugar: %s%%=Limpando o lugar: %s%%
+structure.not_found=La estructura %s ya no existe=A estrutura %s não existe mais
+town.started=Construyendo %s, tarda un momento=Construindo %s, demora um pouco
+trade_list.not_saved=No se pudieron guardar los tratos como %s=Não foi possível salvar as trocas como %s
+trade_list.saved=Tratos guardados como %s=Trocas salvas como %s
+vehicle.no_room=Aquí no hay suficiente lugar=Não há espaço suficiente aqui
+vehicle.setup=Estará listo en %s segundos=Ficará pronto em %s segundos
+work_bounds.hidden=Las zonas de trabajo están ocultas=As áreas de trabalho estão ocultas
+work_bounds.shown=Las zonas de trabajo se muestran=As áreas de trabalho estão visíveis
+[metal.~.]
+ancient=Moneda antigua=Moeda Antiga
+copper=Búho de cobre=Coruja de Cobre
+gold=Dragón de oro=Dragão de Ouro
+silver=Ciervo de plata=Cervo de Prata
+[research.~.]
+advanced_siege_warfare=Guerra de asedio avanzada=Guerra de Cerco Avançada
+agriculture=Agricultura=Agricultura
+animal_husbandry=Ganadería=Pecuária
+ballistics=Balística=Balística
+chemistry=Química=Química
+combustion=Combustión=Combustão
+command=Mando=Comando
+conscription=Reclutamiento=Recrutamento
+construction=Construcción=Construção
+engineering=Ingeniería=Engenharia
+explosives=Explosivos=Explosivos
+farming=Cultivo=Cultivo
+fishing=Pesca=Pesca
+gunpowder=Pólvora=Pólvora
+invention=Invención=Invenção
+leadership=Liderazgo=Liderança
+machinery=Maquinaria=Maquinaria
+mass_production=Producción en masa=Produção em Massa
+mathematics=Matemáticas=Matemática
+mining=Minería=Mineração
+naval_warfare=Guerra naval=Guerra Naval
+navigation=Navegación=Navegação
+refining=Refinado=Refino
+rocketry=Cohetería=Foguetaria
+seafaring=Vida marinera=Vida Marítima
+siege_warfare=Guerra de asedio=Guerra de Cerco
+tactics=Táctica=Tática
+the_wheel=La rueda=A Roda
+theory_of_gravity=Teoría de la gravedad=Teoria da Gravidade
+[subtitles.~.]
+npc.attack=Personaje ataca=NPC ataca
+npc.death=Personaje muere=NPC morre
+npc.hurt=Personaje herido=NPC ferido
+[text.~.]
+belongs_to=Es de %s=É de %s
+[tooltip.~.]
+coins.ancient="De Minosia solo quedan sus monedas - Sic transit gloria mundi."="De Minóssia, só restam suas moedas - Sic transit gloria mundi."
+construction_tool=Agacharse y usar en un bloque para rellenar con ese=Agache e use em um bloco para preencher com ele
+construction_tool.mode=Agacharse y usar en el aire para olvidar las esquinas o cambiar de modo=Agache e use no ar para esquecer os cantos ou trocar de modo
+construction_tool_lakes=Llena un pozo con agua. Se puede usar una vez=Enche um buraco com água. Pode ser usada uma vez
+gate.build=Usar para construir el portón=Use para construir o portão
+gate.clear=Agacharse y usar para olvidar las esquinas=Agache e use para esquecer os cantos
+gate.mark=Usar en dos bloques para marcar las esquinas opuestas del portón=Use em dois blocos para marcar os cantos opostos do portão
+linked=Enlazado al almacén en %s=Vinculado ao armazém em %s
+loot_placer=Usar en el aire para elegir el botín, en una criatura para que lo cuide, en un cofre para llenarlo, en el suelo para colocar uno=Use no ar para escolher o saque, em uma criatura para que o guarde, em um baú para enchê-lo, no chão para colocar um
+loot_placer.container=Coloca: %s=Coloca: %s
+loot_placer.copy=Agacharse y usar en un cofre para copiar su botín, en el aire para olvidarlo=Agache e use em um baú para copiar o saque, no ar para esquecê-lo
+loot_placer.message=Mensaje: %s=Mensagem: %s
+loot_placer.rolls=Botín: %s, %s veces=Saque: %s, %s vezes
+macuahuitl=Un garrote de madera con filos de obsidiana.=Uma clava de madeira com lâminas afiadas de obsidiana.
+manual=Todo sobre Ancient Warfare=Tudo sobre Ancient Warfare
+not_linked=Usar en un almacén para enlazarlo=Use em um armazém para vinculá-lo
+npc_spawner=Usar en el suelo para colocar al personaje=Use no chão para colocar o NPC
+spawner.entry=%s, %s a %s=%s, %s a %s
+spawner.entry.total=%s, %s a %s (%s en total)=%s, %s a %s (%s no total)
+spawner.group=Grupo %s, peso %s=Grupo %s, peso %s
+spawner_placer=Usar en una criatura para tomarla, en el suelo para colocar un generador=Use em uma criatura para pegá-la, no chão para colocar um gerador
+spawner_placer.empty=Vacío=Vazio
+structure.none=Ninguna estructura elegida=Nenhuma estrutura escolhida
+structure.selected=Estructura: %s=Estrutura: %s
+structure_builder=Usar en el aire para elegir, en el suelo para construir. Agacharse para marcar antes el lugar=Use no ar para escolher, no chão para construir. Agache para marcar o lugar antes
+structure_scanner=Marcar dos esquinas y el suelo de enfrente. Agacharse y usar en el aire para empezar de nuevo=Marque dois cantos e o chão da frente. Agache e use no ar para recomeçar
+town.none=Ningún pueblo elegido=Nenhuma cidade escolhida
+town.selected=%s, %s chunks=%s, %s chunks
+town_builder=Usar en el aire para elegir, en el suelo para construir. Agacharse y usar en el aire para cambiar el tamaño=Use no ar para escolher, no chão para construir. Agache e use no ar para mudar o tamanho
+vehicle.ammo.airburst=Detonador de proximidad=Detonador de proximidade
+vehicle.ammo.cluster=Suelta %s submuniciones al impactar=Solta %s submunições no impacto
+vehicle.ammo.explosive_bolt=Tiene punta explosiva=Tem ponta explosiva
+vehicle.ammo.flame=Aceite inflamable=Óleo inflamável
+vehicle.ammo.flame_bolt=Empapado en aceite inflamable=Encharcado em óleo inflamável
+vehicle.ammo.high_explosive=Alto explosivo=Alto explosivo
+vehicle.ammo.napalm=Fuego líquido=Fogo líquido
+vehicle.ammo.spread=Suelta %s submuniciones al disparar=Solta %s submunições ao disparar
+vehicle.ammo_damage=Daño: %s=Dano: %s
+vehicle.ammo_material=Material para munición de vehículos=Material para munição de veículos
+vehicle.armor=Protege del daño un %s%%, de las explosiones un %s%% y del fuego un %s%%=Protege do dano em %s%%, das explosões em %s%% e do fogo em %s%%
+vehicle.barrage=Dispara una andanada de cohetes=Dispara uma salva de foguetes
+vehicle.boat=Barco=Barco
+vehicle.component=Pieza de vehículo=Peça de veículo
+vehicle.fixed=Solo puede girar=Só pode girar
+vehicle.for_ballista=Se dispara con: balista=Disparado com: balista
+vehicle.for_cannon=Se dispara con: cañón=Disparado com: canhão
+vehicle.for_catapult=Se dispara con: catapulta, trabuquete=Disparado com: catapulta, trabuco
+vehicle.for_hwacha=Se dispara con: hwacha=Disparado com: hwacha
+vehicle.full_turret=La torreta gira por completo=A torre gira por completo
+vehicle.gunpowder=Funciona con pólvora=Movido a pólvora
+vehicle.large=Muy grande=Muito grande
+vehicle.material=%s (nivel %s)=%s (nível %s)
+vehicle.mobile=Se puede conducir=Pode ser conduzido
+vehicle.no_turret=No tiene torreta=Não tem torre
+vehicle.no_weapon=No tiene arma=Não tem arma
+vehicle.ram=Rompe portones y muros=Quebra portões e muros
+vehicle.small_turret=La torreta gira un poco a cada lado=A torre gira um pouco para cada lado
+vehicle.storage=Tiene lugar para carga=Tem espaço para carga
+vehicle.torsion=Funciona por torsión=Movido por torção
+vehicle.upgrade=Mejora de vehículo=Melhoria de veículo
+vehicle.upgrade_aim=Reduce a la mitad el error de puntería=Reduz pela metade o erro de mira
+vehicle.upgrade_pitch_down=Apunta 3° más abajo=Mira 3° mais baixo
+vehicle.upgrade_pitch_up=Apunta 3° más arriba=Mira 3° mais alto
+vehicle.upgrade_power=Velocidad de tiro +10%%=Velocidade do tiro +10%%
+vehicle.upgrade_reload=Recarga un 10%% más rápido=Recarrega 10%% mais rápido
+vehicle.upgrade_speed=Velocidad máxima +0,25 m/s=Velocidade máxima +0,25 m/s
+vehicle.upgrade_turret_pitch=Apunta 3° más arriba y más abajo=Mira 3° mais alto e mais baixo
+vehicle.weight=Funciona por contrapeso=Movido por contrapeso
+[tune.~.]
+drums=Tambores=Tambores
+lord=El señor=O Senhor
+lute_player=El laudista=O Alaudista
+master=El maestro=O Mestre
+storyteller=El cuentacuentos=O Contador de Histórias
+teller=El narrador=O Narrador
+[faction.~.]
+amazon=Amazonas=Amazonas
+barbarian=Bárbaros=Bárbaros
+beast=Bestias=Feras
+brigand=Bandidos=Bandidos
+buffloka=Buffloka=Buffloka
+coven=Aquelarre=Coven das Bruxas
+demon=Demonios=Demônios
+dwarf=Enanos=Anões
+elf=Elfos=Elfos
+empire=Imperio=Império
+ent=Ents=Ents
+evil=Malicia=Malícia
+giant=Gigantes=Gigantes
+gnome=Gnomos=Gnomos
+good=Guardianes=Guardiões
+gremlin=Gremlins=Gremlins
+guild=Gremio Mercante=Guilda Mercante
+hobbit=Hobbits=Hobbits
+icelord=Señores del Hielo=Senhores do Gelo
+ishtari=Ishtari=Ishtari
+klown=Klown=Klown
+kong=Kong=Kong
+lizardman=Hombres Lagarto=Homens-Lagarto
+mindflayer=Azotamentes=Devoradores de Mentes
+minossian=Minosianos=Minossianos
+monster=Monstruos=Monstros
+nogg=Nogg=Nogg
+norska=Norska=Norska
+orc=Orcos=Orcs
+pirate=Piratas=Piratas
+rakshasa=Rakshasa=Rakshasa
+reiksgard=Reiksgard=Reiksgard
+sarkonid=Sarkonid=Sarkonid
+sealsker=Sealsker=Sealsker
+shakayana=Shakayana=Shakayana
+smingol=Smingol=Smingol
+undead=No Muertos=Mortos-Vivos
+vampire=Vampiros=Vampiros
+vyncan=Vyncan=Vyncan
+witchbane=Cazabrujas=Caça-Bruxas
+wizardly=Magos=Magos
+xoltec=Xoltecas=Xoltecas
+zamurai=Zamurai=Zamurai
+zimba=Zimba=Zimba

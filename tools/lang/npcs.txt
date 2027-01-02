@@ -1,0 +1,435 @@
+# English = Spanish = Portuguese. First the factions, as they are written in front of the names.
+[factions]
+Amazon=de las Amazonas=das Amazonas
+Barbarian=de los Bárbaros=dos Bárbaros
+Brigand=de los Bandidos=dos Bandidos
+Buffloka=de los Buffloka=dos Buffloka
+Coven=del Aquelarre=do Coven
+Demon=de los Demonios=dos Demônios
+Dwarf=de los Enanos=dos Anões
+Elf=de los Elfos=dos Elfos
+Empire=del Imperio=do Império
+Ent=de los Ents=dos Ents
+Malice=de la Malicia=da Malícia
+Gnome=de los Gnomos=dos Gnomos
+Guardian=de los Guardianes=dos Guardiões
+Gremlin=de los Gremlins=dos Gremlins
+Merchant Guild=del Gremio Mercante=da Guilda Mercante
+Hobbit=de los Hobbits=dos Hobbits
+Icelord=de los Señores del Hielo=dos Senhores do Gelo
+Ishtari=de los Ishtari=dos Ishtari
+Klown=de los Klown=dos Klown
+Kong=de los Kong=dos Kong
+Lizardman=de los Hombres Lagarto=dos Homens-Lagarto
+Serpentman=de los Hombres Serpiente=dos Homens-Serpente
+Mindflayer=de los Azotamentes=dos Devoradores de Mentes
+Minossian=de los Minosianos=dos Minossianos
+Nogg=de los Nogg=dos Nogg
+Norska=de Norska=de Norska
+Orc=de los Orcos=dos Orcs
+Bugbear=de los Osgos=dos Bugbears
+Pirate=de los Piratas=dos Piratas
+Smuggler=de los Contrabandistas=dos Contrabandistas
+Voodoo=del Vudú=do Vodu
+Rakshasa=de los Rakshasa=dos Rakshasa
+Reiksgard=de la Reiksgard=da Reiksgard
+Sarkonid=de los Sarkonid=dos Sarkonid
+Sealsker=de los Sealsker=dos Sealsker
+Shakayana=de los Shakayana=dos Shakayana
+Smingol=de los Smingol=dos Smingol
+Undead=de los No Muertos=dos Mortos-Vivos
+Vampire=de los Vampiros=dos Vampiros
+Vyncan=de los Vyncan=dos Vyncan
+Witchbane=de los Cazabrujas=dos Caça-Bruxas
+Wizardly=de los Magos=dos Magos
+Xoltec=de los Xoltecas=dos Xoltecas
+Zamurai=de los Zamurai=dos Zamurai
+Zimba=de los Zimba=dos Zimba
+[names]
+Widowmaker=Hacedora de viudas=Fazedora de Viúvas
+Singer=Cantora=Cantora
+Cataphract=Catafracta=Catafracta
+Sentinel=Centinela=Sentinela
+Queen=Reina=Rainha
+Heroine=Heroína=Heroína
+Childbearer=Madre=Mãe
+Princess=Princesa=Princesa
+Male Slave=Esclavo=Escravo
+Headhunter=Cazadora de cabezas=Caçadora de Cabeças
+Priestess=Sacerdotisa=Sacerdotisa
+Warmaker=Artífice de guerra=Artífice de Guerra
+Mankiller=Matahombres=Matadora de Homens
+Bargainer=Regateador=Negociante
+Archer=Arquero=Arqueiro
+Chief=Jefe=Chefe
+Shaman=Chamán=Xamã
+Warrior=Guerrero=Guerreiro
+Bard=Bardo=Bardo
+Backshooter=Tirador traicionero=Atirador Traiçoeiro
+Talespinner=Cuentacuentos=Contador de Histórias
+Reiver=Saqueador=Saqueador
+Lookout=Vigía=Vigia
+Warlord=Señor de la guerra=Senhor da Guerra
+Cuthroat=Degollador=Degolador
+Fence=Reducidor=Receptador
+Bowman=Arquero=Arqueiro
+Legendweaver=Tejedor de leyendas=Tecelão de Lendas
+Raider=Asaltante=Invasor
+Big Chief=Gran jefe=Grande Chefe
+Brave=Valiente=Bravo
+Woman=Mujer=Mulher
+Man=Hombre=Homem
+Hunter=Cazador=Caçador
+Medicine Man=Curandero=Curandeiro
+Bigshot=Artillero=Artilheiro
+Satyr=Sátiro=Sátiro
+Headless Horseman=Jinete sin cabeza=Cavaleiro Sem Cabeça
+Dryad=Dríade=Dríade
+Leader=Líder=Líder
+Witch Puppet=Marioneta de bruja=Marionete de Bruxa
+Familiar=Familiar=Familiar
+Witch=Bruja=Bruxa
+Scarecrow=Espantapájaros=Espantalho
+Spellcaster=Hechicero=Conjurador
+Crone=Anciana=Anciã
+Hag=Arpía=Megera
+Enchantress=Encantadora=Encantadora
+Goatkin=Hombre cabra=Homem-Bode
+Jester=Bufón=Bufão
+Hell Knight=Caballero infernal=Cavaleiro Infernal
+Guardian=Guardián=Guardião
+Archfiend=Archidemonio=Arquidemônio
+Succubus=Súcubo=Súcubo
+Damned Soul=Alma condenada=Alma Condenada
+Hell Rider=Jinete infernal=Cavaleiro do Inferno
+Hell Priest=Sacerdote infernal=Sacerdote Infernal
+Prince=Príncipe=Príncipe
+Soul Thief=Ladrón de almas=Ladrão de Almas
+Crossbowman=Ballestero=Besteiro
+Noble=Noble=Nobre
+Hero=Héroe=Herói
+Matron=Matrona=Matrona
+Worker=Trabajador=Trabalhador
+Priest=Sacerdote=Sacerdote
+Artificier=Artífice=Artífice
+Wizard=Mago=Mago
+Emerald Wizard=Mago esmeralda=Mago Esmeralda
+Ruby Wizard=Mago rubí=Mago Rubi
+Sapphire Wizard=Mago zafiro=Mago Safira
+Diamond Wizard=Mago diamante=Mago Diamante
+Trader=Comerciante=Comerciante
+Lore keeper=Guardián del saber=Guardião do Saber
+Lancer=Lancero=Lanceiro
+Maiden=Doncella=Donzela
+Wanderer=Errante=Andarilho
+Healer=Sanador=Curandeiro
+Warcrafter=Artífice de guerra=Artífice de Guerra
+Mage=Mago=Mago
+Enchanter=Encantador=Encantador
+Spell Binder=Atador de hechizos=Atador de Feitiços
+Spell Weaver=Tejedor de hechizos=Tecelão de Feitiços
+Spell Lord=Señor de los hechizos=Senhor dos Feitiços
+Merchant=Mercader=Mercador
+Peasant=Campesino=Camponês
+Knight=Caballero=Cavaleiro
+Nobleman=Noble=Nobre
+Halberdier=Alabardero=Alabardeiro
+Goodwife=Ama de casa=Dona de Casa
+Captain=Capitán=Capitão
+Serf=Siervo=Servo
+Retainer=Escudero=Escudeiro
+Spearman=Lancero=Lanceiro
+Conjurer=Conjurador=Conjurador
+Magician=Mago=Mágico
+Father=Padre=Pai
+Mother=Madre=Mãe
+Cultist=Cultista=Cultista
+Spell Chanter=Cantor de hechizos=Cantor de Feitiços
+Sentry=Centinela=Sentinela
+Master=Maestro=Mestre
+Monster=Monstruo=Monstro
+Concubine=Concubina=Concubina
+Slave=Esclavo=Escravo
+Death Rider=Jinete de la muerte=Cavaleiro da Morte
+Cult Hierarch=Jerarca del culto=Hierarca do Culto
+Guard=Guardia=Guarda
+Warlock=Brujo=Bruxo
+Demonist=Demonista=Demonista
+Sorceror=Hechicero=Feiticeiro
+Sorcerer=Hechicero=Feiticeiro
+Needler=Aguijoneador=Agulheiro
+Chicken Cuirassier=Coracero en gallina=Couraceiro de Galinha
+Mole Rat=Rata topo=Rato-Toupeira
+Mole Beast=Bestia topo=Fera Toupeira
+Chicken Chassuer=Cazador en gallina=Caçador de Galinha
+God Botherer=Molestadioses=Perturbador de Deuses
+Stickitupem=Pinchador=Espetador
+Collector=Recolector=Coletor
+Fable Teller=Narrador de fábulas=Contador de Fábulas
+Questing Knight=Caballero andante=Cavaleiro Andante
+Great Wizard=Gran mago=Grande Mago
+Druidic Construct=Constructo druídico=Construto Druídico
+Good Wife=Buena mujer=Boa Mulher
+Good Man=Buen hombre=Bom Homem
+Hooded Man=Encapuchado=Encapuzado
+Druid=Druida=Druida
+Weaponsmith=Armero=Armeiro
+Greenwood Ranger=Montaraz del bosque verde=Patrulheiro da Floresta Verde
+Archimage=Archimago=Arquimago
+Fair Trader=Comerciante justo=Comerciante Justo
+Fairtrader=Comerciante justo=Comerciante Justo
+Shooter=Tirador=Atirador
+Spider Rider=Jinete de araña=Cavaleiro de Aranha
+Mohawky=Mohawky=Mohawky
+Stripey=Rayado=Listrado
+Brains=Cerebrito=Cérebro
+Slicer=Rebanador=Fatiador
+Mischiever=Travieso=Travesso
+Gamekeeper=Guardabosques=Guarda-Caça
+Tavern Singer=Cantor de taberna=Cantor de Taverna
+Goodman=Buen hombre=Bom Homem
+Vicar=Vicario=Vigário
+Militiaman=Miliciano=Miliciano
+Zombie=Zombi=Zumbi
+Revenant=Resucitado=Espectro
+Winter King=Rey del invierno=Rei do Inverno
+Winter Walker=Caminante del invierno=Andarilho do Inverno
+Beast=Bestia=Fera
+Liche=Liche=Lich
+Lich=Liche=Lich
+Draugr=Draugr=Draugr
+Spell Liche=Liche hechicero=Lich Feiticeiro
+Frost Prophet=Profeta de la escarcha=Profeta do Gelo
+Coldbringer=Portador del frío=Portador do Frio
+High Priest=Sumo sacerdote=Sumo Sacerdote
+Pharoah=Faraón=Faraó
+Anubite=Anubita=Anubita
+Mummy=Momia=Múmia
+Harlequin=Arlequín=Arlequim
+Strongman=Forzudo=Fortão
+Monkey=Mono=Macaco
+Ringmaster=Maestro de ceremonias=Mestre de Cerimônias
+Rag Doll=Muñeco de trapo=Boneco de Pano
+Sneaker=Acechador=Espreitador
+lookout=Vigía=Vigia
+Great Chief=Gran jefe=Grande Chefe
+Blood Spirit=Espíritu de sangre=Espírito de Sangue
+Ape=Simio=Símio
+Pot Chief=Jefe del caldero=Chefe do Caldeirão
+Stabber=Apuñalador=Esfaqueador
+Swapper=Trocador=Trocador
+Brood Mother=Madre de la camada=Mãe da Ninhada
+Battlebeast=Bestia de batalla=Fera de Batalha
+Deceiver=Embaucador=Enganador
+Magi=Mago=Mago
+Water Magi=Mago del agua=Mago da Água
+Fire Magi=Mago del fuego=Mago do Fogo
+Air Magi=Mago del aire=Mago do Ar
+Earth Magi=Mago de la tierra=Mago da Terra
+Archi Magi=Archimago=Arquimago
+Bull Golem=Gólem toro=Golem Touro
+Forester=Guardabosques=Guarda-Florestal
+Songsmith=Compositor=Compositor
+Lord=Señor=Senhor
+Adventurer=Aventurero=Aventureiro
+Tinkerer=Inventor=Inventor
+Saga Teller=Narrador de sagas=Contador de Sagas
+Bear Master=Maestro de osos=Mestre dos Ursos
+Swiftshooter=Tirador veloz=Atirador Veloz
+Blood Jarl=Jarl de sangre=Jarl de Sangue
+Berserker=Berserker=Berserker
+Jarl=Jarl=Jarl
+Farmer=Granjero=Fazendeiro
+Rune Priest=Sacerdote de las runas=Sacerdote das Runas
+Floki=Floki=Floki
+Runecaster=Lanzador de runas=Lançador de Runas
+Seidhr=Seidhr=Seidhr
+Goddi=Goddi=Goddi
+Varulfur=Varulfur=Varulfur
+Arrow lobber=Lanzaflechas=Lança-Flechas
+Braggart=Fanfarrón=Fanfarrão
+Uruk=Uruk=Uruk
+Breeder=Criadora=Criadora
+Clan Lord=Señor del clan=Senhor do Clã
+Runt=Enclenque=Nanico
+Ravager=Devastador=Devastador
+Corrupter=Corruptor=Corruptor
+Stormcaller=Invocador de tormentas=Invocador de Tempestades
+Soulwalker=Caminante de almas=Andarilho das Almas
+Cheater=Tramposo=Trapaceiro
+Shantyman=Cantor de salomas=Cantor do Mar
+Nightrider=Jinete nocturno=Cavaleiro Noturno
+Admiral=Almirante=Almirante
+Strumpet=Ramera=Meretriz
+Drunkard=Borracho=Bêbado
+Voodoo Healer=Sanador vudú=Curandeiro Vodu
+Gunner=Artillero=Artilheiro
+Zombie Priest=Sacerdote zombi=Sacerdote Zumbi
+Bone Priest=Sacerdote de huesos=Sacerdote dos Ossos
+Death Bringer=Portador de la muerte=Portador da Morte
+Dealer=Traficante=Traficante
+Tiger Warrior=Guerrero tigre=Guerreiro Tigre
+Demi-God=Semidiós=Semideus
+Drummer=Tamborilero=Tamborileiro
+Reiter=Reiter=Reiter
+Edelman=Edelman=Edelman
+Doppelsoldner=Doppelsoldner=Doppelsoldner
+Trossfrau=Trossfrau=Trossfrau
+Kapitan=Kapitan=Kapitan
+Trossmann=Trossmann=Trossmann
+Borderer=Fronterizo=Fronteiriço
+Cannoneer=Cañonero=Canhoneiro
+Soldner=Soldner=Soldner
+Water Wizard=Mago del agua=Mago da Água
+Earth Wizard=Mago de la tierra=Mago da Terra
+Air Wizard=Mago del aire=Mago do Ar
+Fire Wizard=Mago del fuego=Mago do Fogo
+Storyteller=Narrador=Contador de Histórias
+Palace Guard=Guardia de palacio=Guarda do Palácio
+woman=Mujer=Mulher
+man=Hombre=Homem
+Horse Archer=Arquero a caballo=Arqueiro a Cavalo
+Fire Priest=Sacerdote del fuego=Sacerdote do Fogo
+Archimagi=Archimago=Arquimago
+Bazaari=Vendedor del bazar=Vendedor do Bazar
+Snow Fox=Zorro de las nieves=Raposa das Neves
+Harpooner=Arponero=Arpoador
+Huntress=Cazadora=Caçadora
+Chieftain=Cacique=Cacique
+Fisher=Pescador=Pescador
+Walrusser=Cazador de morsas=Caçador de Morsas
+Gatherer=Recolector=Coletor
+Harpist=Arpista=Harpista
+King=Rey=Rei
+Swift Rider=Jinete veloz=Cavaleiro Veloz
+Brahma=Brahma=Brama
+Throat Singer=Cantor de garganta=Cantor de Garganta
+Khan=Kan=Cã
+Mangudai=Mangudai=Mangudai
+Magus=Mago=Mago
+Lesser Magus=Mago menor=Mago Menor
+Great Spellcaster=Gran hechicero=Grande Conjurador
+Skeleton=Esqueleto=Esqueleto
+Wraith Rider=Jinete espectral=Cavaleiro Espectral
+Liche Lord=Señor liche=Senhor Lich
+Spectre=Espectro=Espectro
+Death Knight=Caballero de la muerte=Cavaleiro da Morte
+Ghost Rider=Jinete fantasma=Cavaleiro Fantasma
+Death Sender=Mensajero de la muerte=Mensageiro da Morte
+Skull Lord=Señor de los cráneos=Senhor dos Crânios
+Summoner=Invocador=Invocador
+Necromancer=Nigromante=Necromante
+Death Bargainer=Mercader de la muerte=Mercador da Morte
+Szygany Guard=Guardia szygany=Guarda Szygany
+Death Dealer=Mercader de muerte=Mercador de Morte
+Szygany Watcher=Vigilante szygany=Vigilante Szygany
+Drakul=Drakul=Drakul
+Bride=Novia=Noiva
+Blood Slave=Esclava de sangre=Escrava de Sangue
+Nosferatu=Nosferatu=Nosferatu
+Thrall=Siervo=Servo
+Szygany Blood Hunter=Cazador de sangre szygany=Caçador de Sangue Szygany
+Blood Priest=Sacerdote de sangre=Sacerdote de Sangue
+Szygany Warcrafter=Artífice de guerra szygany=Artífice de Guerra Szygany
+Strigoi=Strigoi=Strigoi
+Mesmerist=Hipnotizador=Hipnotizador
+Blood Mage=Mago de sangre=Mago de Sangue
+Ancient=Antiguo=Ancião
+Blood Bargainer=Mercader de sangre=Mercador de Sangue
+Blood Warrior=Guerrero de sangre=Guerreiro de Sangue
+Summoned Beast=Bestia invocada=Fera Invocada
+Spellweaver=Tejedor de hechizos=Tecelão de Feitiços
+Spellbinder=Atador de hechizos=Atador de Feitiços
+Spellcharmer=Encantador de hechizos=Encantador de Feitiços
+Spellbreaker=Rompehechizos=Quebrador de Feitiços
+Spellmaster=Maestro de hechizos=Mestre dos Feitiços
+Hymn Singer=Cantor de himnos=Cantor de Hinos
+Grandmaster=Gran maestre=Grão-Mestre
+Sergeant=Sargento=Sargento
+Nun=Monja=Freira
+Monk=Monje=Monge
+Spellsinger=Cantor de hechizos=Cantor de Feitiços
+Groundkeeper=Cuidador del jardín=Zelador
+Girl Student=Alumna=Aluna
+Teacher=Profesor=Professor
+Boy Student=Alumno=Aluno
+Spell Teacher=Profesor de hechizos=Professor de Feitiços
+Spell Master=Maestro de hechizos=Mestre dos Feitiços
+Apprentice=Aprendiz=Aprendiz
+Codex Keeper=Guardián del códice=Guardião do Códice
+Temple Guard=Guardia del templo=Guarda do Templo
+Eagle Knight=Caballero águila=Cavaleiro Águia
+Jaguar Knight=Caballero jaguar=Cavaleiro Jaguar
+Falcon Knight=Caballero halcón=Cavaleiro Falcão
+Heart-Reaper=Segador de corazones=Ceifador de Corações
+Shogun=Shogun=Xogum
+Gem Warrior=Guerrero de gema=Guerreiro de Gema
+Chanter=Cantor=Cantor
+Lionheart=Corazón de león=Coração de Leão
+Scout=Explorador=Batedor
+Witchdoctor=Brujo sanador=Feiticeiro Curandeiro
+Farshooter=Tirador lejano=Atirador Distante
+Haggler=Regateador=Pechincheiro
+[whole]
+Amazon Bargainer=Regateadora de las Amazonas=Negociante das Amazonas
+Huorn=Huorn=Huorn
+Gargoyle=Gárgola=Gárgula
+Owlbear=Oso lechuza=Urso-Coruja
+Kobold=Kobold=Kobold
+Brigandess=Bandida=Bandida
+Brigand=Bandido=Bandido
+Highwayman=Asaltante de caminos=Salteador de Estradas
+Heretic Priest=Sacerdote hereje=Sacerdote Herege
+Renegade Artificier=Artífice renegado=Artífice Renegado
+Combat=Combate=Combate
+Commander=Comandante=Comandante
+Courier=Mensajero=Mensageiro
+Craftsman=Artesano=Artesão
+Demon of the Pit=Demonio del foso=Demônio do Fosso
+Demoness=Demonia=Demônia
+Demon=Demonio=Demônio
+Diabolus=Diabolus=Diabolus
+Baphomet=Baphomet=Baphomet
+Mephistopheles=Mefistófeles=Mefistófeles
+Archfiend=Archidemonio=Arquidemônio
+Demon Prince=Príncipe demonio=Príncipe Demônio
+Engineer=Ingeniero=Engenheiro
+Wosey=Wosey=Wosey
+Entling=Entito=Entinho
+Druidess=Druidesa=Druidisa
+Spriggan=Spriggan=Spriggan
+Druid=Druida=Druida
+Farmer=Granjero=Fazendeiro
+Mountain Giant=Gigante de la montaña=Gigante da Montanha
+Frost Giant=Gigante de escarcha=Gigante de Gelo
+Fire Giant=Gigante de fuego=Gigante de Fogo
+Hill Giant=Gigante de las colinas=Gigante das Colinas
+Gnomepoleon=Gnomopoleón=Gnomopoleão
+IT=ESO=A COISA
+Killer Klown=Klown asesino=Klown Assassino
+Lumberjack=Leñador=Lenhador
+Medic=Médico=Médico
+Cavern Troll=Trol de las cavernas=Troll das Cavernas
+Wererat=Hombre rata=Homem-Rato
+Cavern Growler=Gruñidor de las cavernas=Rosnador das Cavernas
+Cavern Lurker=Acechador de las cavernas=Espreitador das Cavernas
+Miner=Minero=Mineiro
+Talos=Talos=Talos
+Horrific Monster=Monstruo espantoso=Monstro Pavoroso
+Savage Monster=Monstruo salvaje=Monstro Selvagem
+Ravenous Monster=Monstruo voraz=Monstro Voraz
+Horrible Monster=Monstruo horrible=Monstro Horrível
+Orc=Orco=Orc
+Pirate=Pirata=Pirata
+Baron Samedi=Barón Samedi=Barão Samedi
+Elite Reiksgard Sentry=Centinela de élite de la Reiksgard=Sentinela de Elite da Reiksgard
+Researcher=Investigador=Pesquisador
+Siege Engineer=Ingeniero de asedio=Engenheiro de Cerco
+Soldier=Soldado=Soldado
+Banshee=Banshee=Banshee
+Liche Master=Maestro liche=Mestre Lich
+Frankenstein Monster=Monstruo de Frankenstein=Monstro de Frankenstein
+Heart ripper=Arrancacorazones=Arrancador de Corações
+Sacrificer=Sacrificador=Sacrificador
+Soul Ripper=Arrancaalmas=Arrancador de Almas
+Demon Master=Maestro de demonios=Mestre dos Demônios

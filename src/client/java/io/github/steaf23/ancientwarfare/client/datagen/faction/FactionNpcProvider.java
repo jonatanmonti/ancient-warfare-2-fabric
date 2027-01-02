@@ -47,7 +47,7 @@ public class FactionNpcProvider implements DataProvider {
 
 
 	public void saveNpc(FactionNpcBuilder dataBuilder) {
-		saveNpc(dataBuilder.buildAutoId());
+		saveNpc(dataBuilder.build(NpcRegistryFile.get("npcs")));
 	}
 
 	public void saveNpc(FactionNpcData data) {

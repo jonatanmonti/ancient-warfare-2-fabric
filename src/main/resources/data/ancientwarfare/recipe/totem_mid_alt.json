@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "B W",
-    "ELR"
+    "ELR",
+    "B W"
   ],
   "key": {
     "B": "#c:dyes/black",

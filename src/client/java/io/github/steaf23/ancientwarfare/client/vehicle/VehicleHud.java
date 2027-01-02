@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.client.vehicle;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.vehicle.Ammo;
 import io.github.steaf23.ancientwarfare.vehicle.VehicleItems;
 import io.github.steaf23.ancientwarfare.vehicle.VehicleType;
@@ -25,7 +26,7 @@ public class VehicleHud implements HudElement {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.player == null || !(minecraft.player.getVehicle() instanceof WarVehicle vehicle)) {
+		if (!AWConfig.renderVehicleHud || minecraft.player == null || !(minecraft.player.getVehicle() instanceof WarVehicle vehicle)) {
 			return;
 		}
 		VehicleType type = vehicle.vehicleType();

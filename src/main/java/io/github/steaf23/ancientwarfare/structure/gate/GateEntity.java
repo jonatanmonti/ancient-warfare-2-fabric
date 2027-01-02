@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.gate;
 
+import net.minecraft.server.level.ServerPlayer;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlocks;
 import io.github.steaf23.ancientwarfare.core.registry.AWItems;
 import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
@@ -62,6 +63,9 @@ public class GateEntity extends Entity {
 	private boolean secondPowered;
 	private @Nullable NameAndId owner;
 
+	/** Only on the client. */
+	private int previousHealth = 0;
+
 	public GateEntity(EntityType<? extends GateEntity> type, Level level) {
 		super(type, level);
 		noPhysics = true;
@@ -73,7 +77,7 @@ public class GateEntity extends Entity {
 		gate.entityData.set(TYPE, type.ordinal());
 		gate.entityData.set(FIRST, first);
 		gate.entityData.set(SECOND, second);
-		gate.entityData.set(HEALTH, GateType.MAX_HEALTH);
+		gate.entityData.set(HEALTH, type.maxHealth());
 		gate.setFacing(facing);
 		gate.align();
 		return gate;
@@ -95,7 +99,7 @@ public class GateEntity extends Entity {
 		builder.define(FIRST, BlockPos.ZERO);
 		builder.define(SECOND, BlockPos.ZERO);
 		builder.define(FACING, Direction.NORTH);
-		builder.define(HEALTH, GateType.MAX_HEALTH);
+		builder.define(HEALTH, 1);
 		builder.define(MOVING, 0);
 		builder.define(EDGE, 0f);
 	}
@@ -109,8 +113,11 @@ public class GateEntity extends Entity {
 		if (accessor.equals(EDGE)) {
 			edge = entityData.get(EDGE);
 			previousEdge = edge;
-		} else if (accessor.equals(HEALTH) && getHealth() < GateType.MAX_HEALTH && tickCount > 0) {
-			hurtTicks = 20;
+		} else if (accessor.equals(HEALTH)) {
+			if (getHealth() < previousHealth && tickCount > 0) {
+				hurtTicks = 20;
+			}
+			previousHealth = getHealth();
 		}
 	}
 
@@ -364,14 +371,28 @@ public class GateEntity extends Entity {
 		if (level() instanceof ServerLevel level) {
 			if (!player.isSecondaryUseActive()) {
 				activate(level);
-			} else if (player.getItemInHand(hand).isEmpty() && (friend || player.isCreative())) {
-				repack(level);
+			} else if (canBeControlledBy(player) && player instanceof ServerPlayer serverPlayer) {
+				GateControl.open(serverPlayer, this);
 			}
 		}
 		return InteractionResult.SUCCESS;
 	}
 
-	private void repack(ServerLevel level) {
+	boolean canBeControlledBy(Player player) {
+		return player.isCreative() || Ownership.isFriend(owner, player);
+	}
+
+	/** By name, also of someone who is not in the game now. */
+	void setOwner(ServerLevel level, String name) {
+		if (name.isEmpty()) {
+			owner = null;
+			return;
+		}
+		ServerPlayer online = level.getServer().getPlayerList().getPlayerByName(name);
+		owner = online == null ? level.getServer().services().nameToIdCache().get(name).orElseGet(() -> NameAndId.createOffline(name)) : online.nameAndId();
+	}
+
+	void repack(ServerLevel level) {
 		spawnAtLocation(level, getPickResult());
 		discard();
 	}
@@ -475,7 +496,7 @@ public class GateEntity extends Entity {
 		entityData.set(FIRST, input.read("pos1", BlockPos.CODEC).orElse(blockPosition()));
 		entityData.set(SECOND, input.read("pos2", BlockPos.CODEC).orElse(blockPosition()));
 		setFacing(input.read("gate_facing", Direction.CODEC).filter(facing -> facing.getAxis().isHorizontal()).orElse(Direction.NORTH));
-		entityData.set(HEALTH, input.getIntOr("health", GateType.MAX_HEALTH));
+		entityData.set(HEALTH, input.getIntOr("health", gateType().maxHealth()));
 		entityData.set(MOVING, input.getIntOr("moving", 0));
 		edge = input.getFloatOr("edge", 0);
 		previousEdge = edge;

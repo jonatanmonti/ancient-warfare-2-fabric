@@ -1,5 +1,10 @@
 package io.github.steaf23.ancientwarfare.npc.menu;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcOverrides;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcSkin;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.npc.bard.SongSettings;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.ContainerData;
@@ -61,13 +66,60 @@ public class NpcContainerMenu extends ExtendedContainerMenu {
 				switch (action) {
 					case SET_HOME -> npc.getHome().set(npc.blockPosition());
 					case CLEAR_HOME -> npc.getHome().clear();
-					case RECALL -> npc.recall(context.player());
+					case RECALL -> {
+						if (canRecall(context.player())) {
+							npc.recall(context.player());
+						}
+					}
 				}
 			}, (clientCtx, data) -> {},
 			MenuAction.STREAM_CODEC, MenuAction.class);
 
+	private static final DataApplier<NpcContainerMenu, NpcSkin> SKIN = new DataApplier<>(
+			(context, skin) -> context.receiver().npc.setSkin(skin),
+			(context, skin) -> {},
+			NpcSkin.STREAM_CODEC, NpcSkin.class);
+
+	private static final DataApplier<NpcContainerMenu, Boolean> STANDS_GROUND = new DataApplier<>(
+			(context, standsGround) -> {
+				if (context.receiver().npc instanceof PlayerOwnedNpc playerNpc) {
+					playerNpc.setStandsGround(standsGround);
+				}
+			}, (context, standsGround) -> context.receiver().standsGround = standsGround,
+			ByteBufCodecs.BOOL, Boolean.class);
+
+	private static final DataApplier<NpcContainerMenu, NpcOverrides> OVERRIDES = new DataApplier<>(
+			(context, overrides) -> {
+				if (context.player().hasInfiniteMaterials()) {
+					context.receiver().npc.setOverrides(overrides);
+				}
+			}, (context, overrides) -> context.receiver().overrides = overrides,
+			NpcOverrides.STREAM_CODEC, NpcOverrides.class);
+
+	/** The name of somebody who was on this server before, others are ignored. */
+	private static final DataApplier<NpcContainerMenu, String> OWNER = new DataApplier<>(
+			(context, name) -> {
+				if (context.player().hasInfiniteMaterials() && context.receiver().npc instanceof PlayerOwnedNpc playerNpc && context.player().level() instanceof ServerLevel level) {
+					ServerPlayer online = level.getServer().getPlayerList().getPlayerByName(name);
+					if (online != null) {
+						playerNpc.setOwner(online.nameAndId());
+					} else {
+						level.getServer().services().nameToIdCache().get(name).ifPresent(playerNpc::setOwner);
+					}
+				}
+			}, (context, name) -> {},
+			ByteBufCodecs.STRING_UTF8, String.class);
+
+	private static final DataApplier<NpcContainerMenu, Boolean> CAN_RECALL = new DataApplier<>(
+			(context, canRecall) -> {},
+			(context, canRecall) -> context.receiver().canRecall = canRecall,
+			ByteBufCodecs.BOOL, Boolean.class);
+
 	private final BaseNpc npc;
 	private final ContainerData status;
+	private NpcOverrides overrides = NpcOverrides.NONE;
+	private boolean standsGround;
+	private boolean canRecall = true;
 
 	// Client constructor
 	public NpcContainerMenu(int containerId, Inventory playerInventory, EntityScreenData screenData) {
@@ -160,6 +212,41 @@ public class NpcContainerMenu extends ExtendedContainerMenu {
 		sendDataToServer("songs", songs);
 	}
 
+	public static boolean canRecall(Player player) {
+		return !AWConfig.npcRepackCreativeOnly || player.hasInfiniteMaterials();
+	}
+
+	public boolean canRecall() {
+		return canRecall;
+	}
+
+	public void setSkin(NpcSkin skin) {
+		npc.setSkin(skin);
+		sendDataToServer("skin", skin);
+	}
+
+	public boolean standsGround() {
+		return standsGround;
+	}
+
+	public void setStandsGround(boolean standsGround) {
+		this.standsGround = standsGround;
+		sendDataToServer("stands_ground", standsGround);
+	}
+
+	public NpcOverrides getOverrides() {
+		return overrides;
+	}
+
+	public void setOverrides(NpcOverrides overrides) {
+		this.overrides = overrides;
+		sendDataToServer("overrides", overrides);
+	}
+
+	public void setOwner(String name) {
+		sendDataToServer("owner", name);
+	}
+
 	public void setFollowingPlayer(Boolean follow) {
 		sendDataToServer("follow_player", follow);
 	}
@@ -244,6 +331,11 @@ public class NpcContainerMenu extends ExtendedContainerMenu {
 		return switch (name) {
 			case "action" -> NpcContainerMenu.ACTION;
 			case "songs" -> NpcContainerMenu.SONGS;
+			case "skin" -> NpcContainerMenu.SKIN;
+			case "stands_ground" -> NpcContainerMenu.STANDS_GROUND;
+			case "overrides" -> NpcContainerMenu.OVERRIDES;
+			case "owner" -> NpcContainerMenu.OWNER;
+			case "can_recall" -> NpcContainerMenu.CAN_RECALL;
 			case "name" -> NpcContainerMenu.NPC_NAME;
 			case "follow_player" -> NpcContainerMenu.FOLLOWING_PLAYER;
 			default -> throw new IllegalStateException("Unexpected value, data applier with name {" + name + "} does not exist for " + NpcContainerMenu.class);

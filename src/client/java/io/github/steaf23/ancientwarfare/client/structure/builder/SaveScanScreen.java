@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.client.structure.builder;
 
+import net.minecraft.client.gui.components.Tooltip;
+import java.util.Optional;
 import io.github.steaf23.ancientwarfare.client.core.gui.components.ActionList;
 import io.github.steaf23.ancientwarfare.client.structure.editor.EditorScreen;
 import io.github.steaf23.ancientwarfare.structure.builder.StructurePayloads;
@@ -33,6 +35,7 @@ public class SaveScanScreen extends EditorScreen {
 	private String name;
 	private StructureRules.Selection selection;
 	private StructureRules.Terrain terrain;
+	private StructureRules.Land land;
 	private boolean biomeWhitelist;
 	private boolean dimensionWhitelist;
 	private final List<Identifier> biomes;
@@ -49,6 +52,7 @@ public class SaveScanScreen extends EditorScreen {
 		name = opened.settings().name();
 		selection = rules.selection();
 		terrain = rules.terrain();
+		land = rules.land();
 		biomeWhitelist = rules.location().biomeWhitelist();
 		dimensionWhitelist = rules.location().dimensionWhitelist();
 		biomes = new ArrayList<>(rules.location().biomes());
@@ -121,6 +125,8 @@ public class SaveScanScreen extends EditorScreen {
 		territory.setValue(selection.territory());
 		territory.setResponder(value -> selection = select(selection.weight(), selection.cluster(), selection.spacing(), value));
 		addRenderableWidget(territory);
+		toggle(text("scanner.peaceful"), x, y + 5 * ROW, COLUMN, land.peaceful(), value -> land = new StructureRules.Land(value, land.adapts(), land.biome()));
+		toggle(text("scanner.adapts"), second, y + 5 * ROW, COLUMN, land.adapts(), value -> land = new StructureRules.Land(land.peaceful(), value, land.biome()));
 	}
 
 	private void buildTerrain(int x, int y) {
@@ -133,6 +139,13 @@ public class SaveScanScreen extends EditorScreen {
 		number(text("scanner.leveling"), x, y + ROW, COLUMN, terrain.leveling(), 0, 64, 1, value -> terrain = ground((int) value, terrain.fill(), terrain.border()));
 		number(text("scanner.fill"), second, y + ROW, COLUMN, terrain.fill(), 0, 64, 1, value -> terrain = ground(terrain.leveling(), (int) value, terrain.border()));
 		number(text("scanner.border"), x, y + 2 * ROW, COLUMN, terrain.border(), 0, 32, 1, value -> terrain = ground(terrain.leveling(), terrain.fill(), (int) value));
+		EditBox biome = new EditBox(font, second, y + 2 * ROW, COLUMN, 16, text("scanner.biome"));
+		biome.setMaxLength(128);
+		biome.setHint(text("scanner.biome"));
+		biome.setTooltip(Tooltip.create(text("scanner.biome.tooltip")));
+		biome.setValue(land.biome().map(Identifier::toString).orElse(""));
+		biome.setResponder(value -> land = new StructureRules.Land(land.peaceful(), land.adapts(), value.isBlank() ? Optional.empty() : Optional.ofNullable(Identifier.tryParse(value.trim()))));
+		addRenderableWidget(biome);
 		number(text("scanner.min_height"), x, y + 3 * ROW, COLUMN, terrain.minHeight(), -512, 1024, 1, value -> terrain = heights((int) value, terrain.maxHeight(), terrain.minWaterDepth(), terrain.maxWaterDepth()));
 		number(text("scanner.max_height"), second, y + 3 * ROW, COLUMN, terrain.maxHeight(), -512, 1024, 1, value -> terrain = heights(terrain.minHeight(), (int) value, terrain.minWaterDepth(), terrain.maxWaterDepth()));
 		number(text("scanner.min_water_depth"), x, y + 4 * ROW, COLUMN, terrain.minWaterDepth(), 0, 256, 1, value -> terrain = heights(terrain.minHeight(), terrain.maxHeight(), (int) value, terrain.maxWaterDepth()));
@@ -197,7 +210,7 @@ public class SaveScanScreen extends EditorScreen {
 		if (action != StructurePayloads.ScanAction.KEEP && name.isBlank()) {
 			return;
 		}
-		StructureRules rules = new StructureRules(selection, new StructureRules.Location(biomeWhitelist, List.copyOf(biomes), dimensionWhitelist, List.copyOf(dimensions)), terrain);
+		StructureRules rules = new StructureRules(selection, new StructureRules.Location(biomeWhitelist, List.copyOf(biomes), dimensionWhitelist, List.copyOf(dimensions)), terrain, land);
 		ClientPlayNetworking.send(new StructurePayloads.SaveScan(opened.block(), new ScanSettings(name, rules), showsBox, action));
 		onClose();
 	}

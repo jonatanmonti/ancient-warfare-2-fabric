@@ -1,5 +1,10 @@
 package io.github.steaf23.ancientwarfare.vehicle;
 
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Component;
+import java.util.Locale;
+import java.util.Optional;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWSounds;
 import io.github.steaf23.ancientwarfare.vehicle.VehicleType.Weapon;
 import net.minecraft.core.BlockPos;
@@ -109,7 +114,7 @@ public final class Ammo {
 	private Ammo(String name, float weight, float damage, float scale, Model model, Weapon weapon, Effect effect) {
 		this.name = name;
 		this.weight = weight;
-		this.damage = damage;
+		this.damage = AWConfig.number(AWConfig.ammoDamage, name, damage);
 		this.scale = scale;
 		this.model = model;
 		this.weapon = weapon;
@@ -153,6 +158,14 @@ public final class Ammo {
 		return hasItem() && weapon == (other == Weapon.TREBUCHET ? Weapon.CATAPULT : other);
 	}
 
+	public boolean isFor(VehicleType type) {
+		return isFor(type.weapon) && (AWConfig.oversizeAmmo || type == VehicleType.TREBUCHET_GIANT || !isOversize());
+	}
+
+	private boolean isOversize() {
+		return weapon == Weapon.CATAPULT && weight > 15 || weapon == Weapon.CANNON && weight > 10;
+	}
+
 	/** Whether it stays where it landed. */
 	public boolean staysInGround() {
 		return effect == Effect.BOLT || effect == Effect.FLAME_BOLT;
@@ -160,6 +173,19 @@ public final class Ammo {
 
 	public boolean isRocket() {
 		return weapon == Weapon.HWACHA;
+	}
+
+	/** What it does, when it isn't just a stone or a bolt. */
+	public Optional<MutableComponent> description() {
+		String key = "tooltip.ancientwarfare.vehicle.ammo.";
+		if (spread != null) {
+			return Optional.of(Component.translatable(key + "spread", projectileCount()));
+		}
+		return switch (effect) {
+			case HIT, BOLT, STONE, IRON -> Optional.empty();
+			case CLUSTER, CANISTER -> Optional.of(Component.translatable(key + "cluster", (int) weight));
+			case FLAME_BOLT, EXPLOSIVE_BOLT, EXPLOSIVE_ROCKET, FLAME, EXPLOSIVE, HIGH_EXPLOSIVE, NAPALM, AIRBURST -> Optional.of(Component.translatable(key + effect.name().toLowerCase(Locale.ROOT)));
+		};
 	}
 
 	/** What really flies out of the vehicle. */
@@ -253,11 +279,18 @@ public final class Ammo {
 	}
 
 	private static void explode(ServerLevel level, VehicleMissile missile, Vec3 pos, float power) {
-		level.explode(missile, level.damageSources().source(VehicleDamage.EXPLOSIVE_MISSILE, missile, missile.getOwner()), null, pos, power, true, Level.ExplosionInteraction.TNT);
+		level.explode(missile, level.damageSources().source(VehicleDamage.EXPLOSIVE_MISSILE, missile, missile.getOwner()), null, pos, power, AWConfig.shotsStartFires, explosion());
+	}
+
+	private static Level.ExplosionInteraction explosion() {
+		return AWConfig.shotsDestroyBlocks ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE;
 	}
 
 	/** Breaks what is not too hard, and less of it further away. */
 	private static void smash(ServerLevel level, VehicleMissile missile, BlockPos center, float maxHardness) {
+		if (!AWConfig.shotsDestroyBlocks) {
+			return;
+		}
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
 			BlockState state = level.getBlockState(pos);
 			float hardness = state.getDestroySpeed(level, pos);
@@ -278,6 +311,9 @@ public final class Ammo {
 
 	/** The first ground at or below a position, or null. */
 	private static @Nullable BlockPos aboveGround(ServerLevel level, BlockPos start) {
+		if (!AWConfig.shotsStartFires) {
+			return null;
+		}
 		for (int i = 0; i < FIRE_SEARCH; i++) {
 			BlockPos pos = start.below(i);
 			if (!level.isEmptyBlock(pos)) {
@@ -324,7 +360,7 @@ public final class Ammo {
 
 	/** @param side the side of the block that was hit, or null in the air, where the pieces fly to all sides */
 	private static void burst(ServerLevel level, VehicleMissile missile, Vec3 pos, @Nullable Direction side, Ammo pieces, int count) {
-		level.explode(missile, level.damageSources().source(VehicleDamage.EXPLOSIVE_MISSILE, missile, missile.getOwner()), null, pos, 1, true, Level.ExplosionInteraction.TNT);
+		level.explode(missile, level.damageSources().source(VehicleDamage.EXPLOSIVE_MISSILE, missile, missile.getOwner()), null, pos, 1, AWConfig.shotsStartFires, explosion());
 		float range = 90 - (side == null ? -90 : GROUND_BURST_MIN_PITCH);
 		for (int i = 0; i < count; i++) {
 			float pitch = 90 - level.getRandom().nextFloat() * range;

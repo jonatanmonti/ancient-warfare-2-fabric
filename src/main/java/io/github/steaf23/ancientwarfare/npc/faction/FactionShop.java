@@ -53,8 +53,16 @@ public class FactionShop {
 
 	public List<TradeOffer> getOffers(long time) {
 		return IntStream.range(0, trades.size())
-				.mapToObj(i -> new TradeOffer(trades.get(i).trade(), stock[i].refill(trades.get(i), time).available() > 0))
+				.mapToObj(i -> {
+					Stock current = stock[i].refill(trades.get(i), time);
+					boolean refills = current.available() <= 0 && trades.get(i).refillTime() > 0;
+					return new TradeOffer(trades.get(i).trade(), current.available() > 0, current.available(), refills ? current.refillAt() : 0);
+				})
 				.toList();
+	}
+
+	public List<FactionTrade> trades() {
+		return trades;
 	}
 
 	public boolean trade(Player player, int index, long time) {

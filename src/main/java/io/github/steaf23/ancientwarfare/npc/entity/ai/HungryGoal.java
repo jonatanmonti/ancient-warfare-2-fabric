@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import net.minecraft.core.BlockPos;
 
@@ -10,6 +11,11 @@ public class HungryGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	public HungryGoal(PlayerOwnedNpc npc) {
 		super(npc);
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.IDLE_HUNGRY;
 	}
 
 	@Override

@@ -64,11 +64,6 @@ public class WardedBlock extends SimpleEntityBlock {
 
 	@Override
 	protected @NotNull InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-		if (player.isCreative()) {
-			// TODO: open menu to edit
-			return InteractionResult.SUCCESS;
-		}
-
 		if (!world.isClientSide()) {
 			activate(state, (ServerLevel)world, pos, player, hit);
 		}

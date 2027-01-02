@@ -39,7 +39,7 @@ public class SelectStructureScreen extends SubScreen {
 	/** The same list is for everything that a tool can place. */
 	private static Component title() {
 		Player player = Minecraft.getInstance().player;
-		String kind = player == null ? "structure" : player.isHolding(AWItems.LOOT_PLACER) ? "loot" : player.isHolding(AWItems.TOWN_BUILDER) ? "town" : "structure";
+		String kind = player == null ? "structure" : player.isHolding(AWItems.TOWN_BUILDER) ? "town" : "structure";
 		return Component.translatable("gui.ancientwarfare." + kind + ".select");
 	}
 

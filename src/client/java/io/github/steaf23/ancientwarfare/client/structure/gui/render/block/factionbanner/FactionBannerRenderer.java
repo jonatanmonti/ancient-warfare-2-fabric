@@ -118,7 +118,7 @@ public class FactionBannerRenderer implements BlockEntityRenderer<FactionBannerB
 				overlayCoords,
 				this.bannerModel(type),
 				this.flagModel(type),
-				faction == null ? Identifier.withDefaultNamespace("banner_base") : faction.identifier(),
+				faction == null || faction.equals(Factions.NEUTRAL_KEY) ? Identifier.withDefaultNamespace("banner_base") : faction.identifier(),
 				0.0F,
 				null,
 				outlineColor

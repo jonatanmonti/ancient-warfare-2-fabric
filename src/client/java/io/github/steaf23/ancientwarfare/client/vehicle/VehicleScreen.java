@@ -34,8 +34,9 @@ public class VehicleScreen extends ExtendedScreen<VehicleMenu> {
 		titleLabelY = 7;
 		stats = addRenderableWidget(Button.builder(text("stats"), _ -> {
 		}).bounds(leftPos + WIDTH - 78, topPos + 4, 36, 14).build());
+		int packWidth = Math.max(34, font.width(text("pack")) + 8);
 		addRenderableWidget(Button.builder(text("pack"), _ -> press(VehicleMenu.PACK_BUTTON)).tooltip(Tooltip.create(text("pack.tooltip")))
-				.bounds(leftPos + WIDTH - 40, topPos + 4, 34, 14).build());
+				.bounds(leftPos + WIDTH - 6 - packWidth, topPos + 4, packWidth, 14).build());
 		if (menu.maxScroll() > 0) {
 			addRenderableWidget(Button.builder(Component.literal("\u25b2"), _ -> scroll(-1)).bounds(leftPos + SCROLL_X, topPos + VehicleMenu.STORAGE_Y - 1, 12, 18).build());
 			addRenderableWidget(Button.builder(Component.literal("\u25bc"), _ -> scroll(1)).bounds(leftPos + SCROLL_X, topPos + VehicleMenu.STORAGE_Y + 35, 12, 18).build());

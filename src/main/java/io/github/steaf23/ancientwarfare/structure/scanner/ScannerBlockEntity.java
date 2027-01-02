@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.scanner;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
@@ -63,11 +64,33 @@ public class ScannerBlockEntity extends BlockEntity {
 	/** Has to be called when the scanner was changed. */
 	void update() {
 		setChanged();
-		if (level != null && !level.isClientSide()) {
+		if (level instanceof ServerLevel serverLevel) {
+			ScannerTracker.track(serverLevel, this);
 			BlockState state = getBlockState().setValue(ScannerBlock.READY, StructureScannerItem.isReady(scanner));
 			level.setBlock(getBlockPos(), state, Block.UPDATE_ALL);
 			level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
 		}
+	}
+
+	/** Saves what is scanned again, with the name and the settings that it has. */
+	boolean export(ServerPlayer player, boolean reload) {
+		ScanSettings settings = scanner.getOrDefault(AWComponents.SCAN_SETTINGS, ScanSettings.DEFAULT);
+		StructureHeader saved = reload ? StructureLibrary.header(StructureLibrary.scannedId(settings.name())) : null;
+		if (saved != null) {
+			settings = new ScanSettings(settings.name(), saved.rules());
+			scanner.set(AWComponents.SCAN_SETTINGS, settings);
+			update();
+		}
+		BoundingBox box = bounds();
+		if (box != null) {
+			// It can be far away from every player.
+			for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+				for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
+					level.getChunk(x, z);
+				}
+			}
+		}
+		return StructureScannerItem.save(player, scanner, settings);
 	}
 
 	/** What is scanned, or null while the scanner isn't ready. */
@@ -122,7 +145,8 @@ public class ScannerBlockEntity extends BlockEntity {
 	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		super.preRemoveSideEffects(pos, state);
-		if (level != null && !level.isClientSide()) {
+		if (level instanceof ServerLevel serverLevel) {
+			ScannerTracker.forget(serverLevel, this);
 			Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), scanner);
 			scanner = ItemStack.EMPTY;
 		}

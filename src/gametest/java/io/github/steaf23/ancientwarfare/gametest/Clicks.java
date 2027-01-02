@@ -24,7 +24,10 @@ import java.util.Set;
 public class Clicks {
 	private static final int LEFT = InputConstants.MOUSE_BUTTON_LEFT;
 	/** Clicks are only noted while this is on, they do nothing. */
+	private static final Set<String> ALREADY = Set.of("Loot", "Up", "Down", "Reset", "Remove", "line 1");
+
 	private static boolean audit;
+	private int sounds;
 	private static final List<Object> HITS = new ArrayList<>();
 	private static int packets;
 
@@ -36,6 +39,13 @@ public class Clicks {
 	Clicks(ClientGameTestContext context, net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext server) {
 		this.context = context;
 		this.server = server;
+		context.runOnClient(client -> client.getSoundManager().addListener((sound, _, _, _) -> {
+			// The click of the button itself doesn't count, nor what sounds in the world.
+			if (sound.getIdentifier().getNamespace().equals("ancientwarfare")
+					|| sound.getSource() == net.minecraft.sounds.SoundSource.UI && !sound.getIdentifier().getPath().equals("ui.button.click")) {
+				sounds++;
+			}
+		}));
 	}
 
 	public static boolean hit(Object target) {
@@ -94,6 +104,17 @@ public class Clicks {
 			int sent = packets;
 			click(target.x, target.y, LEFT);
 			context.waitTicks(4);
+			if (target.object instanceof net.minecraft.client.gui.components.MultiLineEditBox box) {
+				String old = context.computeOnClient(_ -> box.getValue());
+				context.getInput().typeChars("1");
+				context.waitTick();
+				if (old.equals(context.computeOnClient(_ -> box.getValue()))) {
+					problem(name + ": the text \"" + target.name + "\" does not take what is typed");
+				}
+				context.getInput().pressKey(InputConstants.KEY_BACKSPACE);
+				context.waitTick();
+				continue;
+			}
 			if (target.object instanceof EditBox box) {
 				String old = context.computeOnClient(_ -> box.getValue());
 				context.getInput().typeChars("1");
@@ -110,7 +131,7 @@ public class Clicks {
 			Class<?> after = screenClass();
 			boolean changed = !before.equals(describe());
 			log("  \"" + target.name + "\" " + (after != type ? "goes to " + (after == null ? "the game" : after.getSimpleName()) : (changed ? "changes the screen" : "") + (packets > sent ? " tells the server" : "")));
-			if (after == type && !changed && packets == sent) {
+			if (after == type && !changed && packets == sent && !atItsEnd(now, target)) {
 				problem(name + ": \"" + target.name + "\" (" + target.object.getClass().getSimpleName() + ") does nothing visible");
 			}
 			if (after != null && after != type && depth < 3 && !seen.contains(after.getSimpleName())) {
@@ -145,6 +166,27 @@ public class Clicks {
 		log("  the key of the inventory " + (screenClass() == type ? "does not close it" : "closes it"));
 	}
 
+	/** Whether a button had nothing to do: a number that was as low as it can be, or something that was already like that. */
+	private boolean atItsEnd(List<Target> all, Target target) {
+		if (target.name.equals("-") || target.name.equals("-1")) {
+			// It has to work after the button for more next to it.
+			Target more = all.stream().filter(other -> other.name.equals(target.name.replace('-', '+')) && Math.abs(other.y - target.y) < 2 && other.x > target.x)
+					.min(java.util.Comparator.comparingDouble(other -> other.x)).orElse(null);
+			if (more == null) {
+				return false;
+			}
+			String lowest = describe();
+			click(more.x, more.y, LEFT);
+			context.waitTicks(3);
+			String higher = describe();
+			click(target.x, target.y, LEFT);
+			context.waitTicks(3);
+			return !higher.equals(lowest) && describe().equals(lowest);
+		}
+		// The page that is open, a list with one line, a creature that stands as it always does, and nothing to remove.
+		return ALREADY.contains(target.name);
+	}
+
 	private void reopen(Runnable open) {
 		context.runOnClient(client -> {
 			if (client.gui.screen() != null) {
@@ -162,6 +204,7 @@ public class Clicks {
 	/** Clicks on the middle of everything, without letting it do anything, to see that nothing else is in the way. */
 	void audit(String name) {
 		int fine = 0;
+		Texts.problems(context).forEach(text -> problem(name + ": " + text));
 		for (Target target : targets()) {
 			if (!target.active || target.object instanceof ObjectSelectionList.Entry<?>) {
 				continue;
@@ -278,14 +321,16 @@ public class Clicks {
 	}
 
 	List<Target> targets() {
-		return context.computeOnClient(client -> {
-			List<Target> result = new ArrayList<>();
-			Screen screen = client.gui.screen();
-			if (screen != null) {
-				collect(screen, 0, 0, screen.width, screen.height, result);
-			}
-			return result;
-		});
+		return context.computeOnClient(Clicks::targetsNow);
+	}
+
+	private static List<Target> targetsNow(net.minecraft.client.Minecraft client) {
+		List<Target> result = new ArrayList<>();
+		Screen screen = client.gui.screen();
+		if (screen != null) {
+			collect(screen, 0, 0, screen.width, screen.height, result);
+		}
+		return result;
 	}
 
 	private static void collect(ContainerEventHandler parent, int left, int top, int right, int bottom, List<Target> result) {
@@ -311,7 +356,7 @@ public class Clicks {
 				boolean inside = x > left && y > top && x < right && y < bottom;
 				// Further down in something that scrolls.
 				if (inside || parent instanceof Screen) {
-					result.add(new Target(widget, x, y, widget.getMessage().getString(), widget.isActive(), inside));
+					result.add(new Target(widget, x, y, Texts.english(widget.getMessage()), widget.isActive(), inside));
 				}
 			}
 		}
@@ -322,9 +367,31 @@ public class Clicks {
 			StringBuilder result = new StringBuilder();
 			if (client.gui.screen() != null) {
 				describe(client.gui.screen(), result);
+				state(client.gui.screen(), result);
+				result.append(sounds);
 			}
 			return result.toString();
 		});
+	}
+
+	/** What the screen remembers, like what was selected in it. */
+	private static void state(Screen screen, StringBuilder result) {
+		for (Class<?> type = screen.getClass(); type.getName().startsWith("io.github.steaf23"); type = type.getSuperclass()) {
+			for (var field : type.getDeclaredFields()) {
+				if (!java.lang.reflect.Modifier.isStatic(field.getModifiers()) && !GuiEventListener.class.isAssignableFrom(field.getType()) && !Runnable.class.isAssignableFrom(field.getType())) {
+					try {
+						field.setAccessible(true);
+						String value = String.valueOf(field.get(screen));
+						// Objects without a text of their own are others every time.
+						if (!value.contains("@")) {
+							result.append(field.getName()).append('=').append(value).append('\n');
+						}
+					} catch (ReflectiveOperationException e) {
+						throw new AssertionError(e);
+					}
+				}
+			}
+		}
 	}
 
 	private static void describe(ContainerEventHandler parent, StringBuilder result) {

@@ -26,17 +26,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "copper"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "copper"
               }
             }
           ],
@@ -47,17 +47,17 @@
           "name": "ancientwarfare:coins",
           "modifier": [
             {
+              "type": "minecraft:set_components",
+              "components": {
+                "ancientwarfare:coin_metal": "silver"
+              }
+            },
+            {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
-              }
-            },
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "ancientwarfare:coin_metal": "silver"
               }
             }
           ],

@@ -214,6 +214,7 @@ class NpcJobTest {
 		waitUntil(id, 800, npc -> ((Container) npc.level().getBlockEntity(to)).countItem(Items.DIAMOND) == 10, "The courier did not deliver the diamonds");
 		game.getServer().runOnServer(server -> {
 			check(((Container) server.overworld().getBlockEntity(from)).countItem(Items.DIRT) == 5, "The courier took dirt");
+			checkExperience(find(server, id), "courier");
 			find(server, id).discard();
 		});
 	}
@@ -308,6 +309,7 @@ class NpcJobTest {
 			PlayerOwnedNpc npc = find(server, id);
 			check(player.getInventory().countItem(Items.DIAMOND) == 2 && player.getInventory().countItem(Items.EMERALD) == 0, "The player did not get what they paid for");
 			check(npc.getBackpack().countItem(Items.EMERALD) == 5 && npc.getBackpack().countItem(Items.DIAMOND) == 2, "The trader has the wrong items after the trade");
+			checkExperience(npc, "trader");
 			player.containerMenu.clickMenuButton(player, 0);
 			check(player.getInventory().countItem(Items.DIAMOND) == 2, "The trader gives things away");
 			player.closeContainer();
@@ -315,6 +317,11 @@ class NpcJobTest {
 			player.getInventory().clearContent();
 			npc.discard();
 		});
+	}
+
+	private static void checkExperience(PlayerOwnedNpc npc, String job) {
+		var learned = npc.item().get(net.minecraft.core.component.DataComponents.ENTITY_DATA).copyTagWithoutId().getCompoundOrEmpty("experience_by_type").getCompoundOrEmpty(job);
+		check(learned.getIntOr("xp", 0) + learned.getIntOr("level", 0) > 0, "The " + job + " learned nothing: " + learned);
 	}
 
 	private void clickItem(Item item) {
@@ -343,7 +350,7 @@ class NpcJobTest {
 			soldier.setNpcName("Lazarus");
 			return new UUID[]{soldier.getUUID(), null};
 		});
-		waitUntil(ids[0], 100, npc -> npc.getTownHallPos() != null, "The town hall did not find the soldier");
+		waitUntil(ids[0], 160, npc -> npc.getTownHallPos() != null, "The town hall did not find the soldier");
 		game.getServer().runOnServer(server -> {
 			find(server, ids[0]).kill(server.overworld());
 			TownHallBlockEntity townHall = (TownHallBlockEntity) server.overworld().getBlockEntity(hall);

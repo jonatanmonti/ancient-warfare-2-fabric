@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
+import net.minecraft.world.item.Item;
 import io.github.steaf23.ancientwarfare.structure.block.advancedspawner.AdvancedSpawnerSettings;
 import io.github.steaf23.ancientwarfare.structure.item.ConstructionToolItem;
 import io.github.steaf23.ancientwarfare.structure.loot.LootSettings;
@@ -72,6 +73,8 @@ public class AWComponents {
 	public static final DataComponentType<AdvancedSpawnerSettings> SPAWNER_SETTINGS = AWComponents.register("spawner_settings", AdvancedSpawnerSettings.CODEC);
 	/** What an item puts into containers. */
 	public static final DataComponentType<LootSettings> LOOT_SETTINGS = AWComponents.register("loot_settings", LootSettings.CODEC);
+	/** What an item places to put the loot into. */
+	public static final DataComponentType<Item> LOOT_CONTAINER = AWComponents.register("loot_container", BuiltInRegistries.ITEM.byNameCodec());
 	/** What a block that builds had done when it was taken away. */
 	public static final DataComponentType<StructurePlan.Progress> BUILD_PROGRESS = AWComponents.register("build_progress", StructurePlan.Progress.CODEC);
 

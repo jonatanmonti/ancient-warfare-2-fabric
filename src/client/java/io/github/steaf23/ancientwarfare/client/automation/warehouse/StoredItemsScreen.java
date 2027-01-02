@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.client.automation.warehouse;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StoredItemsMenu;
 import io.github.steaf23.ancientwarfare.automation.warehouse.StoredItemsPayload;
@@ -28,6 +30,7 @@ import java.util.Locale;
 public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends ExtendedScreen<Menu> {
 
 	protected static final int LABEL_COLOR = 0xff404040;
+	private static final int FULL_COLOR = 0xffff0000;
 	private static final int COLUMNS = 9;
 	private static final int ROWS = 4;
 	private static final int GRID_X = 8;
@@ -77,7 +80,7 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 		};
 		List<StoredItemsPayload.Entry> found = new ArrayList<>();
 		for (StoredItemsPayload.Entry entry : menu.getEntries()) {
-			if (entry.item().getHoverName().getString().toLowerCase(Locale.ROOT).contains(text)) {
+			if (matches(entry.item(), text)) {
 				found.add(entry);
 			}
 		}
@@ -86,6 +89,15 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 		shown = found;
 		shownRevision = menu.getRevision();
 		scrollRow = Math.clamp(scrollRow, 0, getMaxScroll());
+	}
+
+	/** The text can be in the name or in the tooltip. What starts with an @ is a part of the name of the mod. */
+	private boolean matches(ItemStack stack, String text) {
+		if (text.startsWith("@")) {
+			String[] parts = text.substring(1).split(" ", 2);
+			return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().contains(parts[0]) && (parts.length < 2 || matches(stack, parts[1].trim()));
+		}
+		return text.isEmpty() || Screen.getTooltipFromItem(minecraft, stack).stream().anyMatch(line -> line.getString().toLowerCase(Locale.ROOT).contains(text));
 	}
 
 	private int getMaxScroll() {
@@ -152,7 +164,7 @@ public abstract class StoredItemsScreen<Menu extends StoredItemsMenu> extends Ex
 	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(font, title, 8, 6, LABEL_COLOR, false);
 		Component stored = Component.translatable("gui.ancientwarfare.warehouse.storage", menu.getStoredCount(), menu.getCapacity());
-		graphics.text(font, stored, 8, GRID_Y + ROWS * 18 + 4, LABEL_COLOR, false);
+		graphics.text(font, stored, 8, GRID_Y + ROWS * 18 + 4, menu.getCapacity() > 0 && menu.getStoredCount() >= menu.getCapacity() ? FULL_COLOR : LABEL_COLOR, false);
 	}
 
 	@Override

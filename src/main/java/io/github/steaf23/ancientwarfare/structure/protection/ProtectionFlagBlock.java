@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.protection;
 
+import net.minecraft.core.particles.DustParticleOptions;
 import io.github.steaf23.ancientwarfare.structure.block.factionbanner.FactionBannerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,6 +17,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Claiming it, when nobody defends the structure any more, makes its chests and walls available. */
 public class ProtectionFlagBlock extends FactionBannerBlock {
+
+	private static final DustParticleOptions SPARK = new DustParticleOptions(0xffd54a, 0.5f);
 
 	public ProtectionFlagBlock(Properties properties) {
 		super(properties);
@@ -44,8 +47,12 @@ public class ProtectionFlagBlock extends FactionBannerBlock {
 
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (level.getBlockEntity(pos) instanceof ProtectionFlagBlockEntity flag && flag.owner() == null) {
-			level.addParticle(ParticleTypes.SMOKE, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble() * 2, pos.getZ() + random.nextDouble(), 0, 0.02, 0);
+		for (int i = random.nextInt(10); i > 0; i--) {
+			double x = pos.getX() + random.nextDouble();
+			double y = pos.getY() + random.nextDouble() * 1.9;
+			double z = pos.getZ() + random.nextDouble();
+			level.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0, 0);
+			level.addParticle(SPARK, x, y, z, 0, 0, 0);
 		}
 	}
 }

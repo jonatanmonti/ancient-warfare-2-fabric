@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.structure.template.legacy;
 
+import io.github.steaf23.ancientwarfare.structure.block.decor.StakeBlockEntity;
+import io.github.steaf23.ancientwarfare.structure.loot.RolledLoot;
 import io.github.steaf23.ancientwarfare.core.util.DyeColors;
 import net.fabricmc.loader.api.FabricLoader;
 import com.mojang.serialization.Codec;
@@ -330,8 +332,7 @@ public class LegacyBlocks {
 			}, properties);
 			case "brazier_ember" -> lit(AWDecorBlocks.BRAZIER_EMBER, properties);
 			case "brazier_flame" -> lit(AWDecorBlocks.BRAZIER_FLAME, properties);
-			case "stake" -> isFirstPart(properties) ? new StructureData.Entry(AWDecorBlocks.STAKE.defaultBlockState().setValue(DecorBlock.FACING, facing)
-					.setValue(FireDecorBlock.LIT, properties.getStringOr("on_fire", "false").equals("true")), null) : StructureData.Entry.AIR;
+			case "stake" -> isFirstPart(properties) ? stake(old, properties, facing) : StructureData.Entry.AIR;
 			case "gravestone" -> withLoot(decor(AWDecorBlocks.GRAVESTONES.get(Math.clamp(old.getIntOr("variant", 1), 1, 8) - 1), facing), old);
 			case "urn" -> withLoot(plain(AWDecorBlocks.URN), old);
 			case "loot_basket" -> withLoot(decor(AWDecorBlocks.LOOT_BASKET, facing), old);
@@ -434,7 +435,7 @@ public class LegacyBlocks {
 		LootSettings loot = loot(old.getCompoundOrEmpty("lootSettings"));
 		CompoundTag data = new CompoundTag();
 		if (loot.lootTable().isPresent()) {
-			data.putString("LootTable", loot.lootTable().get().toString());
+			data.putString("LootTable", new RolledLoot(loot.lootTable().get(), loot.rolls()).id().toString());
 		} else {
 			writeItems(rule, old, data);
 		}
@@ -464,6 +465,9 @@ public class LegacyBlocks {
 			for (int j = 0; j < oldEntries.size(); j++) {
 				CompoundTag entry = oldEntries.getCompoundOrEmpty(j);
 				String mobName = entry.getStringOr("entityId", "");
+				if (entry.getIntOr("remainingSpawnCount", -1) == 0) {
+					continue;
+				}
 				CompoundTag mob = LegacyMobs.convert(registries, mobName, entry.getCompoundOrEmpty("customTag"));
 				if (mob == null) {
 					miss("spawner entity " + mobName);
@@ -488,6 +492,7 @@ public class LegacyBlocks {
 				.lightSensitive(settings.getBooleanOr("lightSensitive", false))
 				.playerRange(settings.getIntOr("playerRange", 8))
 				.redstoneSensitive(settings.getBooleanOr("respondToRedstone", false))
+				.redstonePulse(settings.getBooleanOr("redstoneMode", false))
 				.spawnRange(settings.getIntOr("spawnRange", 0))
 				.transparent(transparent)
 				.spawnYOffset(settings.getIntOr("spawnYOffset", 0))
@@ -503,6 +508,16 @@ public class LegacyBlocks {
 		BlockState state = AWBlocks.ADVANCED_SPAWNER.defaultBlockState()
 				.setValue(io.github.steaf23.ancientwarfare.structure.block.advancedspawner.AdvancedSpawnerBlock.TRANSPARENT, transparent);
 		return new StructureData.Entry(state, data);
+	}
+
+	private static StructureData.Entry stake(CompoundTag old, CompoundTag properties, Direction facing) {
+		Identifier entity = Identifier.tryParse(old.getStringOr("entityName", ""));
+		boolean known = entity != null && !entity.getPath().isEmpty() && BuiltInRegistries.ENTITY_TYPE.containsKey(entity);
+		CompoundTag data = new CompoundTag();
+		data.putString("id", "ancientwarfare:stake");
+		data.store("victim", StakeBlockEntity.Victim.CODEC, new StakeBlockEntity.Victim(known ? Optional.of(entity) : Optional.empty(), known && old.getBooleanOr("entityOnFire", false)));
+		boolean lit = old.getBooleanOr("burns", properties.getStringOr("on_fire", "false").equals("true"));
+		return new StructureData.Entry(AWDecorBlocks.STAKE.defaultBlockState().setValue(DecorBlock.FACING, facing).setValue(FireDecorBlock.LIT, lit), data);
 	}
 
 	private static StructureData.Entry statue(CompoundTag old, Direction facing) {
@@ -578,9 +593,6 @@ public class LegacyBlocks {
 		data.putString("id", BuiltInRegistries.BLOCK.getKey(block).toString());
 		DataComponentMap.Builder components = DataComponentMap.builder()
 				.set(AWComponents.FACTION_ITEM, ResourceKey.create(Factions.FACTION_REGISTRY_KEY, AncientWarfare.id(faction)));
-		if (block == AWBlocks.FACTION_BANNER) {
-			components.set(DataComponents.ITEM_NAME, Component.translatable("item.ancientwarfare.faction_banner", "faction.ancientwarfare." + faction));
-		}
 		data.store("components", DataComponentMap.CODEC, LegacyMobs.ops(registries), components.build());
 		return new StructureData.Entry(state, data);
 	}

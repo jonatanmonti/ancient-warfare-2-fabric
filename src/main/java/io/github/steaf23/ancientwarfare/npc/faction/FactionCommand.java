@@ -19,11 +19,14 @@ import net.minecraft.server.players.NameAndId;
 import java.util.Comparator;
 
 /**
- * Shows and changes the reputation of players: /awfaction get &lt;player&gt; and /awfaction set &lt;player&gt; &lt;faction&gt; &lt;reputation&gt;.
+ * Shows and changes the reputation of players: /awfaction get &lt;player&gt; and /awfaction set &lt;player&gt; &lt;faction&gt; &lt;reputation&gt;,
+ * or /awfaction setall &lt;player&gt; &lt;reputation&gt; for every faction.
  */
 public class FactionCommand {
 
 	private static final DynamicCommandExceptionType UNKNOWN_FACTION = new DynamicCommandExceptionType(id -> Component.translatableEscape("command.ancientwarfare.faction.unknown", id));
+
+	private static final DynamicCommandExceptionType FIXED_REPUTATION = new DynamicCommandExceptionType(faction -> Component.translatableEscape("command.ancientwarfare.faction.fixed", faction));
 
 	public static void initialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> dispatcher.register(Commands.literal("awfaction")
@@ -31,7 +34,9 @@ public class FactionCommand {
 				.then(Commands.literal("get").then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(FactionCommand::show)))
 				.then(Commands.literal("set").then(Commands.argument("player", GameProfileArgument.gameProfile())
 						.then(Commands.argument("faction", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggestResource(AWResources.factionIds(), builder)))
-								.then(Commands.argument("reputation", IntegerArgument.integer()).executes(FactionCommand::change)))))));
+								.then(Commands.argument("reputation", IntegerArgument.integer()).executes(FactionCommand::change)))))
+				.then(Commands.literal("setall").then(Commands.argument("player", GameProfileArgument.gameProfile())
+						.then(Commands.argument("reputation", IntegerArgument.integer()).executes(FactionCommand::changeAll))))));
 	}
 
 	private static int show(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -44,6 +49,16 @@ public class FactionCommand {
 		return 1;
 	}
 
+	/** Leaves out the factions that never change their mind. */
+	private static int changeAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		int reputation = IntegerArgument.getInteger(context, "reputation");
+		for (NameAndId player : GameProfileArgument.getGameProfiles(context, "player")) {
+			AWResources.factions().forEach(faction -> FactionReputation.get(context.getSource().getServer()).set(player.id(), faction, reputation));
+			context.getSource().sendSuccess(() -> Component.translatable("command.ancientwarfare.faction.changed_all", player.name(), reputation), true);
+		}
+		return 1;
+	}
+
 	private static int change(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		var id = IdentifierArgument.getId(context, "faction");
 		Faction faction = AWResources.faction(id);
@@ -52,7 +67,9 @@ public class FactionCommand {
 		}
 		int reputation = IntegerArgument.getInteger(context, "reputation");
 		for (NameAndId player : GameProfileArgument.getGameProfiles(context, "player")) {
-			FactionReputation.get(context.getSource().getServer()).set(player.id(), faction, reputation);
+			if (!FactionReputation.get(context.getSource().getServer()).set(player.id(), faction, reputation)) {
+				throw FIXED_REPUTATION.create(Component.translatable(faction.getDescription()));
+			}
 			context.getSource().sendSuccess(() -> Component.translatable("command.ancientwarfare.faction.changed", player.name(), Component.translatable(faction.getDescription()), reputation), true);
 		}
 		return 1;

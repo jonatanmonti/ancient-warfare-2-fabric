@@ -1,5 +1,10 @@
 package io.github.steaf23.ancientwarfare.npc.block;
 
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.network.chat.Component;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.util.SimpleEntityBlock;
 import io.github.steaf23.ancientwarfare.npc.block.entity.TownHallBlockEntity;
@@ -30,7 +35,11 @@ public class TownHallBlock extends SimpleEntityBlock {
 
 	@Override
 	protected @NotNull InteractionResult useWithoutItem(@NonNull BlockState blockState, Level level, @NonNull BlockPos blockPos, @NonNull Player player, @NonNull BlockHitResult blockHitResult) {
-		if (!level.isClientSide()) {
+		if (level.getBlockEntity(blockPos) instanceof TownHallBlockEntity townHall && !level.isClientSide()) {
+			if (!townHall.canUse(player)) {
+				player.sendOverlayMessage(Component.translatable("gui.ancientwarfare.town_hall.not_yours"));
+				return InteractionResult.SUCCESS;
+			}
 			MenuProvider provider = blockState.getMenuProvider(level, blockPos);
 			if (provider != null) {
 				player.openMenu(provider);
@@ -38,5 +47,25 @@ public class TownHallBlock extends SimpleEntityBlock {
 		}
 
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+		super.setPlacedBy(level, pos, state, placer, stack);
+		if (level.getBlockEntity(pos) instanceof TownHallBlockEntity townHall) {
+			if (placer instanceof Player player) {
+				townHall.setOwner(player);
+			}
+			townHall.setAlarmActive(level.hasNeighborSignal(pos));
+		}
+	}
+
+	/** With a redstone signal, all npcs of the town hall come to where they get their food. */
+	@Override
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof TownHallBlockEntity townHall) {
+			townHall.setAlarmActive(level.hasNeighborSignal(pos));
+		}
 	}
 }

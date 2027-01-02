@@ -1,5 +1,9 @@
 package io.github.steaf23.ancientwarfare.structure.gate;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.ChatFormatting;
 import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
 import io.github.steaf23.ancientwarfare.core.util.Ownership;
 import io.github.steaf23.ancientwarfare.structure.item.CornerSelection;
@@ -96,6 +100,12 @@ public class GateItem extends Item implements CornerSelection {
 		}
 		level.addFreshEntity(GateEntity.create(level, type, first, second, player.getDirection(), Ownership.of(player)));
 		return null;
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
+		lines.accept(Component.translatable("tooltip.ancientwarfare.gate." + (CornerSelection.corners(stack).size() < 2 ? "mark" : "build")).withStyle(ChatFormatting.GRAY));
+		lines.accept(Component.translatable("tooltip.ancientwarfare.gate.clear").withStyle(ChatFormatting.GRAY));
 	}
 
 	private static void tell(Player player, String message) {

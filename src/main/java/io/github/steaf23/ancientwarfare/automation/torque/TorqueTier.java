@@ -1,10 +1,13 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import java.util.Locale;
 
 /** How well a part for torque is made. */
 public enum TorqueTier {
-	LIGHT(32, 9600, 0.9999), MEDIUM(192, 14400, 0.99995), HEAVY(1024, 24000, 0.99999);
+	LIGHT(AWConfig.lightTransfer, AWConfig.lightStorage, AWConfig.lightEfficiency),
+	MEDIUM(AWConfig.mediumTransfer, AWConfig.mediumStorage, AWConfig.mediumEfficiency),
+	HEAVY(AWConfig.heavyTransfer, AWConfig.heavyStorage, AWConfig.heavyEfficiency);
 
 	private final double maxTransfer;
 	private final double maxStorage;

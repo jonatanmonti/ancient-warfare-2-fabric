@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import org.jetbrains.annotations.Nullable;
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.command.NpcCommand;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.NpcRole;
@@ -15,6 +17,12 @@ public class CommandGoal extends NpcGoal<PlayerOwnedNpc> {
 
 	public CommandGoal(PlayerOwnedNpc npc) {
 		super(npc);
+	}
+
+	@Override
+	public @Nullable NpcTask getTask() {
+		NpcCommand command = npc.getCurrentCommand();
+		return command != null && command.type() == NpcCommand.Type.GUARD ? NpcTask.GUARD : null;
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
+import io.github.steaf23.ancientwarfare.structure.item.AdvancedSpawnerItem;
 import io.github.steaf23.ancientwarfare.structure.block.statue.StatueBlock;
 import io.github.steaf23.ancientwarfare.structure.scanner.ScannerBlock;
 import io.github.steaf23.ancientwarfare.structure.protection.ProtectionFlagBlock;
@@ -81,11 +82,14 @@ public class AWBlocks {
 			.noCollision(), true);
 
 	public static final Block ADVANCED_SPAWNER = AWBlocks.register("advanced_spawner", AdvancedSpawnerBlock::new, BlockBehaviour.Properties.of()
-			.noOcclusion(), true);
+			.strength(2.0f)
+			.isSuffocating(Blocks::never)
+			.noOcclusion(), AdvancedSpawnerItem::new);
 
-	public static final Block TOWN_HALL = register("town_hall", TownHallBlock::new, BlockBehaviour.Properties.of(), true);
+	public static final Block TOWN_HALL = register("town_hall", TownHallBlock::new, BlockBehaviour.Properties.of().strength(2.0f), true);
 
 	public static final Block COIN_STACK = register("coin_stack", CoinStackBlock::new, BlockBehaviour.Properties.of()
+			.strength(0.3f, 0.4f)
 			.noOcclusion()
 			.sound(AWSounds.COIN_STACK_BLOCK), false);
 
@@ -128,8 +132,8 @@ public class AWBlocks {
 			.pushReaction(PushReaction.IMMOVEABLE)
 			.sound(BlockSoundSets.WOOD), false);
 
-	public static final Block FACTION_BANNER = register("faction_banner", FactionBannerBlock::new, BlockBehaviour.Properties.of(), false);
-	public static final Block FACTION_WALL_BANNER = register("faction_wall_banner", FactionWallBannerBlock::new, BlockBehaviour.Properties.of(), false);
+	public static final Block FACTION_BANNER = register("faction_banner", FactionBannerBlock::new, BlockBehaviour.Properties.of().strength(2.0f, 5.0f).sound(BlockSoundSets.WOOD), false);
+	public static final Block FACTION_WALL_BANNER = register("faction_wall_banner", FactionWallBannerBlock::new, BlockBehaviour.Properties.of().strength(2.0f, 5.0f).sound(BlockSoundSets.WOOD), false);
 
 	public static final Block WORKSITE_MARKER = register("worksite_marker", WorksiteMarkerBlock::new, BlockBehaviour.Properties.of(), true);
 	public static final Block SURVEY_STAKE = register("survey_stake", SurveyStakeBlock::new, BlockBehaviour.Properties.of()

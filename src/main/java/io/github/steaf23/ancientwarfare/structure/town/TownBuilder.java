@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.town;
 
+import io.github.steaf23.ancientwarfare.structure.level.BiomePainter;
 import io.github.steaf23.ancientwarfare.structure.level.StructureMap;
 import io.github.steaf23.ancientwarfare.structure.template.StructureData;
 import io.github.steaf23.ancientwarfare.structure.template.StructureLibrary;
@@ -7,21 +8,16 @@ import io.github.steaf23.ancientwarfare.structure.template.StructurePlacer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
@@ -98,7 +94,7 @@ public class TownBuilder {
 			return;
 		}
 		if (template != null) {
-			changeBiome(level, town, template, level.getChunk(pos.x(), pos.z()));
+			template.biome().ifPresent(biome -> BiomePainter.paint(level, level.getChunk(pos.x(), pos.z()), biome, town::contains));
 		}
 		BoundingBox bounds = town.bounds();
 		for (int x = clip.minX(); x <= clip.maxX(); x++) {
@@ -126,18 +122,6 @@ public class TownBuilder {
 					new StructurePlacer(data, building.origin(), building.rotation()).place(level, clip);
 				}
 			}
-		}
-	}
-
-	private static void changeBiome(WorldGenLevel level, Town town, TownTemplate template, ChunkAccess chunk) {
-		Holder<Biome> biome = template.biome().flatMap(id -> level.registryAccess().lookupOrThrow(Registries.BIOME).get(ResourceKey.create(Registries.BIOME, id))).orElse(null);
-		if (biome == null) {
-			return;
-		}
-		chunk.fillBiomes((x, y, z) -> town.contains(x, z) ? biome : chunk.getBiome(x, y, z));
-		chunk.markUnsaved();
-		if (level instanceof ServerLevel serverLevel) {
-			serverLevel.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
 		}
 	}
 

@@ -13,7 +13,7 @@ public class ModelDatagenHelper {
 	public static void initialize() {
 		Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, AncientWarfare.id("coin_metal"), CoinMetalTintSource.CODEC);
 		Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, AncientWarfare.id("coin_metal"), CoinMetalSelectProperty.TYPE);
-		Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, AncientWarfare.id("npc_role"), NpcRoleSelectProperty.TYPE);
+		Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, AncientWarfare.id("npc_icon"), NpcIconSelectProperty.TYPE);
 		Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, AncientWarfare.id("faction"), FactionTintSource.CODEC);
 		Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, AncientWarfare.id("faction_banner"), FactionBannerSpecialRenderer.Unbaked.MAP_CODEC);
 		Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, AncientWarfare.id("machine"), MachineItemRenderer.Unbaked.MAP_CODEC);

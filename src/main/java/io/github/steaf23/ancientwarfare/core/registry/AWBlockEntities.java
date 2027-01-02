@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.core.registry;
 
+import io.github.steaf23.ancientwarfare.structure.block.decor.AWDecorBlocks;
+import io.github.steaf23.ancientwarfare.structure.block.decor.StakeBlockEntity;
 import io.github.steaf23.ancientwarfare.structure.block.statue.StatueBlockEntity;
 import io.github.steaf23.ancientwarfare.structure.scanner.ScannerBlockEntity;
 import io.github.steaf23.ancientwarfare.structure.protection.ProtectionFlagBlockEntity;
@@ -102,6 +104,7 @@ public class AWBlockEntities {
 
 	public static final BlockEntityType<LootDecorBlockEntity> LOOT_DECOR = AWBlockEntities.register("loot_decor", LootDecorBlockEntity::new, AWDecorBlocks.lootBlocks());
 	public static final BlockEntityType<SoundBlockEntity> SOUND_BLOCK = AWBlockEntities.register("sound_block", SoundBlockEntity::new, AWBlocks.SOUND_BLOCK);
+	public static final BlockEntityType<StakeBlockEntity> STAKE = AWBlockEntities.register("stake", StakeBlockEntity::new, AWDecorBlocks.STAKE);
 	public static final BlockEntityType<StatueBlockEntity> STATUE = AWBlockEntities.register("statue", StatueBlockEntity::new, AWBlocks.STATUE);
 	public static final BlockEntityType<ScannerBlockEntity> SCANNER = AWBlockEntities.register("structure_scanner_block", ScannerBlockEntity::new, AWBlocks.SCANNER);
 	public static final BlockEntityType<CoffinBlockEntity> COFFIN = AWBlockEntities.register("coffin", CoffinBlockEntity::new, AWDecorBlocks.coffins());

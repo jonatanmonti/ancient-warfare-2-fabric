@@ -63,16 +63,16 @@ public class SoundBlockScreen extends EditorScreen {
 		int right = left + 8 + COLUMN + 8;
 		list = addRenderableWidget(new ActionList(minecraft, right, y, COLUMN, 7 * ROW - 2, true));
 		updateList();
-		button(text("sound_block.add"), right, y + 7 * ROW, 46, () -> choose(sounds.size()));
+		button(text("sound_block.add"), right, y + 7 * ROW, 48, () -> choose(sounds.size()));
 		if (selected >= 0) {
 			SoundSettings.Entry entry = sounds.get(selected);
-			button(text("sound_block.change"), right + 49, y + 7 * ROW, 46, () -> choose(selected));
-			button(text("sound_block.play"), right + 98, y + 7 * ROW, 46, () -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvent.createVariableRangeEvent(entry.sound())), 1, entry.volume() / 100f)));
+			button(text("sound_block.change"), right + 50, y + 7 * ROW, 48, () -> choose(selected));
+			button(text("sound_block.play"), right + 100, y + 7 * ROW, 48, () -> minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvent.createVariableRangeEvent(entry.sound())), 1, entry.volume() / 100f)));
 			number(text("sound_block.volume"), right, y + 8 * ROW, COLUMN, 28, entry.volume(), 0, 100, 5, value ->
 					sounds.set(selected, new SoundSettings.Entry(entry.sound(), entry.length(), (int) value)));
-			button(text("sound_block.up"), right, y + 9 * ROW, 46, () -> move(-1));
-			button(text("sound_block.down"), right + 49, y + 9 * ROW, 46, () -> move(1));
-			button(text("sound_block.remove"), right + 98, y + 9 * ROW, 46, () -> {
+			button(text("sound_block.up"), right, y + 9 * ROW, 48, () -> move(-1));
+			button(text("sound_block.down"), right + 50, y + 9 * ROW, 48, () -> move(1));
+			button(text("sound_block.remove"), right + 100, y + 9 * ROW, 48, () -> {
 				sounds.remove(selected);
 				selected = Math.min(selected, sounds.size() - 1);
 				rebuildWidgets();

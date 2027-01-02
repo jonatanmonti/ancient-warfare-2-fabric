@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.automation.torque;
 
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,7 +20,7 @@ public class WindmillGeneratorBlockEntity extends SingleCellBlockEntity {
 	protected void update(ServerLevel level) {
 		BlockPos behind = getBlockPos().relative(getFacing().getOpposite());
 		if (level.isLoaded(behind) && level.getBlockEntity(behind) instanceof WindmillBladeBlockEntity blade && blade.isCenter()) {
-			cell.add(blade.getSize());
+			cell.add(blade.getSize() * AWConfig.windmillOutput);
 		}
 	}
 

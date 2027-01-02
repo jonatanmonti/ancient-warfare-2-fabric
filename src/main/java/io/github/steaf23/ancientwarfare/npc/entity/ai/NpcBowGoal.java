@@ -1,29 +1,41 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BowItem;
+
+import java.util.function.DoubleSupplier;
 
 /**
  * Shoots its target with a bow, and walks towards it when it can't see it or is too far away.
  */
 public class NpcBowGoal extends NpcGoal<BaseNpc> {
 
-	private static final double RANGE = 30;
 	private static final int DRAW_TIME = 20;
-	private static final int RELOAD_TIME = 15;
 
+	private final DoubleSupplier range;
+	private final int reloadTime;
 	private int reload;
 
-	public NpcBowGoal(BaseNpc npc) {
+	/** @param delay the time between two shots */
+	public NpcBowGoal(BaseNpc npc, DoubleSupplier range, int delay) {
 		super(npc);
+		this.range = range;
+		this.reloadTime = delay - DRAW_TIME;
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.ATTACK;
 	}
 
 	@Override
 	public boolean canUse() {
 		LivingEntity target = npc.getTarget();
-		return npc.isHoldingBow() && target != null && target.isAlive();
+		return npc.isHoldingBow() && target != null && target.isAlive() && npc.canChase(target);
 	}
 
 	@Override
@@ -48,14 +60,15 @@ public class NpcBowGoal extends NpcGoal<BaseNpc> {
 		npc.getLookControl().setLookAt(target, 30, 30);
 		reload--;
 		boolean canSee = npc.getSensing().hasLineOfSight(target);
-		if (canSee && npc.distanceToSqr(target) <= RANGE * RANGE) {
+		boolean isClose = npc.standsGround() || npc.distanceToSqr(target) <= Mth.square(range.getAsDouble());
+		if (npc.standsGround() || canSee && isClose) {
 			stopMoving();
 		} else {
 			moveTo(target.position());
-			if (!canSee) {
-				npc.stopUsingItem();
-				return;
-			}
+		}
+		if (!canSee || !isClose) {
+			npc.stopUsingItem();
+			return;
 		}
 		if (!npc.isUsingItem()) {
 			if (reload <= 0) {
@@ -65,7 +78,7 @@ public class NpcBowGoal extends NpcGoal<BaseNpc> {
 			float power = BowItem.getPowerForTime(npc.getTicksUsingItem());
 			npc.stopUsingItem();
 			npc.performRangedAttack(target, power);
-			reload = RELOAD_TIME;
+			reload = reloadTime;
 		}
 	}
 }

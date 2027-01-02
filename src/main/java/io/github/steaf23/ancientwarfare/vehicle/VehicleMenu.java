@@ -41,7 +41,7 @@ public class VehicleMenu extends ExtendedContainerMenu {
 		this.vehicle = vehicle;
 		VehicleType type = vehicle.vehicleType();
 		if (type.weapon.usesAmmo()) {
-			addSection(vehicle.ammoItems(), VehicleType.AMMO_SLOTS, SECTION_X[0], stack -> stack.getItem() instanceof VehicleItems.AmmoItem item && item.ammo.isFor(type.weapon), 64);
+			addSection(vehicle.ammoItems(), VehicleType.AMMO_SLOTS, SECTION_X[0], stack -> stack.getItem() instanceof VehicleItems.AmmoItem item && item.ammo.isFor(type), 64);
 		}
 		addSection(vehicle.upgradeItems(), type.upgradeSlots, SECTION_X[1], stack -> stack.getItem() instanceof VehicleItems.UpgradeItem item && type.accepts(item.upgrade), 1);
 		addSection(vehicle.armorItems(), type.armorSlots, SECTION_X[2], stack -> stack.getItem() instanceof VehicleItems.ArmorItem, 1);

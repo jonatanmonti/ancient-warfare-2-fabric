@@ -36,7 +36,7 @@ public abstract class WorksiteSubScreen<Menu extends AbstractContainerMenu> exte
 		super.init();
 		left = (super.width - width) / 2;
 		top = (super.height - height) / 2;
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()).bounds(left + width - 57, top + height - 19, 50, 14).build());
+		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()).bounds(left + width - 61, top + height - 19, 54, 14).build());
 	}
 
 	protected void clickMenuButton(int id) {

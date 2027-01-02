@@ -1,5 +1,12 @@
 package io.github.steaf23.ancientwarfare.npc.block.entity;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.players.NameAndId;
+import io.github.steaf23.ancientwarfare.core.util.Ownership;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.AncientWarfare;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
@@ -34,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
-public class TownHallBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider {
+public class TownHallBlockEntity extends BaseContainerBlockEntity implements BlockEntityMenuProvider, OwnedBlockEntity {
 
 	private NonNullList<ItemStack> stacks = NonNullList.withSize(27, ItemStack.EMPTY);
 
@@ -48,23 +55,92 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 	}
 
 	/** An npc that died, and what is needed to bring it back. */
-	public record Death(Component message, CompoundTag npc) {
+	public record Death(Component name, Component type, Component message, BlockPos pos, boolean isResurrected, CompoundTag npc) {
 		public static final Codec<Death> CODEC = RecordCodecBuilder.create(i -> i.group(
+				ComponentSerialization.CODEC.optionalFieldOf("name", Component.empty()).forGetter(Death::name),
+				ComponentSerialization.CODEC.optionalFieldOf("type", Component.empty()).forGetter(Death::type),
 				ComponentSerialization.CODEC.fieldOf("message").forGetter(Death::message),
+				BlockPos.CODEC.optionalFieldOf("pos", BlockPos.ZERO).forGetter(Death::pos),
+				Codec.BOOL.optionalFieldOf("resurrected", false).forGetter(Death::isResurrected),
 				CompoundTag.CODEC.fieldOf("npc").forGetter(Death::npc)
 		).apply(i, Death::new));
+
+		private Death resurrected() {
+			return new Death(name, type, message, pos, true, new CompoundTag());
+		}
 	}
 
+	private @Nullable NameAndId owner;
+	private String name = "";
+	private int range = AWConfig.townHallMaxRange;
+	private boolean isAlarmActive;
+
+	@Override
+	public @Nullable NameAndId getOwner() {
+		return owner;
+	}
+
+	@Override
+	public void setOwner(NameAndId newOwner) {
+		owner = newOwner;
+		setChanged();
+	}
+
+	public void setOwner(Player player) {
+		owner = Ownership.of(player);
+		setChanged();
+	}
+
+	/** Those from before town halls had an owner are for everyone. */
+	public boolean canUse(Player player) {
+		return owner == null || Ownership.isFriend(owner, player);
+	}
+
+	public String getTownName() {
+		return name;
+	}
+
+	public void setTownName(String name) {
+		this.name = name.substring(0, Math.min(MAX_NAME_LENGTH, name.length()));
+		setChanged();
+	}
+
+	/** How many blocks away the npcs can be that belong to it, and half of that above and below. */
+	public int getRange() {
+		return Math.min(range, AWConfig.townHallMaxRange);
+	}
+
+	public void setRange(int range) {
+		this.range = Math.clamp(range, 1, AWConfig.townHallMaxRange);
+		setChanged();
+	}
+
+	public boolean isAlarmActive() {
+		return isAlarmActive;
+	}
+
+	public void setAlarmActive(boolean isAlarmActive) {
+		if (this.isAlarmActive != isAlarmActive) {
+			this.isAlarmActive = isAlarmActive;
+			setChanged();
+		}
+	}
+
+	public static final int MAX_NAME_LENGTH = 32;
 	private static final int MAX_DEATHS = 50;
 	private final List<Death> deaths = new ArrayList<>();
 
 	public boolean hasDeaths() {
-		return !deaths.isEmpty();
+		return deaths.stream().anyMatch(death -> !death.isResurrected());
+	}
+
+	public List<Death> getDeaths() {
+		return deaths;
 	}
 
 	public void addDeath(Death death) {
 		if (deaths.size() >= MAX_DEATHS) {
-			deaths.removeFirst();
+			deaths.stream().filter(Death::isResurrected).findFirst().ifPresentOrElse(deaths::remove, deaths::removeFirst);
 		}
 		deaths.add(death);
 		setChanged();
@@ -77,17 +153,22 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 
 	/** Brings the npc back that died first. */
 	public boolean resurrectNext(ServerLevel level, PlayerOwnedNpc priest) {
-		if (deaths.isEmpty() || !PlayerOwnedNpc.resurrect(level, deaths.getFirst().npc(), priest)) {
-			return false;
+		for (int i = 0; i < deaths.size(); i++) {
+			if (!deaths.get(i).isResurrected()) {
+				if (!PlayerOwnedNpc.resurrect(level, deaths.get(i).npc(), priest)) {
+					return false;
+				}
+				deaths.set(i, deaths.get(i).resurrected());
+				setChanged();
+				return true;
+			}
 		}
-		deaths.removeFirst();
-		setChanged();
-		return true;
+		return false;
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState blockState, TownHallBlockEntity townHall) {
 		townHall.counter++;
-		if (townHall.counter >= AncientWarfare.ONE_SECOND * 3) {
+		if (townHall.counter >= AWConfig.townHallTicks) {
 			townHall.counter = 0;
 
 			townHall.broadcastUpkeep();
@@ -99,7 +180,7 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 	}
 
 	public void broadcastUpkeep() {
-		for (PlayerOwnedNpc npc : level.getEntitiesOfClass(PlayerOwnedNpc.class, AABB.ofSize(Vec3.atCenterOf(getBlockPos()), 30.0, 30.0, 30.0))) {
+		for (PlayerOwnedNpc npc : level.getEntitiesOfClass(PlayerOwnedNpc.class, new AABB(getBlockPos()).inflate(getRange(), getRange() / 2.0, getRange()), npc -> npc.obeys(owner))) {
 			npc.onTownHallNearby(getBlockPos());
 		}
 	}
@@ -107,9 +188,9 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 	@Override
 	public @NonNull BlockEntityScreenData getScreenOpeningData(@NonNull ServerPlayer player) {
 		ScreenData data = new ScreenData();
-		ByteBuf buf = Unpooled.buffer();
-		TownHallContainerMenu.DEATHS_CODEC.encode(buf, deaths.stream().map(Death::message).toList());
-		data.put("deaths", buf.array());
+		data.put("deaths", TownHallContainerMenu.encode(TownHallContainerMenu.DEATHS_CODEC, deaths.stream().map(TownHallContainerMenu.DeathNotice::of).toList()));
+		data.put("name", TownHallContainerMenu.encode(ByteBufCodecs.STRING_UTF8, name));
+		data.put("range", TownHallContainerMenu.encode(ByteBufCodecs.VAR_INT, getRange()));
 		return new BlockEntityScreenData(this, data);
 	}
 
@@ -134,6 +215,10 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 
 		ContainerHelper.saveAllItems(valueOutput, stacks);
 		valueOutput.store("deaths", Death.CODEC.listOf(), deaths);
+		valueOutput.storeNullable("owner", NameAndId.CODEC, owner);
+		valueOutput.putString("town_name", name);
+		valueOutput.putInt("range", range);
+		valueOutput.putBoolean("alarm", isAlarmActive);
 	}
 
 	@Override
@@ -148,6 +233,10 @@ public class TownHallBlockEntity extends BaseContainerBlockEntity implements Blo
 		ContainerHelper.loadAllItems(valueInput, stacks);
 		deaths.clear();
 		deaths.addAll(valueInput.read("deaths", Death.CODEC.listOf()).orElse(List.of()));
+		owner = valueInput.read("owner", NameAndId.CODEC).orElse(null);
+		name = valueInput.getStringOr("town_name", "");
+		range = valueInput.getIntOr("range", AWConfig.townHallMaxRange);
+		isAlarmActive = valueInput.getBooleanOr("alarm", false);
 	}
 
 	@Override

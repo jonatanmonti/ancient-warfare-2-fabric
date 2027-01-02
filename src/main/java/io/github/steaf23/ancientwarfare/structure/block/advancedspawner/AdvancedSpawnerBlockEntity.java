@@ -1,17 +1,21 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentGetter;
+import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
+import io.netty.buffer.ByteBufUtil;
 import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityMenuProvider;
 import io.github.steaf23.ancientwarfare.core.menu.BlockEntityScreenData;
 import io.github.steaf23.ancientwarfare.core.menu.ScreenData;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
 import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
-import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
 import io.github.steaf23.ancientwarfare.structure.menu.AdvancedSpawnerContainerMenu;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -20,8 +24,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -29,7 +31,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
@@ -74,6 +75,31 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity implements BlockEnti
 		updated();
 	}
 
+	/** Its item has the same settings. */
+	@Override
+	protected void applyImplicitComponents(DataComponentGetter components) {
+		super.applyImplicitComponents(components);
+		AdvancedSpawnerSettings settings = components.get(AWComponents.SPAWNER_SETTINGS);
+		if (settings != null) {
+			logic.setSettings(settings);
+			updated();
+		}
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		components.set(AWComponents.SPAWNER_SETTINGS, logic.remaining());
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		if (level instanceof ServerLevel serverLevel && logic.settings().xpToDrop() > 0) {
+			ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), logic.settings().xpToDrop());
+		}
+	}
+
 	@Override
 	protected void saveAdditional(ValueOutput view) {
 		logic.writeData(view);
@@ -111,14 +137,7 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity implements BlockEnti
 			return;
 		}
 
-		AdvancedSpawnerSettings.SpawnEntry entry = entries.getFirst();
-		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(entry.entity());
-		if (type.equals(AWEntities.FACTION_NPC)) {
-			entityDisplayName = Component.translatable(FactionNpc.getNpcDescriptionIdFromData(entry.entityData()));
-		}
-		else {
-			entityDisplayName = Component.translatable(type.getDescriptionId());
-		}
+		entityDisplayName = entries.getFirst().displayName();
 	}
 
 	public Component displayEntityName() {
@@ -132,13 +151,10 @@ public class AdvancedSpawnerBlockEntity extends BlockEntity implements BlockEnti
 
 	@Override
 	public BlockEntityScreenData getScreenOpeningData(ServerPlayer player) {
-		TagValueOutput view = TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);
-		logic.writeData(view);
-
 		ByteBuf buf = Unpooled.buffer();
 		ScreenData data = new ScreenData();
-		AdvancedSpawnerSettings.STREAM_CODEC.encode(buf, logic.settings());
-		data.put("settings", buf.array());
+		AdvancedSpawnerSettings.STREAM_CODEC.encode(buf, logic.remaining());
+		data.put("settings", ByteBufUtil.getBytes(buf));
 		return new BlockEntityScreenData(this, data);
 	}
 

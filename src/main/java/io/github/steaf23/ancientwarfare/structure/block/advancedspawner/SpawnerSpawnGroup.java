@@ -1,5 +1,11 @@
 package io.github.steaf23.ancientwarfare.structure.block.advancedspawner;
 
+import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.Difficulty;
+import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import io.github.steaf23.ancientwarfare.core.registry.AWResources;
 import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
 import net.minecraft.core.BlockPos;
@@ -16,7 +22,6 @@ import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class SpawnerSpawnGroup {
@@ -36,7 +41,7 @@ public class SpawnerSpawnGroup {
 			entry.entityId = e.entity();
 			entry.maxToSpawn = e.max();
 			entry.minToSpawn = e.min();
-			entry.remainingSpawnCount = e.total() == 0 ? -1 : e.total();
+			entry.remainingSpawnCount = e.total() <= 0 ? -1 : e.total();
 			entry.entityData = e.entityData();
 
 			group.addEntry(entry);
@@ -47,7 +52,7 @@ public class SpawnerSpawnGroup {
 	public AdvancedSpawnerSettings.SpawnGroup save() {
 		List<AdvancedSpawnerSettings.SpawnEntry> entries = new ArrayList<>();
 		for (Entry e : entitiesToSpawn) {
-			AdvancedSpawnerSettings.SpawnEntry entry = new AdvancedSpawnerSettings.SpawnEntry(e.minToSpawn, e.maxToSpawn, e.remainingSpawnCount, e.entityId, e.entityData);
+			AdvancedSpawnerSettings.SpawnEntry entry = new AdvancedSpawnerSettings.SpawnEntry(e.minToSpawn, e.maxToSpawn, Math.max(0, e.remainingSpawnCount), e.entityId, e.entityData);
 			entries.add(entry);
 		}
 		return new AdvancedSpawnerSettings.SpawnGroup(groupWeight, entries);
@@ -65,23 +70,13 @@ public class SpawnerSpawnGroup {
 		entitiesToSpawn.remove(atIndex);
 	}
 
-	public void spawnEntities(ServerLevel world, BlockPos spawnPos, int grpIndex, int yOffset, int range) {
-		spawnPos = spawnPos.offset(0, yOffset, 0);
-		Iterator<Entry> it = entitiesToSpawn.iterator();
-		int index = 0;
-		Entry entitySpawnSettings;
-		while (it.hasNext() && (entitySpawnSettings = it.next()) != null) {
-			entitySpawnSettings.spawnEntities(world, spawnPos, range);
-			if (entitySpawnSettings.remainingSpawnCount == 0) {
-				it.remove();
+	/** @param respawn what brings the creature back if it disappears because nobody is near, or null */
+	public void spawnEntities(ServerLevel world, BlockPos spawnPos, int range, @Nullable SpawnerRespawn respawn) {
+		for (Entry entry : List.copyOf(entitiesToSpawn)) {
+			entry.spawnEntities(world, spawnPos, range, respawn);
+			if (entry.remainingSpawnCount == 0) {
+				entitiesToSpawn.remove(entry);
 			}
-
-			int a1 = 0;
-			int b2 = entitySpawnSettings.remainingSpawnCount;
-			int a = (a1 << 16) | (grpIndex & 0x0000ffff);
-			int b = (index << 16) | (b2 & 0x0000ffff);
-//			world.addBlockEvent(spawnPos, AWStructureBlocks.ADVANCED_SPAWNER, a, b);
-			index++;
 		}
 	}
 
@@ -97,33 +92,11 @@ public class SpawnerSpawnGroup {
 		return groupWeight;
 	}
 
-//	public void writeData(WriteView writer) {
-//		writer.putInt("groupWeight", groupWeight);
-//		NBTTagList settingsList = new NBTTagList();
-//
-//		NBTTagCompound settingTag;
-//		for (Entry setting : this.entitiesToSpawn) {
-//			settingTag = new NBTTagCompound();
-//			setting.writeToNBT(settingTag);
-//			settingsList.appendTag(settingTag);
-//		}
-//		tag.setTag("settingsList", settingsList);
-//	}
-//
-//	public void readData(ReadView reader) {
-//		groupWeight = reader.getInt("groupWeight", 1);
-//		NBTTagList settingsList = tag.getTagList("settingsList", Constants.NBT.TAG_COMPOUND);
-//		Entry setting;
-//		for (int i = 0; i < settingsList.tagCount(); i++) {
-//			setting = new Entry(this);
-//			setting.readFromNBT(settingsList.getCompoundTagAt(i));
-//			if (!setting.shouldRemove()) {
-//				this.entitiesToSpawn.add(setting);
-//			}
-//		}
-//	}
 
 	public static class Entry {
+
+		/** What has to do with where a creature was, when it was taken from the world. */
+		private static final Set<String> PLACE = Set.of("id", "UUID", "Pos", "Motion", "Rotation");
 
 		public int minToSpawn = 1;
 		public int maxToSpawn = 1;
@@ -131,35 +104,47 @@ public class SpawnerSpawnGroup {
 		public Identifier entityId = Identifier.withDefaultNamespace("pig");
 		public CompoundTag entityData = new CompoundTag();
 
-		public void spawnEntities(ServerLevel world, BlockPos spawnPos, int range) {
+		public void spawnEntities(ServerLevel world, BlockPos spawnPos, int range, @Nullable SpawnerRespawn respawn) {
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(entityId);
+			if (world.getDifficulty() == Difficulty.PEACEFUL && !type.isAllowedInPeaceful()) {
+				return;
+			}
 			int toSpawn = getAmountToSpawn(world.getRandom());
-
 			for (int i = 0; i < toSpawn; i++) {
-				EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(entityId);
-
-				if (type == AWEntities.FACTION_NPC) {
-					if (AWResources.npc(Identifier.parse(entityData.getStringOr("npc_data", ""))) == null) {
-						if (remainingSpawnCount > 0) {
-							remainingSpawnCount--;
-						}
-						continue;
-					}
-				}
-
-				ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), entityData);
-				Entity e = EntityType.create(type, input, world, EntitySpawnReason.SPAWNER).orElse(null);
-				boolean doSpawn = e != null && findAndSetSpawnLocation(world, spawnPos, range, e);
-				if (doSpawn) {
-					spawnEntityAt(e, world);
+				if (type == AWEntities.FACTION_NPC && AWResources.npc(Identifier.parse(entityData.getStringOr("npc_data", ""))) == null) {
 					if (remainingSpawnCount > 0) {
 						remainingSpawnCount--;
 					}
+					continue;
+				}
+				Entity entity = type.create(world, EntitySpawnReason.SPAWNER);
+				if (entity == null || !findAndSetSpawnLocation(world, spawnPos, range, entity)) {
+					continue;
+				}
+				spawnEntityAt(entity, world);
+				if (respawn != null && entity instanceof Mob mob && mob.removeWhenFarAway(Double.MAX_VALUE) && !mob.isPersistenceRequired()) {
+					entity.setAttached(SpawnerRespawn.ATTACHMENT, respawn);
+				}
+				if (remainingSpawnCount > 0) {
+					remainingSpawnCount--;
 				}
 			}
 		}
 
-		private void spawnEntityAt(Entity e, ServerLevel world) {
-			world.addFreshEntity(e);
+		private void spawnEntityAt(Entity entity, ServerLevel world) {
+			// Npcs get what they have on their own.
+			if (entity instanceof Mob mob && !(entity instanceof FactionNpc)) {
+				mob.finalizeSpawn(world, world.getCurrentDifficultyAt(entity.blockPosition()), EntitySpawnReason.SPAWNER, null);
+			}
+			TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, world.registryAccess());
+			entity.saveWithoutId(output);
+			CompoundTag tag = output.buildResult();
+			entityData.keySet().stream().filter(key -> !PLACE.contains(key)).forEach(key -> tag.put(key, entityData.get(key).copy()));
+			entity.load(TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), tag));
+			world.addFreshEntity(entity);
+			if (entity instanceof Mob mob) {
+				mob.spawnAnim();
+			}
 		}
 
 		private int getAmountToSpawn(RandomSource random) {
@@ -176,26 +161,17 @@ public class SpawnerSpawnGroup {
 			return toSpawn;
 		}
 
-		private boolean findAndSetSpawnLocation(ServerLevel world, BlockPos spawnPos, int range, Entity e) {
-			BlockPos.MutableBlockPos mutable = spawnPos.mutable();
-			if (range == 0) {
-				mutable.set(spawnPos.offset(0, 1, 0));
-				if (world.isEmptyBlock(mutable) && world.noCollision(e.getType().getDimensions().makeBoundingBox(mutable.getX(), mutable.getY(), mutable.getZ()))) {
-					e.snapTo(mutable.getX() + 0.5, mutable.getY(), mutable.getZ() + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
-					return true;
-				}
-				return false;
-			}
-
-			for (int tries = 0; tries < 10; tries++) {
-				int x = spawnPos.getX() + world.getRandom().nextInt(range * 2) - range;
-				int y = spawnPos.getY() + world.getRandom().nextInt(4) - 2;
-				int z = spawnPos.getZ() + world.getRandom().nextInt(range * 2) - range;
-
-				mutable.set(x, y, z);
-				if (world.isEmptyBlock(mutable) && world.noCollision(e.getType().getDimensions().makeBoundingBox(x, y, z))) {
-					e.snapTo(x + 0.5, y, z + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
-					return true;
+		private boolean findAndSetSpawnLocation(ServerLevel world, BlockPos spawnPos, int range, Entity entity) {
+			RandomSource random = world.getRandom();
+			for (int tries = 0; tries < range + 5; tries++) {
+				int x = spawnPos.getX() - range + random.nextInt(range * 2 + 1);
+				int z = spawnPos.getZ() - range + random.nextInt(range * 2 + 1);
+				float turn = random.nextFloat() * 360;
+				for (int y = spawnPos.getY() - range; y <= spawnPos.getY() + range; y++) {
+					entity.snapTo(x + 0.5, y, z + 0.5, turn, 0);
+					if (range == 0 || world.noCollision(entity) && world.isUnobstructed(entity)) {
+						return true;
+					}
 				}
 			}
 			return false;

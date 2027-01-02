@@ -370,6 +370,8 @@ def loot_entry(old):
             modifiers.append({"type": "minecraft:set_components", "components": components})
         elif function_name not in ("set_count", "set_data", "set_nbt"):
             raise Missing("loot function " + function_name)
+    # Items that don't stack lose their components when there are already several of them.
+    modifiers.sort(key=lambda modifier: modifier["type"] == "minecraft:set_count")
     if modifiers:
         entry["modifier"] = modifiers if len(modifiers) > 1 else modifiers[0]
     return entry | weight

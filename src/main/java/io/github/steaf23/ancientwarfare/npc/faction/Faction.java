@@ -18,19 +18,27 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * @param reputationCanChange when false, every player has the default reputation forever
+ * @param targets the kinds of entities that its npcs attack, apart from players and other npcs
+ */
 public record Faction(
 		Identifier id,
 		int color,
 		Set<Identifier> hostileTowards,
 		int defaultReputation,
-		Map<Identifier, Integer> reputationModifiers) {
+		boolean reputationCanChange,
+		Map<Identifier, Integer> reputationModifiers,
+		Set<Identifier> targets) {
 
 	public static final Codec<Faction> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Identifier.CODEC.fieldOf("id").forGetter(Faction::id),
 			Codec.INT.fieldOf("color").forGetter(Faction::color),
 			Identifier.CODEC.listOf().xmap(Set::copyOf, List::copyOf).fieldOf("hostile_towards").forGetter(Faction::hostileTowards),
 			Codec.INT.fieldOf("default_reputation").forGetter(Faction::defaultReputation),
-			Codec.unboundedMap(Identifier.CODEC, Codec.INT).fieldOf("reputation_modifiers").forGetter(Faction::reputationModifiers)
+			Codec.BOOL.optionalFieldOf("reputation_can_change", true).forGetter(Faction::reputationCanChange),
+			Codec.unboundedMap(Identifier.CODEC, Codec.INT).fieldOf("reputation_modifiers").forGetter(Faction::reputationModifiers),
+			Identifier.CODEC.listOf().xmap(Set::copyOf, List::copyOf).optionalFieldOf("targets", Set.of()).forGetter(Faction::targets)
 	).apply(i, Faction::new));
 
 	public static @Nullable ResourceKey<Faction> factionKeyFromItem(ItemStack stack) {
@@ -46,7 +54,7 @@ public record Faction(
 			return null;
 		}
 
-		FactionNpcData npcData = AWResources.npc(data.copyTagWithoutId().read("npc_data", Identifier.CODEC).orElse(null));
+		FactionNpcData npcData = FactionNpcData.fromItem(stack);
 		return npcData == null ? AWResources.faction(AncientWarfare.id("neutral")) : AWResources.faction(npcData.faction().identifier());
 	}
 

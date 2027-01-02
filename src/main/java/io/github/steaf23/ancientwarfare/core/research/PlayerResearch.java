@@ -99,6 +99,18 @@ public record PlayerResearch(List<Identifier> completed, List<Identifier> queue,
 				wasCurrent ? 0 : progress);
 	}
 
+	/** Has to be learned again. What was going to be researched after it has to wait too. */
+	public PlayerResearch forget(Identifier goal, Registry<ResearchGoal> goals) {
+		if (!hasCompleted(goal)) {
+			return this;
+		}
+		PlayerResearch result = new PlayerResearch(completed.stream().filter(known -> !known.equals(goal)).toList(), List.of(), current, progress);
+		for (Identifier queued : queue) {
+			result = result.enqueue(queued, goals);
+		}
+		return result;
+	}
+
 	private static boolean hasDependencies(Identifier id, Set<Identifier> known, Registry<ResearchGoal> goals, Set<Identifier> visited) {
 		ResearchGoal goal = goals.getValue(id);
 		if (goal == null) {

@@ -1,5 +1,7 @@
 package io.github.steaf23.ancientwarfare.vehicle;
 
+import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
+import io.github.steaf23.ancientwarfare.core.AWConfig;
 import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
 import net.minecraft.core.BlockPos;
@@ -93,7 +95,16 @@ public class VehicleMissile extends Projectile {
 
 	public boolean canHit(Entity entity) {
 		return entity.isAlive() && entity.isPickable() && !(entity instanceof VehicleMissile) && entity != getOwner()
-				&& (launcher == null || entity != launcher && entity.getVehicle() != launcher) && !(getOwner() instanceof PlayerOwnedNpc npc && npc.isFriendOf(entity));
+				&& (launcher == null || entity != launcher && entity.getVehicle() != launcher) && (AWConfig.friendlyFire || !isFriend(entity));
+	}
+
+	/** Soldiers don't hurt their own side. */
+	private boolean isFriend(Entity entity) {
+		return switch (getOwner()) {
+			case PlayerOwnedNpc npc -> npc.isFriendOf(entity);
+			case FactionNpc npc -> entity instanceof FactionNpc && !npc.isHostileTowards(entity);
+			case null, default -> false;
+		};
 	}
 
 	@Override

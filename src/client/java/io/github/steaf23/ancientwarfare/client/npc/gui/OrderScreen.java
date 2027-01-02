@@ -49,6 +49,8 @@ public class OrderScreen extends Screen {
 	private boolean addsToOutput;
 	private int left;
 	private int top;
+	/** How much room the buttons next to the title leave for it. */
+	private int titleWidth;
 
 	public OrderScreen(InteractionHand hand, ItemStack stack) {
 		super(stack.getHoverName());
@@ -89,6 +91,7 @@ public class OrderScreen extends Screen {
 		super.init();
 		left = (width - WIDTH) / 2;
 		top = Math.max(4, (height - HEIGHT) / 2);
+		titleWidth = WIDTH - 16;
 		shown = getOrder();
 		if (shown == null) {
 			return;
@@ -119,10 +122,11 @@ public class OrderScreen extends Screen {
 
 		switch (shown) {
 			case WorkOrder order -> {
-				addButton(Component.translatable("gui.ancientwarfare.order.priority." + order.priority().getSerializedName()), "gui.ancientwarfare.order.priority",
-						left + 90, top + 6, 90, NpcOrder.Action.NEXT_PRIORITY, 0, 0);
-				addButton(Component.translatable("gui.ancientwarfare.order.shift." + (order.nightShift() ? "night" : "day")), "gui.ancientwarfare.order.shift",
-						left + 182, top + 6, 82, NpcOrder.Action.TOGGLE_SHIFT, 0, 0);
+				Component priority = Component.translatable("gui.ancientwarfare.order.priority." + order.priority().getSerializedName());
+				Component shift = Component.translatable("gui.ancientwarfare.order.shift." + (order.nightShift() ? "night" : "day"));
+				addButton(priority, "gui.ancientwarfare.order.priority", besideTitle(priority, besideTitle(shift, left + WIDTH - 6) - 2), top + 6, font.width(priority) + 10,
+						NpcOrder.Action.NEXT_PRIORITY, 0, 0);
+				addButton(shift, "gui.ancientwarfare.order.shift", left + WIDTH - 6 - font.width(shift) - 10, top + 6, font.width(shift) + 10, NpcOrder.Action.TOGGLE_SHIFT, 0, 0);
 			}
 			case UpkeepOrder order when order.pos().isPresent() -> {
 				int y = top + 34 + 2 * ROW_HEIGHT;
@@ -131,10 +135,14 @@ public class OrderScreen extends Screen {
 			}
 			case TradeOrder _ -> {
 				String[] sections = {"trades", "stops", "restock"};
-				for (int i = 0; i < sections.length; i++) {
+				int right = left + WIDTH - 6;
+				for (int i = sections.length - 1; i >= 0; i--) {
 					int target = i;
-					addRenderableWidget(Button.builder(Component.translatable("gui.ancientwarfare.order." + sections[i]), _ -> show(target, -1))
-							.bounds(left + 78 + i * 62, top + 6, 60, 16)
+					Component text = Component.translatable("gui.ancientwarfare.order." + sections[i]);
+					int x = besideTitle(text, right);
+					right = x - 2;
+					addRenderableWidget(Button.builder(text, _ -> show(target, -1))
+							.bounds(x, top + 6, font.width(text) + 10, 16)
 							.tooltip(Tooltip.create(Component.translatable("gui.ancientwarfare.order." + sections[i] + ".tooltip")))
 							.build()).active = section != i;
 				}
@@ -151,6 +159,13 @@ public class OrderScreen extends Screen {
 			addRenderableWidget(Button.builder(Component.literal(">"), _ -> turnPage(1)).bounds(left + 28, bottom, 20, 16).build()).active = page < pages - 1;
 		}
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()).bounds(left + WIDTH - 66, bottom, 60, 16).build());
+	}
+
+	/** Where a button starts that is as wide as its text and ends at the given place. */
+	private int besideTitle(Component text, int right) {
+		int x = right - font.width(text) - 10;
+		titleWidth = x - left - 12;
+		return x;
 	}
 
 	/** Adds what is different for every kind of order. */
@@ -284,7 +299,7 @@ public class OrderScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		super.extractRenderState(graphics);
-		text(graphics, title, left + 8, top + 10);
+		text(graphics, font.width(title) <= titleWidth ? title : Component.literal(font.plainSubstrByWidth(title.getString(), titleWidth - 6) + "\u2026"), left + 8, top + 10);
 		if (shown == null) {
 			return;
 		}

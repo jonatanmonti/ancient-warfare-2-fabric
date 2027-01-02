@@ -97,7 +97,7 @@ public class SpawnerPlacerItem extends Item {
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
 		AdvancedSpawnerSettings settings = stack.get(AWComponents.SPAWNER_SETTINGS);
 		lines.accept((settings == null || settings.groups().isEmpty() || settings.groups().getFirst().entries().isEmpty() ? Component.translatable("tooltip.ancientwarfare.spawner_placer.empty")
-				: Component.translatable("tooltip.ancientwarfare.spawner_placer.creature", BuiltInRegistries.ENTITY_TYPE.getValue(settings.groups().getFirst().entries().getFirst().entity()).getDescription())).withStyle(ChatFormatting.GRAY));
+				: Component.translatable("tooltip.ancientwarfare.spawner_placer.creature", settings.groups().getFirst().entries().getFirst().displayName())).withStyle(ChatFormatting.GRAY));
 		lines.accept(Component.translatable("tooltip.ancientwarfare.spawner_placer").withStyle(ChatFormatting.DARK_GRAY));
 	}
 }

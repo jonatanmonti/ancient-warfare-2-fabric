@@ -63,7 +63,7 @@ public class CornerOverlay {
 		StructurePreviewRenderer.draw(context, plan, origin, place.rotation());
 	}
 
-	private static void drawBox(LevelSubmitContext context, AABB box, float red, float green, float blue) {
+	static void drawBox(LevelSubmitContext context, AABB box, float red, float green, float blue) {
 		RenderHelper.customGeometry(context, RenderTypes.debugQuads(), (consumer, poses, cameraPos) -> {
 			Vec3 direction = cameraPos.subtract(box.getCenter()).normalize();
 			RenderHelper.renderBoxOutline(poses.last().pose(), consumer, box.move(cameraPos.reverse()), red, green, blue, 0.6f, direction);

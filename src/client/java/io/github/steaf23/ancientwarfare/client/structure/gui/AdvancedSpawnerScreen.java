@@ -1,5 +1,12 @@
 package io.github.steaf23.ancientwarfare.client.structure.gui;
 
+import org.jspecify.annotations.Nullable;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import io.github.steaf23.ancientwarfare.structure.item.SpawnerItemPayload;
+import net.minecraft.network.chat.MutableComponent;
+import io.github.steaf23.ancientwarfare.npc.entity.faction.FactionNpc;
+import io.github.steaf23.ancientwarfare.core.registry.AWResources;
+import io.github.steaf23.ancientwarfare.core.registry.entity.AWEntities;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import io.github.steaf23.ancientwarfare.client.core.gui.components.OptionList;
 import io.github.steaf23.ancientwarfare.client.core.gui.components.SpinBoxWidget;
@@ -18,8 +25,6 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.layouts.LayoutSettings;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -31,12 +36,15 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<AdvancedSpawnerContainerMenu> {
 
-	final AdvancedSpawnerContainerMenu container;
+	private static final Identifier FACTION_NPC = BuiltInRegistries.ENTITY_TYPE.getKey(AWEntities.FACTION_NPC);
+
+	private final Consumer<AdvancedSpawnerSettings> save;
+	/** Nothing for a spawner in the hand. */
+	private final @Nullable AdvancedSpawnerContainerMenu menu;
 	AdvancedSpawnerSettings settings = null;
 	AdvancedSpawnerSettings.Builder newSettingsBuilder;
 	LinearLayout mainLayout;
@@ -44,9 +52,18 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	ScrollableLayout scrollableLayout;
 	List<Layout> groupLayouts = new ArrayList<>();
 
+	/** For the spawner in the hand. */
+	public AdvancedSpawnerScreen(AdvancedSpawnerSettings settings, Component title) {
+		super(title);
+		this.newSettingsBuilder = AdvancedSpawnerSettings.builderOf(settings);
+		this.save = changed -> ClientPlayNetworking.send(new SpawnerItemPayload(changed));
+		this.menu = null;
+	}
+
 	public AdvancedSpawnerScreen(AdvancedSpawnerContainerMenu container, Component title) {
 		super(title);
-		this.container = container;
+		this.save = container::sendSettingsToServer;
+		this.menu = container;
 		this.newSettingsBuilder = container.settingsBuilder;
 
 		container.setClientSender(ClientPlayNetworking::send);
@@ -71,78 +88,78 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		settings = newSettingsBuilder.build();
 
 		mainLayout = LinearLayout.vertical();
-		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Advanced Spawner"), font), LayoutSettings.defaults().padding(4));
+		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("advanced_spawner")), font), LayoutSettings.defaults().padding(4));
 
-		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Settings: "), font), LayoutSettings.defaults().padding(4));
+		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("settings")), font), LayoutSettings.defaults().padding(4));
 
 		LinearLayout settingsLayout = LinearLayout.vertical().spacing(2);
 		LinearLayout booleanInputs = LinearLayout.vertical().spacing(2);
 		addCheckbox(booleanInputs,
-				Checkbox.builder(Component.literal("Light Sensitive").withColor(CommonColors.WHITE), font)
-						.tooltip(Tooltip.create(Component.literal("Does not spawn Monsters if it's bright around the spawner."))),
+				Checkbox.builder(text("light_sensitive").withColor(CommonColors.WHITE), font)
+						.tooltip(Tooltip.create(text("light_sensitive.tooltip"))),
 				settings.lightSensitive(), newSettingsBuilder::lightSensitive);
 
 		addCheckbox(booleanInputs,
-				Checkbox.builder(Component.literal("React to Redstone").withColor(CommonColors.WHITE), font)
-						.tooltip(Tooltip.create(Component.literal("Only spawns creatures when powered by redstone."))),
+				Checkbox.builder(text("react_to_redstone").withColor(CommonColors.WHITE), font)
+						.tooltip(Tooltip.create(text("react_to_redstone.tooltip"))),
 				settings.redstoneSensitive(), newSettingsBuilder::redstoneSensitive);
 
 		addCheckbox(booleanInputs,
-				Checkbox.builder(Component.literal("Transparent").withColor(CommonColors.WHITE), font)
-						.tooltip(Tooltip.create(Component.literal("Makes the spawner invisible."))),
+				Checkbox.builder(text("redstone_pulse").withColor(CommonColors.WHITE), font)
+						.tooltip(Tooltip.create(text("redstone_pulse.tooltip"))),
+				settings.redstonePulse(), newSettingsBuilder::redstonePulse);
+
+		addCheckbox(booleanInputs,
+				Checkbox.builder(text("transparent").withColor(CommonColors.WHITE), font)
+						.tooltip(Tooltip.create(text("transparent.tooltip"))),
 				settings.transparent(), newSettingsBuilder::transparent);
 
 		addCheckbox(booleanInputs,
-				Checkbox.builder(Component.literal("Debug").withColor(CommonColors.WHITE), font)
-						.tooltip(Tooltip.create(Component.literal("Spawn creatures even when the player is in creative mode."))),
+				Checkbox.builder(text("debug").withColor(CommonColors.WHITE), font)
+						.tooltip(Tooltip.create(text("debug.tooltip"))),
 				settings.debugMode(), newSettingsBuilder::debugMode);
 
 		settingsLayout.addChild(booleanInputs, LayoutSettings.defaults().paddingTop(2));
 		GridLayout numberInputs = new GridLayout().rowSpacing(2);
 		addInput(0, numberInputs,
-				Component.literal("Req. Player Range"),
-				Component.literal("Players have to be within range to trigger the spawner."),
+				text("req_player_range"),
+				text("req_player_range.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::playerRange).minValue(1).maxValue(128).startValue(settings.playerRange()));
 
 		addInput(1, numberInputs,
-				Component.literal("Max Nearby Creatures"),
-				Component.literal("Number of allowed creatures nearby to still trigger the spawner."),
+				text("max_nearby_creatures"),
+				text("max_nearby_creatures.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::maximumAllowedNearbyEntities).maxValue(128).startValue(settings.maximumAllowedNearbyEntities()));
 
 		addInput(2, numberInputs,
-				Component.literal("Range of Nearby Creatures"),
-				Component.literal("Distance between a creature and the spawner to be considered nearby."),
+				text("range_of_nearby_creatures"),
+				text("range_of_nearby_creatures.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::mobRange).minValue(1).maxValue(128).startValue(settings.mobRange()));
 
 		addInput(3, numberInputs,
-				Component.literal("Spawn Range"),
-				Component.literal("Total range around the spawner that determines where creatures can spawn."),
+				text("spawn_range"),
+				text("spawn_range.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::spawnRange).maxValue(128).startValue(settings.spawnRange()));
 
 		addInput(4, numberInputs,
-				Component.literal("Minimum Delay"),
-				Component.literal("Minimum delay that it can take for the spawner to trigger again (in game ticks)."),
+				text("minimum_delay"),
+				text("minimum_delay.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::minDelayTicks).minValue(1).startValue(settings.minDelayTicks()));
 
 		addInput(5, numberInputs,
-				Component.literal("Maximum Delay"),
-				Component.literal("Maximum delay that it can take for the spawner to trigger again (in game ticks)."),
+				text("maximum_delay"),
+				text("maximum_delay.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::maxDelayTicks).minValue(1).startValue(settings.maxDelayTicks()));
 
 		addInput(6, numberInputs,
-				Component.literal("Xp to drop"),
-				Component.literal("Amount of Experience Points to drop when the spawner is broken."),
+				text("xp_to_drop"),
+				text("xp_to_drop.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::xpToDrop).minValue(0).startValue(settings.xpToDrop()));
 
 		addInput(7, numberInputs,
-				Component.literal("Vertical Spawn Offset"),
-				Component.literal("Used to spawn creatures above or below from the spawner."),
+				text("vertical_spawn_offset"),
+				text("vertical_spawn_offset.tooltip"),
 				SpinBoxWidget.defaultIntegerBox(font, newSettingsBuilder::spawnYOffset).minValue(-128).maxValue(128).startValue(settings.spawnYOffset()));
-
-//		addInput(2, numberInputs,
-//				Component.literal("Block hardness"),
-//				Component.literal("Determines the time it takes to break the spawner."),
-//				SpinBoxWidget.defaultDoubleBox(font, value -> container.settings(). = value).minValue(1).maxValue(128).startValue(container.settings().mobRange));
 
 		settingsLayout.addChild(numberInputs, LayoutSettings.defaults().paddingVertical(2));
 		scrollableSettingsLayout = new ScrollableLayout(minecraft, settingsLayout, 200);
@@ -151,7 +168,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		scrollableSettingsLayout.setMinHeight(80);
 		//?}
 		mainLayout.addChild(scrollableSettingsLayout, LayoutSettings.defaults().padding(2).alignHorizontallyCenter());
-		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Spawn groups: "), font), LayoutSettings.defaults().padding(4));
+		mainLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("spawn_groups")), font), LayoutSettings.defaults().padding(4));
 
 		LinearLayout scrollContents = LinearLayout.vertical();
 
@@ -167,7 +184,7 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		}
 
 		scrollContents.addChild(groupsLayout, LayoutSettings.defaults().padding(5));
-		scrollContents.addChild(Button.builder(Component.literal("Add group"), (btn) -> {
+		scrollContents.addChild(Button.builder(text("add_group"), (btn) -> {
 			AdvancedSpawnerSettings.SpawnGroup group = new AdvancedSpawnerSettings.SpawnGroup(1,
 					List.of(AdvancedSpawnerSettings.SpawnEntry.standard()));
 
@@ -192,35 +209,50 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	private Layout groupLayout(int groupIndex, AdvancedSpawnerSettings.SpawnGroup spawnGroup) {
 		LinearLayout main = LinearLayout.vertical().spacing(1);
 		LinearLayout groupInfo = LinearLayout.horizontal().spacing(3);
-		groupInfo.addChild(new StringWidget(ScreenHelper.inventoryText("Group weight"), font), LayoutSettings.defaults().alignVerticallyMiddle());
+		groupInfo.addChild(new StringWidget(ScreenHelper.inventoryText(text("group_weight")), font), LayoutSettings.defaults().alignVerticallyMiddle());
 		groupInfo.addChild(SpinBoxWidget.defaultIntegerBox(font, val -> newSettingsBuilder.groupWeight(groupIndex, val)).minValue(1).startValue(spawnGroup.weight()));
 		main.addChild(groupInfo);
 
 		GridLayout listLayout = new GridLayout();
-		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Type"), font), 0, 0);
-		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Min"), font), 0, 1, LayoutSettings.defaults().alignHorizontallyCenter());
-		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Max"), font), 0, 2, LayoutSettings.defaults().alignHorizontallyCenter());
-		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText("Total"), font), 0, 3, LayoutSettings.defaults().alignHorizontallyCenter());
+		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("type")), font), 0, 0);
+		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("min")), font), 0, 1, LayoutSettings.defaults().alignHorizontallyCenter());
+		listLayout.addChild(new StringWidget(ScreenHelper.inventoryText(text("max")), font), 0, 2, LayoutSettings.defaults().alignHorizontallyCenter());
+		StringWidget total = new StringWidget(ScreenHelper.inventoryText(text("total")), font);
+		total.setTooltip(Tooltip.create(text("total.tooltip")));
+		listLayout.addChild(total, 0, 3, LayoutSettings.defaults().alignHorizontallyCenter());
 
 
 		int entryIndex = 0;
 		for (AdvancedSpawnerSettings.SpawnEntry entry : spawnGroup.entries()) {
 			int indexToEdit = entryIndex;
-			listLayout.addChild(entityButton(entry.entity(), (btn, newEntity) -> {
-				newSettingsBuilder.groupEntryEntity(groupIndex, indexToEdit, newEntity, new CompoundTag());
+			listLayout.addChild(entityButton(entry, newEntity -> {
+				CompoundTag data = new CompoundTag();
+				if (AWResources.npc(newEntity) == null) {
+					newSettingsBuilder.groupEntryEntity(groupIndex, indexToEdit, newEntity, data);
+				} else {
+					data.putString("npc_data", newEntity.toString());
+					newSettingsBuilder.groupEntryEntity(groupIndex, indexToEdit, FACTION_NPC, data);
+				}
 			}), entryIndex + 1, 0);
 
 			listLayout.addChild(SpinBoxWidget.defaultIntegerBox(font, val -> {
 				newSettingsBuilder.groupEntryMin(groupIndex, indexToEdit, val);
-			}).minValue(1).maxValue(10).startValue(entry.min()), entryIndex + 1, 1, LayoutSettings.defaults().paddingHorizontal(2));
+			}).minValue(1).maxValue(64).startValue(entry.min()), entryIndex + 1, 1, LayoutSettings.defaults().paddingHorizontal(2));
 
 			listLayout.addChild(SpinBoxWidget.defaultIntegerBox(font, val -> {
 				newSettingsBuilder.groupEntryMax(groupIndex, indexToEdit, val);
-			}).minValue(1).maxValue(10).startValue(entry.max()), entryIndex + 1, 2, LayoutSettings.defaults().paddingHorizontal(2));
+			}).minValue(1).maxValue(64).startValue(entry.max()), entryIndex + 1, 2, LayoutSettings.defaults().paddingHorizontal(2));
 
 			listLayout.addChild(SpinBoxWidget.defaultIntegerBox(font, val -> {
 				newSettingsBuilder.groupEntryTotal(groupIndex, indexToEdit, val);
-			}).minValue(0).maxValue(10).startValue(entry.total()), entryIndex + 1, 3, LayoutSettings.defaults().paddingHorizontal(2));
+			}).minValue(0).maxValue(1000).startValue(entry.total()), entryIndex + 1, 3, LayoutSettings.defaults().paddingHorizontal(2));
+
+			Button dataButton = Button.builder(Component.literal("..."), _ -> minecraft.setScreenAndShow(new EntityDataScreen(this, entry.entityData(),
+							data -> newSettingsBuilder.groupEntryEntity(groupIndex, indexToEdit, entry.entity(), data))))
+					.size(16, 12)
+					.build();
+			dataButton.setTooltip(Tooltip.create(text("data.tooltip")));
+			listLayout.addChild(dataButton, entryIndex + 1, 5);
 
 			listLayout.addChild(Button.builder(Component.literal("-"), (btn) -> {
 								newSettingsBuilder.removeGroupEntry(groupIndex, indexToEdit);
@@ -270,7 +302,9 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 	public void onClose() {
 		sendSettingsToServer();
 		// Without this the server thinks that it is still open, and stops sending the changes of the inventory.
-		minecraft.player.closeContainer();
+		if (menu != null) {
+			minecraft.player.closeContainer();
+		}
 		super.onClose();
 	}
 
@@ -287,40 +321,48 @@ public class AdvancedSpawnerScreen extends SubScreen implements MenuAccess<Advan
 		return true;
 	}
 
+	@Override
+	public AdvancedSpawnerContainerMenu getMenu() {
+		return menu;
+	}
+
 	public void sendSettingsToServer() {
-		container.sendSettingsToServer(newSettingsBuilder.build());
+		save.accept(newSettingsBuilder.build());
 //		ClientPlayNetworking.send(new ExtendedScreenUpdatePayload<>(handler.settings().posForClientSync, handler.settings(), AWStructureScreenHandlers.ADVANCED_SPAWNER_PAYLOAD));
 	}
 
-	@Override
-	public @NotNull AdvancedSpawnerContainerMenu getMenu() {
-		return container;
-	}
-
+	/** Every creature, and then the npcs of every faction. */
 	private static List<OptionList.Option> allEntityOptions() {
-		return BuiltInRegistries.ENTITY_TYPE.stream()
-				.filter(e -> e.getCategory() != MobCategory.MISC)
-				.map(e -> {
-					Identifier loc = BuiltInRegistries.ENTITY_TYPE.getKey(e);
-					return new OptionList.Option(loc, e.getDescription(), Tooltip.create(Component.literal(loc.toString())));
-				})
-				.toList();
+		List<OptionList.Option> options = new ArrayList<>();
+		BuiltInRegistries.ENTITY_TYPE.stream()
+				.filter(type -> type.getCategory() != MobCategory.MISC && type != AWEntities.FACTION_NPC)
+				.map(type -> option(BuiltInRegistries.ENTITY_TYPE.getKey(type), type.getDescription()))
+				.forEach(options::add);
+		AWResources.npcEntries().keySet().stream().sorted().map(id -> {
+			CompoundTag data = new CompoundTag();
+			data.putString("npc_data", id.toString());
+			return option(id, Component.translatable(FactionNpc.getNpcDescriptionIdFromData(data)));
+		}).forEach(options::add);
+		return options;
 	}
 
-	private Button entityButton(Identifier selected, BiConsumer<Button, Identifier> onSelected) {
-		Button selectButton = Button.builder(BuiltInRegistries.ENTITY_TYPE.getValue(selected).getDescription(), (btn) -> {
-			Screen current = this;
+	private static OptionList.Option option(Identifier id, Component name) {
+		return new OptionList.Option(id, name, Tooltip.create(Component.literal(id.toString())));
+	}
 
-			OptionList newScreen = new OptionList(current, allEntityOptions(), (clickedId) -> {
-				onSelected.accept(btn, clickedId);
-				minecraft.setScreenAndShow(current);
-			});
-			minecraft.setScreenAndShow(newScreen);
-		})
-				.size(50, 12)
+	private static MutableComponent text(String key) {
+		return Component.translatable("gui.ancientwarfare.spawner." + key);
+	}
+
+	private Button entityButton(AdvancedSpawnerSettings.SpawnEntry selected, Consumer<Identifier> onSelected) {
+		Button selectButton = Button.builder(selected.displayName(), _ -> minecraft.setScreenAndShow(new OptionList(this, allEntityOptions(), clickedId -> {
+			onSelected.accept(clickedId);
+			minecraft.setScreenAndShow(this);
+		})))
+				.size(90, 12)
 				.build();
 
-		selectButton.setTooltip(Tooltip.create(Component.literal("Click to change")));
+		selectButton.setTooltip(Tooltip.create(text("click_to_change")));
 		return selectButton;
 	}
 }

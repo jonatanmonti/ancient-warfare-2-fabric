@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.template;
 
+import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,23 +10,25 @@ import java.util.List;
 import java.util.Locale;
 
 /** Where a structure appears in the world, and how it settles into the ground. */
-public record StructureRules(Selection selection, Location location, Terrain terrain) {
+public record StructureRules(Selection selection, Location location, Terrain terrain, Land land) {
 	public static final String GENERIC_TERRITORY = "generic";
 
 	public static final Codec<StructureRules> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Selection.CODEC.forGetter(StructureRules::selection),
 			Location.CODEC.forGetter(StructureRules::location),
-			Terrain.CODEC.forGetter(StructureRules::terrain)
+			Terrain.CODEC.forGetter(StructureRules::terrain),
+			Land.CODEC.forGetter(StructureRules::land)
 	).apply(i, StructureRules::new));
 
 	/** For a structure that was scanned by a player, which only appears when it is built. */
 	public static final StructureRules NONE = new StructureRules(
 			new Selection(false, true, false, 1, 1, 0, GENERIC_TERRITORY),
 			new Location(false, List.of(), true, List.of(Identifier.withDefaultNamespace("overworld"))),
-			new Terrain(Type.GROUND, 0, 0, 0, false, 0, 255, 0, 255));
+			new Terrain(Type.GROUND, 0, 0, 0, false, 0, 255, 0, 255),
+			Land.NONE);
 
 	public StructureRules withSurvival(boolean survival) {
-		return new StructureRules(new Selection(selection.worldGen, survival, selection.unique, selection.weight, selection.cluster, selection.spacing, selection.territory), location, terrain);
+		return new StructureRules(new Selection(selection.worldGen, survival, selection.unique, selection.weight, selection.cluster, selection.spacing, selection.territory), location, terrain, land);
 	}
 
 	/** Without numbers that world generation could not deal with. */
@@ -35,7 +38,8 @@ public record StructureRules(Selection selection, Location location, Terrain ter
 						Math.clamp(selection.spacing, 0, 10000), selection.territory.isBlank() ? GENERIC_TERRITORY : selection.territory.trim()),
 				location,
 				new Terrain(terrain.type, Math.clamp(terrain.leveling, 0, 64), Math.clamp(terrain.fill, 0, 64), Math.clamp(terrain.border, 0, 32), terrain.keepsTerrain,
-						Math.clamp(terrain.minHeight, -512, 1024), Math.clamp(terrain.maxHeight, -512, 1024), Math.clamp(terrain.minWaterDepth, 0, 256), Math.clamp(terrain.maxWaterDepth, 0, 256)));
+						Math.clamp(terrain.minHeight, -512, 1024), Math.clamp(terrain.maxHeight, -512, 1024), Math.clamp(terrain.minWaterDepth, 0, 256), Math.clamp(terrain.maxWaterDepth, 0, 256)),
+				land);
 	}
 
 	public enum Type {
@@ -109,5 +113,19 @@ public record StructureRules(Selection selection, Location location, Terrain ter
 				Codec.INT.optionalFieldOf("min_water_depth", 0).forGetter(Terrain::minWaterDepth),
 				Codec.INT.optionalFieldOf("max_water_depth", 255).forGetter(Terrain::maxWaterDepth)
 		).apply(i, Terrain::new));
+	}
+
+	/**
+	 * @param peaceful no monsters appear in it on their own until it is conquered
+	 * @param adapts   it is built with what there is in the biome, like sandstone in the desert
+	 * @param biome    what the land that it stands on turns into
+	 */
+	public record Land(boolean peaceful, boolean adapts, Optional<Identifier> biome) {
+		public static final Land NONE = new Land(false, false, Optional.empty());
+		private static final MapCodec<Land> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+				Codec.BOOL.optionalFieldOf("peaceful", false).forGetter(Land::peaceful),
+				Codec.BOOL.optionalFieldOf("adapts", false).forGetter(Land::adapts),
+				Identifier.CODEC.optionalFieldOf("biome").forGetter(Land::biome)
+		).apply(i, Land::new));
 	}
 }

@@ -43,7 +43,7 @@ public class FactionBannerBlockEntity extends BlockEntity implements FactionOwne
 	}
 
 	public ItemStack getItem() {
-		ItemStack itemStack = new ItemStack(this.getBlockState().getBlock());
+		ItemStack itemStack = new ItemStack(this.getBlockState().getBlock().asItem());
 		itemStack.applyComponents(this.collectComponents());
 		return itemStack;
 	}

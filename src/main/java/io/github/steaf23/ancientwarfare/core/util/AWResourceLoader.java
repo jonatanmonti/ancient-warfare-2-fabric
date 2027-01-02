@@ -13,7 +13,7 @@ import java.util.Map;
 
 public class AWResourceLoader<T> extends SimpleJsonResourceReloadListener<T> {
 
-	private Map<Identifier, T> entries;
+	private Map<Identifier, T> entries = Map.of();
 
 	public AWResourceLoader(Codec<T> codec, String prefix) {
 		super(codec, FileToIdConverter.json(prefix));

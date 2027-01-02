@@ -1,5 +1,17 @@
 package io.github.steaf23.ancientwarfare.structure.template;
 
+import io.github.steaf23.ancientwarfare.structure.scanner.StructureScannerItem;
+import io.github.steaf23.ancientwarfare.structure.scanner.ScannerTracker;
+import io.github.steaf23.ancientwarfare.structure.scanner.ScanSettings;
+import io.github.steaf23.ancientwarfare.structure.level.StructureBoxes;
+import io.github.steaf23.ancientwarfare.core.registry.AWComponents;
+import java.util.Set;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.CommandPermissionLevels;
 import java.util.Map;
 import java.util.Comparator;
@@ -31,7 +43,7 @@ import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
 
-/** Builds and removes structures, and tells which one is somewhere: /awstructure build|delete|name|nearest. */
+/** Builds and removes structures, and tells which one is somewhere: /awstructure build|delete|name|nearest|save|town|scannerTp|scannersReexport|showBoundingBoxes|hideBoundingBoxes. */
 public class StructureCommand {
 	private static final DynamicCommandExceptionType UNKNOWN = new DynamicCommandExceptionType(id -> Component.translatableEscape("command.ancientwarfare.structure.unknown", id));
 	private static final DynamicCommandExceptionType NOT_SCANNED = new DynamicCommandExceptionType(id -> Component.translatableEscape("command.ancientwarfare.structure.not_scanned", id));
@@ -41,6 +53,9 @@ public class StructureCommand {
 			StructureLibrary.all().stream().map(StructureHeader::id).filter(id -> id.getPath().startsWith(StructureLibrary.SCANNED)), builder));
 
 	private static final SuggestionProvider<CommandSourceStack> TOWNS = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggestResource(TownLibrary.all().stream().map(Map.Entry::getKey), builder));
+
+	private static final SimpleCommandExceptionType NOT_READY = new SimpleCommandExceptionType(Component.translatable("command.ancientwarfare.structure.not_ready"));
+	private static final DynamicCommandExceptionType NO_SCANNER = new DynamicCommandExceptionType(name -> Component.translatableEscape("command.ancientwarfare.structure.no_scanner", name));
 
 	public static void initialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
@@ -54,12 +69,57 @@ public class StructureCommand {
 					.then(Commands.literal("delete").then(Commands.argument("structure", IdentifierArgument.id()).suggests(SCANNED).executes(StructureCommand::delete)))
 					.then(Commands.literal("name").executes(StructureCommand::name))
 					.then(Commands.literal("nearest").executes(StructureCommand::nearest))
+					.then(Commands.literal("save").executes(context -> save(context, ""))
+							.then(Commands.argument("template", StringArgument.greedyString()).executes(context -> save(context, StringArgument.getString(context, "template")))))
+					.then(Commands.literal("scannerTp").then(Commands.argument("scanner", StringArgument.greedyString())
+							.suggests(SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggest(ScannerTracker.names(), builder))).executes(StructureCommand::goToScanner)))
+					.then(Commands.literal("scannersReexport").executes(context -> exportAll(context, false))
+							.then(Commands.argument("reload", BooleanArgument.bool()).executes(context -> exportAll(context, BooleanArgument.getBool(context, "reload")))))
+					.then(Commands.literal("showBoundingBoxes").executes(context -> showBoxes(context, true)))
+					.then(Commands.literal("hideBoundingBoxes").executes(context -> showBoxes(context, false)))
 					.then(Commands.literal("town")
 							.then(Commands.literal("nearest").executes(StructureCommand::nearestTown))
 							.then(Commands.literal("build").then(Commands.argument("town", IdentifierArgument.id()).suggests(TOWNS)
 									.then(Commands.argument("ground", BlockPosArgument.blockPos()).executes(context -> buildTown(context, 0))
 											.then(Commands.argument("size", IntegerArgument.integer(3, 24)).executes(context -> buildTown(context, IntegerArgument.getInteger(context, "size")))))))));
 		});
+	}
+
+	/** With the scanner in the hand, and the name that it has unless there is another one in the command. */
+	private static int save(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		ItemStack stack = StructureScannerItem.held(player);
+		ScanSettings settings = stack.getOrDefault(AWComponents.SCAN_SETTINGS, ScanSettings.DEFAULT);
+		if (!name.isBlank()) {
+			settings = new ScanSettings(name, settings.rules());
+		}
+		if (!StructureScannerItem.save(player, stack, settings)) {
+			throw NOT_READY.create();
+		}
+		return 1;
+	}
+
+	private static int goToScanner(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		String name = StringArgument.getString(context, "scanner");
+		GlobalPos pos = ScannerTracker.find(name);
+		ServerLevel level = pos == null ? null : context.getSource().getServer().getLevel(pos.dimension());
+		if (level == null) {
+			throw NO_SCANNER.create(name);
+		}
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		player.teleportTo(level, pos.pos().getX() + 0.5, pos.pos().getY() + 1, pos.pos().getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), true);
+		return 1;
+	}
+
+	private static int exportAll(CommandContext<CommandSourceStack> context, boolean reload) throws CommandSyntaxException {
+		int scanners = ScannerTracker.exportAll(context.getSource().getPlayerOrException(), reload);
+		context.getSource().sendSuccess(() -> Component.translatable("command.ancientwarfare.structure.scanners", scanners), true);
+		return scanners;
+	}
+
+	private static int showBoxes(CommandContext<CommandSourceStack> context, boolean show) throws CommandSyntaxException {
+		StructureBoxes.show(context.getSource().getPlayerOrException(), show);
+		return 1;
 	}
 
 	private static int build(CommandContext<CommandSourceStack> context, Direction facing) throws CommandSyntaxException {

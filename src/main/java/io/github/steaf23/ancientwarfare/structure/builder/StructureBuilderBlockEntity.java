@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.structure.builder;
 
+import io.github.steaf23.ancientwarfare.core.util.OwnedBlockEntity;
 import net.minecraft.core.HolderGetter;
 import io.github.steaf23.ancientwarfare.automation.torque.TorqueTile;
 import io.github.steaf23.ancientwarfare.core.registry.AWBlockEntities;
@@ -30,7 +31,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /** First clears the place from top to bottom, then puts one block for every bit of work. */
-public class StructureBuilderBlockEntity extends BlockEntity implements Workable, TorqueTile {
+public class StructureBuilderBlockEntity extends BlockEntity implements OwnedBlockEntity, Workable, TorqueTile {
 	private static final int CLEARING = -1;
 	private static final double MAX_ENERGY = ENERGY_PER_USE * 3;
 
@@ -77,6 +78,7 @@ public class StructureBuilderBlockEntity extends BlockEntity implements Workable
 				return;
 			}
 			placer = new StructurePlacer(data, origin(), StructurePlan.rotation(facing));
+			placer.adapt(level);
 		}
 		if (energy < ENERGY_PER_USE) {
 			return;

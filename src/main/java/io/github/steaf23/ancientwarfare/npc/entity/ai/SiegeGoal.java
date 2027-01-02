@@ -1,5 +1,6 @@
 package io.github.steaf23.ancientwarfare.npc.entity.ai;
 
+import io.github.steaf23.ancientwarfare.npc.entity.NpcTask;
 import io.github.steaf23.ancientwarfare.npc.command.NpcCommand;
 import io.github.steaf23.ancientwarfare.npc.entity.BaseNpc;
 import io.github.steaf23.ancientwarfare.npc.entity.playerowned.PlayerOwnedNpc;
@@ -34,6 +35,11 @@ public class SiegeGoal extends NpcGoal<BaseNpc> {
 	public SiegeGoal(BaseNpc npc, BooleanSupplier isEngineer) {
 		super(npc);
 		this.isEngineer = isEngineer;
+	}
+
+	@Override
+	public NpcTask getTask() {
+		return NpcTask.ATTACK;
 	}
 
 	@Override

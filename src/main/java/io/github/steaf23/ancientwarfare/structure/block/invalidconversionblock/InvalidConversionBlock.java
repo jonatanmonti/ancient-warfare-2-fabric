@@ -37,7 +37,7 @@ public class InvalidConversionBlock extends Block implements EntityBlock {
 		if (level instanceof ServerLevel) {
 			BlockEntity be = level.getBlockEntity(pos);
 			if (be instanceof InvalidConversionBlockEntity conversionBe) {
-				player.sendSystemMessage(Component.literal("Reason for failure of block conversion: ").withStyle(ChatFormatting.RED));
+				player.sendSystemMessage(Component.translatable("message.ancientwarfare.invalid_conversion").withStyle(ChatFormatting.RED));
 				for (String line : conversionBe.getComment()) {
 					player.sendSystemMessage(Component.literal(line));
 				}

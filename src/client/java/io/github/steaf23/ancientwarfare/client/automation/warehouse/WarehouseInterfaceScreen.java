@@ -1,14 +1,13 @@
 package io.github.steaf23.ancientwarfare.client.automation.warehouse;
 
 import io.github.steaf23.ancientwarfare.automation.warehouse.WarehouseInterfaceMenu;
-import io.github.steaf23.ancientwarfare.client.core.gui.ExtendedScreen;
 import io.github.steaf23.ancientwarfare.client.core.gui.ScreenHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 
-public class WarehouseInterfaceScreen extends ExtendedScreen<WarehouseInterfaceMenu> {
+public class WarehouseInterfaceScreen extends FilterScreen<WarehouseInterfaceMenu> {
 
 	private static final int LABEL_COLOR = 0xff404040;
 
